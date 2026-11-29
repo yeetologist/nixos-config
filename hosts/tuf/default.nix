@@ -1,6 +1,6 @@
 # Host tuf: ASUS TUF Gaming A15 FA507UI (Ryzen 9 8945H + Radeon 780M, RTX 4070 Laptop, 32 GB).
 # Install: docs/install-tuf.md.
-{ config, pkgs, user, ... }:
+{ config, lib, pkgs, inputs, user, ... }:
 let
   owner = [ "uid=${toString config.users.users.${user}.uid}" "gid=${toString config.users.groups.users.gid}" ];
 in
@@ -9,6 +9,13 @@ in
   imports = [ ../disk.nix ./hardware-configuration.nix ];
 
   home-manager.users.${user}.imports = [ ./home.nix ];
+
+  # --- Kernel: CachyOS with BORE scheduler + Clang LTO, built for Zen 4 (Ryzen 9 8945H) ---
+  # If the NVIDIA module fails to build against the LTO kernel, switch to linuxPackages-cachyos-bore-zen4.
+  nixpkgs.overlays = [ inputs.nix-cachyos-kernel.overlays.pinned ];
+  boot.kernelPackages = lib.mkForce pkgs.cachyosKernels.linuxPackages-cachyos-bore-lto-zen4;
+  nix.settings.substituters = [ "https://cache.lantian.pub/lantian" ]; # prebuilt CachyOS kernels
+  nix.settings.trusted-public-keys = [ "lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ=" ];
 
   # --- ASUS laptop ----------------------------------------------------------------
   services.asusd.enable = true;                 # fan profiles, keyboard backlight, charge limit (G-Helper / Armoury Crate)

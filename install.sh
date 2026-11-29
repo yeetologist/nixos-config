@@ -151,7 +151,9 @@ printf '%s\n' "$host" > /mnt/etc/hostname
 ( umask 077; printf '%s\n' "$hash" > "/mnt/etc/passwords/$user" )
 
 # --- Install ------------------------------------------------------------------------
-nixos-install --flake "$flake" --no-root-passwd --option experimental-features 'nix-command flakes'
+nixos-install --flake "$flake" --no-root-passwd --option experimental-features 'nix-command flakes' \
+  --option extra-substituters https://cache.lantian.pub/lantian \
+  --option extra-trusted-public-keys lantian:WVGO7vsRMSEN+h7Lp7kv6SAmrkEXgUGbbXm7jMDjBuQ= # tuf's CachyOS kernel
 
 # Local flake: keep the clone (it lives in the ISO's RAM otherwise). Never overwrite an existing one.
 if [ -d "$src" ]; then

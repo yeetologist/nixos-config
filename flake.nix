@@ -32,6 +32,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # CachyOS kernels (BORE, Clang LTO, per-CPU builds) for tuf. Deliberately NOT following our
+    # nixpkgs: its pinned overlay must match the binary cache's nixpkgs.
+    nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
+
     # Google Antigravity 2.0 Base App + CLI (agy).
     antigravity-nix = {
       url = "github:jacopone/antigravity-nix";
