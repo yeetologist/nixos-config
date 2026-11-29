@@ -16,7 +16,7 @@ let
 in
 {
   # niri starts xwayland-satellite itself and sets DISPLAY; vmusr syncs the clipboard through it.
-  # Lists merge with spawn-at-startup in modules/home/niri.nix.
+  # Lists merge with any other spawn-at-startup entries.
   programs.niri.settings.spawn-at-startup = [
     { command = [ "sh" "-c" "sleep 2 && vmtoolsd -n vmusr" ]; }
     { command = [ "${clipSync}" ]; }

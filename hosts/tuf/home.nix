@@ -97,14 +97,12 @@ in
   programs.zoxide.enable = true;                         # `z <dir>`, hooks into nushell
   programs.direnv = { enable = true; nix-direnv.enable = true; }; # per-project dev shells on `cd`
 
-  # Laptop-only desktop services: Bluetooth tray applet, idle suspend, and low-battery alerts.
-  services.blueman-applet.enable = true;
-  services.swayidle.timeouts = [
-    {
-      timeout = 1800; # 30 min: suspend laptop
-      command = "systemctl suspend";
-    }
-  ];
+  # Laptop-only desktop services: idle suspend and low-battery alerts.
+  programs.noctalia.settings.idle.behavior.suspend = {
+    enabled = true;
+    timeout = 1800; # 30 min: lock and suspend laptop
+    action = "lock_and_suspend";
+  };
 
   systemd.user.services.low-battery-alert = {
     Unit.Description = "Send critical notification on low battery";

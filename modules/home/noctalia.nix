@@ -1,0 +1,39 @@
+# modules/home/noctalia.nix
+# Noctalia desktop shell: bar, launcher, notifications, OSD, lock screen, idle, wallpaper, night light.
+# These are defaults; anything changed in Noctalia's settings GUI is layered on top at runtime.
+{ ... }:
+
+{
+  programs.noctalia = {
+    enable = true;
+    systemd.enable = true; # starts with the niri session, restarts on crash / config change
+
+    settings = {
+      theme = {
+        mode = "dark";
+        source = "builtin";
+        builtin = "Gruvbox";
+      };
+
+      wallpaper.fill_color = "#1a1b26"; # solid background until an image is picked
+
+      # Fixed 06:00-19:00 day; off by default, toggle from the bar / control center.
+      location = {
+        custom_schedule = true;
+        sunrise = "06:00";
+        sunset = "19:00";
+      };
+      nightlight = {
+        enabled = false;
+        temperature_day = 6500;
+        temperature_night = 4000;
+      };
+
+      # 10 min idle: lock and power off monitors. Laptop suspend is added in hosts/tuf/home.nix.
+      idle.behavior = {
+        lock = { enabled = true; timeout = 600; action = "lock"; };
+        screen-off = { enabled = true; timeout = 600; action = "screen_off"; };
+      };
+    };
+  };
+}

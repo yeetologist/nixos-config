@@ -1,3 +1,4 @@
+# Rofi is only the dmenu picker for display-menu and record-menu; Noctalia is the launcher.
 { pkgs, ... }:
 
 {
@@ -9,14 +10,8 @@
     settings = {
       terminal            = "ghostty";
       font                = "JetBrainsMono Nerd Font 12";
-      modi                = "drun,run,window";
       show-icons          = true;
       icon-theme          = "Papirus-Dark";
-      drun-display-format = "{name}";
-      display-drun        = " Apps";
-      display-run         = " Run";
-      display-window      = " Windows";
-      kb-cancel           = "Escape,Super+d"; # same key that opens it
     };
   };
 }

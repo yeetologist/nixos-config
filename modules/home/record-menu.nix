@@ -1,6 +1,6 @@
 # modules/home/record-menu.nix
 # Wayland port of dmenurecord: Rofi screen / region / audio recorder on Mod+Alt+R
-# using wf-recorder + slurp, with SwayNC notifications and a Waybar REC badge.
+# using wf-recorder + slurp, with start / stop notifications.
 { pkgs, ... }:
 let
   recordMenu = pkgs.writeShellApplication {
@@ -17,10 +17,6 @@ let
       pidfile="/tmp/record-menu.pid"
       outdir="$HOME/Videos/Recordings"
 
-      signal_bar() {
-        pkill -RTMIN+9 -x .waybar-wrapped 2>/dev/null || pkill -RTMIN+9 -x waybar 2>/dev/null || true
-      }
-
       stop_recording() {
         local pid
         pid=$(cat "$pidfile" 2>/dev/null || true)
@@ -35,7 +31,6 @@ let
           fi
         fi
         rm -f "$pidfile"
-        signal_bar
         notify-send "Recording stopped" "Saved in $outdir"
       }
 
@@ -95,7 +90,6 @@ let
       esac
 
       echo "$!" > "$pidfile"
-      signal_bar
       notify-send "Recording started" "$(basename "$out")"
     '';
   };

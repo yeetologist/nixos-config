@@ -27,15 +27,15 @@ let
     COLUMNS = [
         [
             ("Apps & Menus", BLUE, [
-                ("Mod + D",           "App launcher (Rofi)"),
+                ("Mod + D",           "App launcher"),
                 ("Mod + T",           "Terminal (Ghostty)"),
                 ("Mod + E",           "File manager (yazi)"),
                 ("Mod + Shift + E",   "File manager (Thunar)"),
                 ("Mod + P",           "Display menu (Win+P)"),
-                ("Mod + N",           "Notifications (SwayNC)"),
+                ("Mod + N",           "Notifications"),
                 ("Mod + V",           "Clipboard history"),
                 ("Mod + .",           "Emoji picker"),
-                ("Mod + X",           "Power menu"),
+                ("Mod + X",           "Session menu"),
                 ("Ctrl + Shift + Esc","Task Manager (btop)"),
                 ("Alt + Tab",         "Window switcher"),
                 ("Mod + Ctrl + V",    "Audio mixer"),
@@ -92,7 +92,7 @@ let
             ]),
             ("System", RED, [
                 ("Mod + Alt + L",       "Lock screen"),
-                ("Mod + B",             "Toggle Waybar"),
+                ("Mod + B",             "Toggle bar"),
                 ("Mod + Shift + P",     "Power off monitors"),
                 ("Mod + Esc",           "Toggle shortcut inhibit"),
                 ("Mod + Shift + /",     "This hotkey cheatsheet"),

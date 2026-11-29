@@ -170,7 +170,6 @@
   security = {
     polkit.enable = true; # required for privilege escalation in Niri/Wayland
     pam.services.login.enableGnomeKeyring = true; # auto-unlock secrets on login
-    pam.services.swaylock = {}; # allow swaylock to authenticate unlocks
   };
 
   # ---------------------------------------------------------------------------

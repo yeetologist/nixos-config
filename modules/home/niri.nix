@@ -58,22 +58,6 @@
       }
     ];
 
-    spawn-at-startup = [
-      {
-        command = [
-          "waybar"
-        ];
-      }
-      {
-        # Solid dark background; swap "-c" "#1a1b26" for "-i" "/path/to/img.png" "-m" "fill" anytime.
-        command = [
-          "swaybg"
-          "-c"
-          "#1a1b26"
-        ];
-      }
-    ];
-
     binds = {
       # Hotkey help overlay (custom 3-column cheatsheet is bound in modules/home/hotkey-overlay.nix)
       "Mod+Ctrl+Shift+Slash" = {
@@ -87,12 +71,12 @@
         action.spawn = "ghostty";
       };
       "Mod+D" = {
-        hotkey-overlay.title = "App launcher (Rofi)";
-        action.spawn = [ "rofi" "-show" "drun" ];
+        hotkey-overlay.title = "App launcher";
+        action.spawn = [ "noctalia" "msg" "panel-toggle" "launcher" ];
       };
       "Alt+Tab" = {
         hotkey-overlay.title = "Window switcher (Alt+Tab)";
-        action.spawn = [ "rofi" "-show" "window" ];
+        action.spawn = [ "noctalia" "msg" "window-switcher" ];
         repeat = false;
       };
       "Mod+E" = {
@@ -109,37 +93,37 @@
         repeat = false;
       };
       "Mod+N" = {
-        hotkey-overlay.title = "Notification center (SwayNC)";
-        action.spawn = [ "swaync-client" "-t" "-sw" ];
+        hotkey-overlay.title = "Notification center";
+        action.spawn = [ "noctalia" "msg" "panel-toggle" "control-center" "notifications" ];
         repeat = false;
       };
       "Mod+V" = {
         hotkey-overlay.title = "Clipboard history (Win+V)";
-        action.spawn = [ "clipboard-menu" ];
+        action.spawn = [ "noctalia" "msg" "panel-toggle" "clipboard" ];
         repeat = false;
       };
       "Mod+Period" = {
         hotkey-overlay.title = "Emoji picker (Win+.)";
-        action.spawn = [ "rofimoji" "--selector" "rofi" "--action" "type" "copy" ];
+        action.spawn = [ "noctalia" "msg" "panel-toggle" "launcher" "/emo " ];
         repeat = false;
       };
       "Mod+X" = {
         hotkey-overlay.title = "Power menu (Win+X)";
-        action.spawn = [ "power-menu" ];
+        action.spawn = [ "noctalia" "msg" "panel-toggle" "session" ];
         repeat = false;
       };
       "Mod+B" = {
-        hotkey-overlay.title = "Toggle Waybar show / hide";
-        action.spawn-sh = "pkill -USR1 -x .waybar-wrapped || pkill -USR1 -x waybar || waybar";
+        hotkey-overlay.title = "Toggle bar show / hide";
+        action.spawn = [ "noctalia" "msg" "bar-toggle" ];
         repeat = false;
       };
       "Super+Alt+L" = {
         hotkey-overlay.title = "Lock screen (Mod+Alt+L)";
-        action.spawn = "swaylock";
+        action.spawn = [ "noctalia" "msg" "session" "lock" ];
         repeat = false;
       };
 
-      # Audio controls (PipeWire / WirePlumber)
+      # Audio controls (Noctalia, shows the OSD)
       "Mod+Ctrl+V" = {
         hotkey-overlay.title = "Audio mixer (pavucontrol)";
         action.spawn-sh = "pkill -x pavucontrol || pavucontrol";
@@ -147,22 +131,22 @@
       };
       "XF86AudioRaiseVolume" = {
         hotkey-overlay.title = "Volume +10%";
-        action.spawn-sh = "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+ -l 1.0";
+        action.spawn = [ "noctalia" "msg" "volume-up" "10" ];
         allow-when-locked = true;
       };
       "XF86AudioLowerVolume" = {
         hotkey-overlay.title = "Volume -10%";
-        action.spawn-sh = "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1-";
+        action.spawn = [ "noctalia" "msg" "volume-down" "10" ];
         allow-when-locked = true;
       };
       "XF86AudioMute" = {
         hotkey-overlay.title = "Mute audio";
-        action.spawn-sh = "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
+        action.spawn = [ "noctalia" "msg" "volume-mute" ];
         allow-when-locked = true;
       };
       "XF86AudioMicMute" = {
         hotkey-overlay.title = "Mute microphone";
-        action.spawn-sh = "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle";
+        action.spawn = [ "noctalia" "msg" "mic-mute" ];
         allow-when-locked = true;
       };
 
@@ -192,25 +176,15 @@
         allow-when-locked = true;
       };
 
-      # Monitor Brightness controls (Must be a list in the new syntax)
+      # Monitor brightness controls (Noctalia, shows the OSD)
       "XF86MonBrightnessUp" = {
         hotkey-overlay.title = "Brightness +10%";
-        action.spawn = [
-          "brightnessctl"
-          "--class=backlight"
-          "set"
-          "+10%"
-        ];
+        action.spawn = [ "noctalia" "msg" "brightness-up" "10" ];
         allow-when-locked = true;
       };
       "XF86MonBrightnessDown" = {
         hotkey-overlay.title = "Brightness -10%";
-        action.spawn = [
-          "brightnessctl"
-          "--class=backlight"
-          "set"
-          "10%-"
-        ];
+        action.spawn = [ "noctalia" "msg" "brightness-down" "10" ];
         allow-when-locked = true;
       };
 

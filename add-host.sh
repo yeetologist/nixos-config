@@ -40,7 +40,7 @@ has_nvidia='grep -qs 0x10de /sys/bus/pci/devices/*/vendor'
 
 EOF
   on "$has_battery" 'services.power-profiles-daemon.enable = true; # battery: power profiles'
-  on "$has_battery" 'services.upower.enable = true;                # battery status for waybar etc.'
+  on "$has_battery" 'services.upower.enable = true;                # battery status for noctalia etc.'
   on "$has_bt"      'hardware.bluetooth.enable = true;'
   on "$has_nvidia"  'hardware.nvidia.open = true; services.xserver.videoDrivers = [ "nvidia" ]; # NVIDIA GPU'
   cat <<EOF

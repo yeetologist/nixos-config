@@ -10,10 +10,10 @@
     ./modules/home/git.nix
     ./modules/home/hotkey-overlay.nix
     ./modules/home/niri.nix
+    ./modules/home/noctalia.nix
     ./modules/home/nvim.nix
     ./modules/home/record-menu.nix
     ./modules/home/rofi.nix
-    ./modules/home/waybar.nix
     ./modules/home/mpv.nix
     ./modules/home/yazi.nix
     ./modules/home/zathura.nix
@@ -52,12 +52,10 @@
     # Browser & desktop
     brave
     xwayland-satellite # XWayland for apps that don't support Wayland yet
-    swaylock           # Wayland screen locker
 
     # Clipboard & desktop controls
     wl-clipboard       # wl-copy / wl-paste for Wayland
     playerctl          # MPRIS media control
-    brightnessctl      # backlight control
     pavucontrol        # PipeWire/PulseAudio volume mixer (per-app volume & device switching)
 
     # Development
