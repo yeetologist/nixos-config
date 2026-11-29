@@ -1,6 +1,6 @@
 # Host nixos-btw (VMware VM): everything that only makes sense inside the VM.
 # New machines: see docs/adding-a-device.md.
-{ config, pkgs, user, ... }:
+{ config, lib, pkgs, user, ... }:
 let
   owner = [ "uid=${toString config.users.users.${user}.uid}" "gid=${toString config.users.groups.users.gid}" ];
 in
@@ -33,6 +33,10 @@ in
       ln -s ${pkgs.uutils-coreutils-noprefix}/bin/* $out/bin/
     '';
   }) [ pkgs.coreutils pkgs.coreutils-full ];
+
+  # Noctalia Greeter crashes on VMware SVGA dmabuf ("protocol error 7"): render the greeter in software.
+  services.greetd.settings.default_session.command =
+    "env WLR_RENDERER=pixman LIBGL_ALWAYS_SOFTWARE=1 ${lib.getExe' config.services.displayManager.noctalia-greeter.package "noctalia-greeter-session"}";
 
   # VMware shared folders.
   fileSystems."/mnt/hgfs" = {
