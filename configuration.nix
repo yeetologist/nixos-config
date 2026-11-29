@@ -160,6 +160,13 @@
   programs.niri.package = pkgs.niri;
   programs.dconf.enable = true; # allows GTK apps to persist their settings
 
+  # Login screen: Noctalia Greeter on greetd (also enables AccountsService + Polkit).
+  services.displayManager.noctalia-greeter = {
+    enable   = true;
+    settings = { session.default = "niri"; user.default = user; };
+    passwordlessSyncUsers = [ user ]; # shell's "Sync greeter" applies wallpaper/palette without a prompt
+  };
+
   # GUI file manager (Mod+Shift+E) with trash, thumbnails, and removable-drive support
   programs.thunar.enable = true;
   programs.xfconf.enable = true;
