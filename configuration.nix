@@ -225,6 +225,22 @@
   hardware.enableRedistributableFirmware = true; # Wi-Fi cards, GPU microcode, etc.
 
   # ---------------------------------------------------------------------------
+  # Memory — compressed swap in RAM (zram, used first); disk swap stays for overflow & hibernate
+  # ---------------------------------------------------------------------------
+  zramSwap = {
+    enable = true;
+    algorithm = "zstd";
+    memoryPercent = 50;
+  };
+  boot.kernel.sysctl = {               # CachyOS / ArchWiki values for swap-on-zram
+    "vm.swappiness" = 180;             # RAM swap is cheap: prefer it over dropping file cache
+    "vm.page-cluster" = 0;             # no swap read-ahead; pointless for zram
+    "vm.watermark_boost_factor" = 0;
+    "vm.watermark_scale_factor" = 125;
+  };
+  boot.kernelParams = [ "zswap.enabled=0" ]; # zswap in front of zram would compress twice
+
+  # ---------------------------------------------------------------------------
   # Nix daemon
   # ---------------------------------------------------------------------------
   nix = {
