@@ -32,6 +32,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Luciole file manager (Noctalia). cachix branch + no nixpkgs follows = prebuilt from noctalia.cachix.org.
+    luciole.url = "github:noctalia-dev/luciole/cachix";
+
     # Google Antigravity 2.0 Base App + CLI (agy).
     antigravity-nix = {
       url = "github:jacopone/antigravity-nix";
@@ -64,6 +67,8 @@
 
         # Niri compositor system integration.
         inputs.niri.nixosModules.niri
+
+        inputs.luciole.nixosModules.default
 
         # nix-index DB (enables `nix-locate` and command-not-found hook).
         nix-index-database.nixosModules.nix-index

@@ -167,9 +167,8 @@
     passwordlessSyncUsers = [ user ]; # shell's "Sync greeter" applies wallpaper/palette without a prompt
   };
 
-  # GUI file manager (Mod+Shift+E) with trash, thumbnails, and removable-drive support
-  programs.thunar.enable = true;
-  programs.xfconf.enable = true;
+  # GUI file manager (Mod+Shift+E): Luciole (flake input); trash + network folders via gvfs below
+  programs.luciole.enable = true;
 
   # ---------------------------------------------------------------------------
   # Security
@@ -193,9 +192,8 @@
     };
 
     gnome.gnome-keyring.enable = true; # secret storage for GUI apps
-    udisks2.enable             = true; # removable drive / USB auto-mounting (udiskie, Thunar)
-    gvfs.enable                = true; # trash, MTP, network shares in Thunar
-    tumbler.enable             = true; # file thumbnails in Thunar
+    udisks2.enable             = true; # removable drive / USB auto-mounting (udiskie)
+    gvfs.enable                = true; # trash, MTP, network shares in Luciole
 
     # btrfs health checks — scrubs read every block and verifies checksums.
     btrfs.autoScrub = {
@@ -274,10 +272,12 @@
       substituters = [
         "https://nix-community.cachix.org"
         "https://herdr.cachix.org"
+        "https://noctalia.cachix.org"
       ];
       trusted-public-keys = [
         "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
         "herdr.cachix.org-1:3nH7IStRsS0ASfdonA0DCRR2ZrSCeWitZ7Kwew0cR4I="
+        "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
       ];
     };
   };

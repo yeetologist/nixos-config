@@ -84,8 +84,8 @@
         action.spawn = [ "ghostty" "-e" "yazi" ];
       };
       "Mod+Shift+E" = {
-        hotkey-overlay.title = "File manager (Thunar)";
-        action.spawn = "thunar";
+        hotkey-overlay.title = "File manager (Luciole)";
+        action.spawn = "luciole";
       };
       "Ctrl+Shift+Escape" = {
         hotkey-overlay.title = "Task Manager (btop)";

@@ -30,7 +30,7 @@ let
                 ("Mod + D",           "App launcher"),
                 ("Mod + T",           "Terminal (Ghostty)"),
                 ("Mod + E",           "File manager (yazi)"),
-                ("Mod + Shift + E",   "File manager (Thunar)"),
+                ("Mod + Shift + E",   "File manager (Luciole)"),
                 ("Mod + P",           "Display menu (Win+P)"),
                 ("Mod + N",           "Notifications"),
                 ("Mod + V",           "Clipboard history"),
