@@ -1,5 +1,5 @@
 # modules/home/record-menu.nix
-# Wayland port of dmenurecord: Rofi screen / region / audio recorder on Mod+Alt+R
+# Wayland port of dmenurecord: noctalia dmenu screen / region / audio recorder on Mod+Alt+R
 # using wf-recorder + slurp, with start / stop notifications.
 { pkgs, ... }:
 let
@@ -45,7 +45,8 @@ let
         fi
       fi
 
-      if pkill -x rofi 2>/dev/null; then
+      if pgrep -f 'noctalia dmenu' >/dev/null; then
+        noctalia msg panel-close >/dev/null
         exit 0
       fi
 
@@ -55,7 +56,7 @@ let
         "󰩭  Region (video only)" \
         "󰩭  Region + Audio" \
         "󰍬  Audio only (FLAC)" \
-        | rofi -dmenu -i -p "Record") || exit 0
+        | noctalia dmenu -p "Record") || exit 0
       [[ -n "$choice" ]] || exit 0
 
       mkdir -p "$outdir"

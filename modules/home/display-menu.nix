@@ -1,6 +1,6 @@
 # modules/home/display-menu.nix
 # Windows Win+P style display switcher + resolution/scale/rotation/position
-# picker for niri, driven by Rofi and `niri msg output`.
+# picker for niri, driven by `noctalia dmenu` and `niri msg output`.
 { pkgs, ... }:
 let
   displayMenu = pkgs.writeShellApplication {
@@ -14,14 +14,15 @@ let
     ];
     text = ''
       # Pressing Mod+P while the menu is already open closes it.
-      if pkill -x rofi 2>/dev/null; then
+      if pgrep -f 'noctalia dmenu' >/dev/null; then
+        noctalia msg panel-close >/dev/null
         exit 0
       fi
 
       menu() {
         local prompt="$1"
         local items="$2"
-        printf '%s\n' "$items" | rofi -dmenu -i -p "$prompt"
+        printf '%s\n' "$items" | noctalia dmenu -p "$prompt"
       }
 
       stop_mirror() {
