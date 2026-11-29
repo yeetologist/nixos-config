@@ -9,13 +9,21 @@
     systemd.enable = true; # starts with the niri session, restarts on crash / config change
 
     settings = {
+      # No animations anywhere: panels, wallpaper changes, lock/unlock, idle dim.
+      shell.animation.enabled = false;
+      lockscreen = { transition = [ ]; transition_duration = 0; };
+      idle.pre_action_fade_seconds = 0;
+
       theme = {
         mode = "dark";
         source = "builtin";
         builtin = "Gruvbox";
       };
 
-      wallpaper.fill_color = "#1a1b26"; # solid background until an image is picked
+      wallpaper = {
+        fill_color = "#1a1b26"; # solid background until an image is picked
+        transition_duration = 0;
+      };
 
       # Fixed 06:00-19:00 day; off by default, toggle from the bar / control center.
       location = {
