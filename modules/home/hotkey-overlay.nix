@@ -1,5 +1,5 @@
 # modules/home/hotkey-overlay.nix
-# Searchable hotkey cheatsheet on Mod+Shift+/: every niri bind with a hotkey-overlay.title, shown in noctalia dmenu.
+# Shortcut palette on Mod+Shift+/: every niri bind with a hotkey-overlay.title, searchable in noctalia dmenu; Enter runs it.
 { config, lib, pkgs, ... }:
 let
   pretty = lib.replaceStrings
@@ -40,7 +40,16 @@ let
   in hit.cat;
   catIndex = name: lib.lists.findFirstIndex (c: c.name == name) 0 categories;
 
+  # bind action { name = args; } -> niri msg action name -- args (same effect as pressing the key).
+  # shortcut: attrset args (named flags like screenshot.show-pointer) aren't mapped; such rows only show. Add flag mapping if one appears.
+  actionCmd = action: let
+    name = lib.head (lib.attrNames action);
+    args = action.${name};
+  in if lib.isAttrs args then null
+     else [ "niri" "msg" "action" name ] ++ lib.optionals (args != [ ]) ([ "--" ] ++ map toString (lib.toList args));
+
   titled = lib.filter (b: b.title != null && !b.hidden) (lib.mapAttrsToList (key: b: {
+    cmd = actionCmd b.action;
     key = pretty key;
     title = b.hotkey-overlay.title or null;
     hidden = b.hotkey-overlay.hidden or false;
@@ -51,8 +60,10 @@ let
     if ia != ib then ia < ib else a.title < b.title) rows;
 
   # "glyph  key   title<TAB>category": noctalia dmenu shows the part after the tab as subtitle.
-  cheatsheet = pkgs.writeText "hotkeys.txt" (lib.concatMapStrings (b:
-    "${(lib.elemAt categories (catIndex b.cat)).glyph}  ${b.key}   ${b.title}\t${b.cat}\n") sorted);
+  label = b: "${(lib.elemAt categories (catIndex b.cat)).glyph}  ${b.key}   ${b.title}";
+  cheatsheet = pkgs.writeText "hotkeys.txt" (lib.concatMapStrings (b: "${label b}\t${b.cat}\n") sorted);
+  runCases = lib.concatMapStrings (b: "    ${lib.escapeShellArg (label b)}) exec ${lib.escapeShellArgs b.cmd} ;;\n")
+    (lib.filter (b: b.cmd != null) sorted);
 
   hotkeyOverlay = pkgs.writeShellApplication {
     name = "hotkey-overlay";
@@ -63,7 +74,11 @@ let
         noctalia msg panel-close >/dev/null
         exit 0
       fi
-      noctalia dmenu -p "Shortcuts" < ${cheatsheet} >/dev/null || true # view only: selection is discarded
+      choice=$(noctalia dmenu -p "Shortcuts" < ${cheatsheet}) || exit 0
+      choice=''${choice%%$'\t'*} # drop the category subtitle
+      # Unmatched (freeform typed text) falls through and is ignored on purpose.
+      case "$choice" in
+${runCases}      esac
     '';
   };
 in
@@ -71,7 +86,7 @@ in
   home.packages = [ hotkeyOverlay ];
 
   programs.niri.settings.binds."Mod+Shift+Slash" = {
-    hotkey-overlay.title = "Search hotkey cheatsheet";
+    hotkey-overlay.title = "Shortcut palette (search & run)";
     action.spawn = [ "hotkey-overlay" ];
     repeat = false;
   };
