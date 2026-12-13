@@ -61,7 +61,7 @@ in
 
     # CLI tools (ripgrep, file, yt-dlp, fastfetch are already shared)
     eza bat fd jq yq-go sd dust ncdu procs hyperfine tokei difftastic duckdb xh
-    fzf ffmpeg imagemagick poppler-utils rclone _7zz rsync   # gh, nushell: shared modules
+    fzf ffmpeg imagemagick poppler-utils rclone _7zz rsync   # gh, zsh: shared modules
     dnsutils                                                  # dig, for test-dns
 
     # Global dev tools (nodejs is already shared in root home.nix)
@@ -94,7 +94,7 @@ in
     # };
   }; }];
 
-  programs.zoxide.enable = true;                         # `z <dir>`, hooks into nushell
+  programs.zoxide.enable = true;                         # `z <dir>`, hooks into zsh
   programs.direnv = { enable = true; nix-direnv.enable = true; }; # per-project dev shells on `cd`
 
   # Laptop-only desktop services: idle suspend and low-battery alerts.

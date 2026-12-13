@@ -55,8 +55,8 @@ in
     };
 
     keymap.mgr.prepend_keymap = [
-      { on = [ "Q" ]; run = ''shell 'ghostty --working-directory="$PWD" -e nu' --orphan; quit''; desc = "Exit Yazi and open nushell here"; }
-      { on = [ "c" "r" ]; run = ''shell 'nu /data/dl/Programs/bin/copy-rclone-yazi.nu %s' --block''; desc = "Rclone copy selection (bypass VFS cache)"; }
+      { on = [ "Q" ]; run = ''shell 'ghostty --working-directory="$PWD" -e zsh' --orphan; quit''; desc = "Exit Yazi and open zsh here"; }
+      { on = [ "c" "r" ]; run = ''shell '${pkgs.nushell}/bin/nu /data/dl/Programs/bin/copy-rclone-yazi.nu %s' --block''; desc = "Rclone copy selection (bypass VFS cache)"; }
     ];
   };
 }

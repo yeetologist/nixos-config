@@ -17,7 +17,7 @@
     ./modules/home/yazi.nix
     ./modules/home/zathura.nix
     ./modules/home/starship.nix
-    ./modules/home/nushell.nix
+    ./modules/home/zsh.nix
     ./modules/home/gh.nix
     ./modules/home/zed.nix
   ];
