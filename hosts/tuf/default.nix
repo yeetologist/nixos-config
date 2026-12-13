@@ -11,7 +11,9 @@ in
   home-manager.users.${user}.imports = [ ./home.nix ];
 
   # --- ASUS laptop ----------------------------------------------------------------
-  services.asusd.enable = true;                 # fan profiles, keyboard backlight, charge limit (G-Helper / Armoury Crate)
+  services.asusd.enable = true;                 # fan profiles, keyboard backlight, charge limit, rog-control-center GUI
+  services.asusd.enableUserService = true;      # user daemon for rog-control-center / notifications
+  services.supergfxd.enable = true;             # GPU mode switching (`supergfxctl` + rog-control-center GPU tab)
   services.power-profiles-daemon.enable = true; # asusd drives the platform profile through it
   services.upower.enable = true;                # battery status
   hardware.bluetooth.enable = true;             # Realtek Bluetooth (wifi: rtw89, in the kernel)
