@@ -51,7 +51,7 @@ in
     # Dev apps
     inputs.antigravity-nix.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.antigravity-nix.packages.${pkgs.stdenv.hostPlatform.system}.google-antigravity-cli
-    t3code jetbrains-toolbox android-studio android-tools github-desktop
+    codex t3code jetbrains-toolbox android-studio android-tools github-desktop
 
     # Chat, media, reading
     vesktop ayugram-desktop calibre suwayomi-server   # zotero: nixpkgs builds it on EOL Firefox ESR 140 (insecure)
