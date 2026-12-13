@@ -45,7 +45,7 @@ let
 in
 {
   home.packages = map binScript binScriptNames ++ (with pkgs; [
-    # Browsers (brave is in the shared home.nix)
+    # Browsers (brave-origin is in the shared home.nix)
     firefox google-chrome
 
     # Dev apps

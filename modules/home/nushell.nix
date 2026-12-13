@@ -1,4 +1,4 @@
-{ lib, host, ... }:
+{ lib, user, host, ... }:
 
 {
   # Login and interactive shell (users.users.<user>.shell in configuration.nix).
@@ -20,7 +20,7 @@
     # nushell has its own builtins for those. mkForce: HM would otherwise copy home.shellAliases.
     shellAliases = lib.mkForce {
       # NixOS
-      up  = "sudo nixos-rebuild switch --refresh --flake github:yeetologist/nixos-config#${host}";
+      up  = "sudo nixos-rebuild switch --flake /home/${user}/nixos-config#${host}";
       btw = "echo 'I use NixOS, btw'";
 
       # Editor
