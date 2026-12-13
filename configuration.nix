@@ -83,11 +83,11 @@
     EDITOR               = "nvim";
     VISUAL               = "nvim";
     NIXPKGS_ALLOW_UNFREE = "1";
-    SSL_CERT_FILE        = "/etc/ssl/certs/ca-bundle.crt"; # needed by uv standalone Python / non-Nix binaries
   };
 
   # Use $HOME (not ${HOME}) so pam_env can rewrite it to @{HOME} for early PAM.
   environment.sessionVariables = {
+    SSL_CERT_FILE               = "/etc/ssl/certs/ca-bundle.crt"; # needed by uv standalone Python / non-Nix binaries
     XDG_CACHE_HOME              = "$HOME/.cache";
     XDG_CONFIG_HOME             = "$HOME/.config";
     XDG_BIN_HOME                = "$HOME/.local/bin";
