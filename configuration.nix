@@ -80,9 +80,10 @@
   # Environment
   # ---------------------------------------------------------------------------
   environment.variables = {
-    EDITOR           = "nvim";
-    VISUAL           = "nvim";
+    EDITOR               = "nvim";
+    VISUAL               = "nvim";
     NIXPKGS_ALLOW_UNFREE = "1";
+    SSL_CERT_FILE        = "/etc/ssl/certs/ca-bundle.crt"; # needed by uv standalone Python / non-Nix binaries
   };
 
   # Use $HOME (not ${HOME}) so pam_env can rewrite it to @{HOME} for early PAM.
