@@ -93,6 +93,7 @@
     };
 
     extraConfig = ''
+      $env.SSL_CERT_FILE = "/etc/ssl/certs/ca-bundle.crt"
       $env.config.show_banner = false
       $env.config.edit_mode = "vi"
 
