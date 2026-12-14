@@ -148,13 +148,13 @@
         repeat = false;
       };
       "XF86AudioRaiseVolume" = {
-        hotkey-overlay.title = "Volume +10%";
-        action.spawn = [ "noctalia" "msg" "volume-up" "10" ];
+        hotkey-overlay.title = "Volume +5%";
+        action.spawn = [ "noctalia" "msg" "volume-up" "5" ];
         allow-when-locked = true;
       };
       "XF86AudioLowerVolume" = {
-        hotkey-overlay.title = "Volume -10%";
-        action.spawn = [ "noctalia" "msg" "volume-down" "10" ];
+        hotkey-overlay.title = "Volume -5%";
+        action.spawn = [ "noctalia" "msg" "volume-down" "5" ];
         allow-when-locked = true;
       };
       "XF86AudioMute" = {
@@ -196,13 +196,13 @@
 
       # Monitor brightness controls (Noctalia, shows the OSD)
       "XF86MonBrightnessUp" = {
-        hotkey-overlay.title = "Brightness +10%";
-        action.spawn = [ "noctalia" "msg" "brightness-up" "10" ];
+        hotkey-overlay.title = "Brightness +5%";
+        action.spawn = [ "noctalia" "msg" "brightness-up" "5" ];
         allow-when-locked = true;
       };
       "XF86MonBrightnessDown" = {
-        hotkey-overlay.title = "Brightness -10%";
-        action.spawn = [ "noctalia" "msg" "brightness-down" "10" ];
+        hotkey-overlay.title = "Brightness -5%";
+        action.spawn = [ "noctalia" "msg" "brightness-down" "5" ];
         allow-when-locked = true;
       };
 
