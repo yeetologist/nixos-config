@@ -229,6 +229,17 @@
     la = "ls -la";
   };
 
+  programs.fzf = {
+    enable = true;
+    enableZshIntegration = true;
+    enableBashIntegration = true;
+    defaultOptions = [
+      "--height 40%"
+      "--layout=reverse"
+      "--border"
+    ];
+  };
+
   # Ensure the zsh history directory exists before HM activation writes .zshrc
   home.activation.mkZshCacheDir = config.lib.dag.entryBefore [ "writeBoundary" ] ''
     mkdir -p "$HOME/.cache/zsh"
