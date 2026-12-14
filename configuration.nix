@@ -151,9 +151,17 @@
   # ---------------------------------------------------------------------------
   # Wayland / XDG portals
   # niri-flake enables xdg.portal, adds xdg-desktop-portal-gnome (screencast),
-  # and ships niri-portals.conf via configPackages; add the GTK portal here.
+  # and ships niri-portals.conf via configPackages; add the GTK portal here
+  # and route FileChooser to Luciole (gnome delegates it to Nautilus).
   # ---------------------------------------------------------------------------
   xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+  xdg.portal.config.niri = {
+    default = [ "gnome" "gtk" ];
+    "org.freedesktop.impl.portal.Access" = [ "gtk" ];
+    "org.freedesktop.impl.portal.Notification" = [ "gtk" ];
+    "org.freedesktop.impl.portal.Secret" = [ "gnome-keyring" ];
+    "org.freedesktop.impl.portal.FileChooser" = [ "luciole" "gtk" ];
+  };
 
   # ---------------------------------------------------------------------------
   # Desktop — Niri (Wayland compositor)
