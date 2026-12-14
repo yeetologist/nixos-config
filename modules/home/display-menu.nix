@@ -184,24 +184,28 @@ let
         niri msg output "$target" on
 
         if [[ "$choice" == "auto" ]]; then
+          niri msg output "$ref" position auto
           niri msg output "$target" position auto
           exit 0
         fi
 
         # Re-read logical geometry after ensuring both displays are on.
         outputs_json=$(niri msg --json outputs)
-        local rx ry rw rh tw th nx ny
-        read -r rx ry rw rh < <(printf '%s' "$outputs_json" | jq -r --arg o "$ref" '.[$o].logical | "\(.x) \(.y) \(.width) \(.height)"')
+        local rw rh tw th nx ny
+        read -r rw rh < <(printf '%s' "$outputs_json" | jq -r --arg o "$ref" '.[$o].logical | "\(.width) \(.height)"')
         read -r tw th < <(printf '%s' "$outputs_json" | jq -r --arg o "$target" '.[$o].logical | "\(.width) \(.height)"')
 
         case "$choice" in
-          Right*) nx=$((rx + rw)); ny=$ry ;;
-          Left*)  nx=$((rx - tw)); ny=$ry ;;
-          Above*) nx=$rx; ny=$((ry - th)) ;;
-          Below*) nx=$rx; ny=$((ry + rh)) ;;
+          Right*) nx=$rw;      ny=0 ;;
+          Left*)  nx=$((-tw)); ny=0 ;;
+          Above*) nx=0;        ny=$((-th)) ;;
+          Below*) nx=0;        ny=$rh ;;
           *)      exit 0 ;;
         esac
 
+        # Pin both outputs explicitly — otherwise Niri auto-places an
+        # unpositioned $ref to the right of $target.
+        niri msg output "$ref" position set -- 0 0
         niri msg output "$target" position set -- "$nx" "$ny"
       }
 

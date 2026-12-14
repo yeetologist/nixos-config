@@ -5,6 +5,22 @@
     animations.enable = false; # Disables ALL animations in niri
     hotkey-overlay.hide-not-bound = true;
 
+    outputs = {
+      "eDP-2" = {
+        scale = 1.25;
+        position = { x = 0; y = 0; };
+      };
+      "DP-1" = {
+        mode = {
+          width = 2560;
+          height = 1440;
+          refresh = 179.999;
+        };
+        scale = 1.0;
+        position = { x = 2048; y = 0; };
+      };
+    };
+
     input = {
       keyboard = {
         xkb = {
