@@ -15,6 +15,11 @@
       fi
     '';
 
+    # Load local untracked secrets (kept outside git and /nix/store).
+    envExtra = ''
+      [ -f "$HOME/.config/secrets/cliproxy.env" ] && source "$HOME/.config/secrets/cliproxy.env"
+    '';
+
     # -------------------------------------------------------------------------
     # Shell options  (setopt)
     # -------------------------------------------------------------------------
@@ -238,8 +243,9 @@
     grf   = "git reflog";
     grh   = "git reset --hard HEAD~";
 
-    c  = "claude";
-    la = "ls -la";
+    c         = "claude";
+    la        = "ls -la";
+    agy-proxy = ''GOOGLE_GEMINI_BASE_URL="https://cliproxy.maxlow.my.id" GEMINI_API_KEY="$CLIPROXY_API_KEY" agy --settings "$HOME/cliproxy-agy.json"'';
   };
 
   programs.fzf = {
