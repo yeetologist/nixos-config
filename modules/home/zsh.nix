@@ -133,6 +133,18 @@
 
         # `y` (yazi, cd on exit) comes from programs.yazi's zsh integration.
 
+        # gh wrapper: auto-select prototemp under ~/Documents/Github-proto, yeetologist elsewhere
+        gh() {
+          if [[ "''${1:-}" == "auth" ]] && [[ "''${2:-}" == "login" || "''${2:-}" == "logout" || "''${2:-}" == "refresh" || "''${2:-}" == "switch" ]]; then
+            command gh "$@"
+            return
+          fi
+          case "$PWD/" in
+            "$HOME/Documents/Github-proto/"*) gh-proto "$@" ;;
+            *) gh-yeet "$@" ;;
+          esac
+        }
+
         # mpv wrapper: load audio_history.lua only for audio files
         mpv() {
           local is_audio=0

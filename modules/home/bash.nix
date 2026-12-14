@@ -23,6 +23,18 @@
           --format='format:%C(bold green)%h%C(reset) - %C(bold cyan)%aD%C(reset) %C(bold green)(%ar)%C(reset)%C(bold yellow)%d%C(reset)%n          %C(white)%s%C(reset) %C(dim white)- %an%C(reset)'
       }
 
+      # gh wrapper: auto-select prototemp under ~/Documents/Github-proto, yeetologist elsewhere
+      gh() {
+        if [[ "''${1:-}" == "auth" ]] && [[ "''${2:-}" == "login" || "''${2:-}" == "logout" || "''${2:-}" == "refresh" || "''${2:-}" == "switch" ]]; then
+          command gh "$@"
+          return
+        fi
+        case "$PWD/" in
+          "$HOME/Documents/Github-proto/"*) gh-proto "$@" ;;
+          *) gh-yeet "$@" ;;
+        esac
+      }
+
       # mpv wrapper: load audio_history.lua only for audio files
       mpv() {
         local is_audio=0
