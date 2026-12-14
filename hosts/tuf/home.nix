@@ -104,6 +104,13 @@ in
     action = "lock_and_suspend";
   };
 
+  # 4th dedicated top key (Armoury Crate / ROG key, XF86Launch3) -> toggle ROG Control Center.
+  programs.niri.settings.binds."XF86Launch3" = {
+    hotkey-overlay.title = "ROG Control Center";
+    action.spawn-sh = "pkill -f '(^|/)rog-control-center($| )' || rog-control-center";
+    repeat = false;
+  };
+
   systemd.user.services.herdr-web = {
     Unit.Description = "Herdr web terminal via ttyd (localhost only; exposed via cloudflared)";
     Service = {
