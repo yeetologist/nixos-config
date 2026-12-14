@@ -104,6 +104,16 @@ in
     action = "lock_and_suspend";
   };
 
+  systemd.user.services.herdr-web = {
+    Unit.Description = "Herdr web terminal via ttyd (localhost only; exposed via cloudflared)";
+    Service = {
+      ExecStart = "${pkgs.ttyd}/bin/ttyd --interface 127.0.0.1 --port 7681 --writable -t titleFixed=Herdr ${pkgs.zsh}/bin/zsh -lc 'exec ${inputs.herdr-nix.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/herdr'";
+      Restart = "on-failure";
+      RestartSec = "3s";
+    };
+    Install.WantedBy = [ "default.target" ];
+  };
+
   systemd.user.services.low-battery-alert = {
     Unit.Description = "Send critical notification on low battery";
     Service = {
