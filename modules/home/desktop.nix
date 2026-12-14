@@ -1,6 +1,60 @@
 # modules/home/desktop.nix
 # Everyday Windows-style desktop apps, file associations, tray, and dark theme.
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
+let
+  zedMimeTypes = [
+    # Plain text, docs, logs, data/config
+    "text/plain"
+    "application/x-zerosize"
+    "text/markdown"
+    "text/csv"
+    "text/x-log"
+    "application/json"
+    "application/yaml"
+    "application/x-yaml"
+    "text/yaml"
+    "application/toml"
+    "application/xml"
+    "text/xml"
+
+    # Web
+    "text/html"
+    "text/css"
+    "text/x-scss"
+    "text/javascript"
+    "application/javascript"
+    "text/x-typescript"
+    "text/vnd.trolltech.linguist" # .ts (text) in shared-mime-info
+    "application/x-tiled-tsx"     # .tsx in shared-mime-info
+
+    # Systems & backend languages
+    "text/x-nix"
+    "text/x-python"
+    "text/rust"
+    "text/x-go"
+    "text/x-csrc"
+    "text/x-chdr"
+    "text/x-c++src"
+    "text/x-c++hdr"
+    "text/x-java"
+    "text/x-kotlin"
+    "text/x-csharp"
+    "application/x-php"
+    "application/x-ruby"
+    "text/x-lua"
+    "application/vnd.dart"
+
+    # Shell, SQL, DevOps
+    "text/x-shellscript"
+    "application/x-shellscript"
+    "application/x-fishscript"
+    "application/sql"
+    "text/x-dockerfile"
+    "text/x-makefile"
+    "text/x-cmake"
+    "text/x-patch"
+  ];
+in
 {
   home.packages = with pkgs; [
     loupe    # Wayland image viewer (PNG/JPG/WebP/GIF/SVG/AVIF)
@@ -11,7 +65,7 @@
   # ---------------------------------------------------------------------------
   xdg.mimeApps = {
     enable = true;
-    defaultApplications = {
+    defaultApplications = (lib.genAttrs zedMimeTypes (_: "dev.zed.Zed.desktop")) // {
       "image/png"              = "org.gnome.Loupe.desktop";
       "image/jpeg"             = "org.gnome.Loupe.desktop";
       "image/gif"              = "org.gnome.Loupe.desktop";
@@ -32,7 +86,6 @@
       "audio/wav"              = "mpv.desktop";
       "audio/mp4"              = "mpv.desktop";
       "inode/directory"        = "dev.noctalia.luciole.desktop";
-      "text/html"              = "brave-origin.desktop";
       "x-scheme-handler/http"  = "brave-origin.desktop";
       "x-scheme-handler/https" = "brave-origin.desktop";
     };
