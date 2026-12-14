@@ -50,7 +50,9 @@
   # ---------------------------------------------------------------------------
   home.packages = with pkgs; [
     # Browser & desktop
-    brave-origin
+    (brave-origin.override {
+      commandLineArgs = [ "--enable-blink-features=MiddleClickAutoscroll" ];
+    })
     xwayland-satellite # XWayland for apps that don't support Wayland yet
 
     # Clipboard & desktop controls
