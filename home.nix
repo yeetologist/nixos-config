@@ -60,7 +60,7 @@
 
     # Development
     nodejs
-    inputs.herdr-nix.packages.${pkgs.stdenv.hostPlatform.system}.default
+    inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.herdr
 
     # Shell utilities
     tldr

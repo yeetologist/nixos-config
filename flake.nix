@@ -26,20 +26,18 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Herdr terminal workspace manager (official prebuilt release binaries).
-    herdr-nix = {
-      url = "github:herdrdev/herdr-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     # Luciole file manager (Noctalia). cachix branch + no nixpkgs follows = prebuilt from noctalia.cachix.org.
     luciole.url = "github:noctalia-dev/luciole/cachix";
 
-    # Google Antigravity 2.0 Base App + CLI (agy).
+    # Google Antigravity 2.0 Base App (CLI moved to llm-agents).
     antigravity-nix = {
       url = "github:jacopone/antigravity-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Daily-updated AI coding agents & tools (codex, claude-code, agy, opencode2, rtk, herdr, t3code-desktop).
+    # No nixpkgs follows = prebuilt from cache.numtide.com.
+    llm-agents.url = "github:numtide/llm-agents.nix";
   };
 
   # ---------------------------------------------------------------------------

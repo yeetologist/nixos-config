@@ -3,6 +3,8 @@
 { pkgs, lib, inputs, ... }:
 
 let
+  llmAgents = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
+
   # Nushell scripts shared with Windows (private repo yeetologist/bin-scripts on the E:/data drive).
   # Secrets (alldebrid_key.txt, nextdns_keys.json) sit next to them, gitignored, never in this repo.
   binScripts = "/data/dl/Programs/bin";
@@ -48,10 +50,17 @@ in
     # Browsers (brave-origin is in the shared home.nix)
     firefox google-chrome
 
+    # AI agents & companion tools (centralized on numtide/llm-agents.nix)
+    llmAgents.antigravity-cli
+    llmAgents.codex
+    llmAgents.claude-code
+    llmAgents.opencode2
+    llmAgents.rtk
+    llmAgents.t3code-desktop
+
     # Dev apps
     inputs.antigravity-nix.packages.${pkgs.stdenv.hostPlatform.system}.default
-    inputs.antigravity-nix.packages.${pkgs.stdenv.hostPlatform.system}.google-antigravity-cli
-    codex t3code jetbrains-toolbox android-studio android-tools github-desktop
+    jetbrains-toolbox android-studio android-tools github-desktop
 
     # Chat, media, reading
     vesktop ayugram-desktop calibre suwayomi-server   # zotero: nixpkgs builds it on EOL Firefox ESR 140 (insecure)
@@ -65,7 +74,7 @@ in
     dnsutils                                                  # dig, for test-dns
 
     # Global dev tools (nodejs is already shared in root home.nix)
-    python3 uv ruff rustup bun rtk opencode claude-code firebase-tools supabase-cli
+    python3 uv ruff rustup bun firebase-tools supabase-cli
   ]);
 
   # Inline module: low-battery-alert below also sets systemd.user.services.
@@ -114,7 +123,7 @@ in
   systemd.user.services.herdr-web = {
     Unit.Description = "Herdr web terminal via ttyd (localhost only; exposed via cloudflared)";
     Service = {
-      ExecStart = "${pkgs.ttyd}/bin/ttyd --interface 127.0.0.1 --port 7681 --writable -t titleFixed=Herdr ${pkgs.zsh}/bin/zsh -lc 'exec ${inputs.herdr-nix.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/herdr'";
+      ExecStart = "${pkgs.ttyd}/bin/ttyd --interface 127.0.0.1 --port 7681 --writable -t titleFixed=Herdr ${pkgs.zsh}/bin/zsh -lc 'exec ${llmAgents.herdr}/bin/herdr'";
       Restart = "on-failure";
       RestartSec = "3s";
     };
