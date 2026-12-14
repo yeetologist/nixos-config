@@ -18,6 +18,8 @@
         tap = true;
         dwt = true;
         natural-scroll = true;
+        accel-speed = 0.3;
+        accel-profile = "adaptive";
       };
       mouse = {
         accel-profile = "flat";
