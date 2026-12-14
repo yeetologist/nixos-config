@@ -99,6 +99,9 @@
     CARGO_HOME                  = "$HOME/.local/share/cargo";
     GOPATH                      = "$HOME/.local/share/go";
     NODE_REPL_HISTORY           = "$HOME/.local/share/node_repl_history";
+    CLAUDE_CONFIG_DIR           = "$HOME/.config/claude";
+    CODEX_HOME                  = "$HOME/.config/codex";
+    FREEHAND_HOME               = "$HOME/.config/freehand";
     _JAVA_AWT_WM_NONREPARENTING = "1";
   };
 
@@ -265,8 +268,9 @@
     optimise.automatic = true; # hard-link identical files in the store
 
     settings = {
-      experimental-features = [ "nix-command" "flakes" ];
-      auto-optimise-store   = true;  # dedupe each new path on write (replaceDependencies copies)
+      experimental-features    = [ "nix-command" "flakes" ];
+      use-xdg-base-directories = true;
+      auto-optimise-store      = true;  # dedupe each new path on write (replaceDependencies copies)
       max-jobs              = "auto"; # parallel builds = number of CPUs
       cores                 = 0;      # each job uses all available cores
 
