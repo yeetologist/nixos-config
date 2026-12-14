@@ -65,7 +65,7 @@ in
     dnsutils                                                  # dig, for test-dns
 
     # Global dev tools (nodejs is already shared in root home.nix)
-    uv ruff rustup bun opencode claude-code firebase-tools supabase-cli
+    python3 uv ruff rustup bun rtk opencode claude-code firebase-tools supabase-cli
   ]);
 
   # Inline module: low-battery-alert below also sets systemd.user.services.
