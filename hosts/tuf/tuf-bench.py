@@ -1,5 +1,6 @@
 """Short, fixed-work CPU efficiency comparison for the TUF A15."""
 import argparse
+import fcntl
 from benchlog import BenchLog
 import hashlib
 import os
@@ -164,6 +165,12 @@ def main(binary, args):
 
 if __name__ == '__main__':
     try:
-        main(sys.argv[1], sys.argv[2:])
+        # The system coordinator and this root benchmark share an exclusive lease.
+        if os.geteuid() == 0:
+            with open('/run/tuf-control.lock', 'a') as lease:
+                fcntl.flock(lease, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                main(sys.argv[1], sys.argv[2:])
+        else:
+            main(sys.argv[1], sys.argv[2:])
     except (KeyboardInterrupt, EOFError, OSError, RuntimeError, subprocess.TimeoutExpired) as exc:
         sys.exit(f'Stopped: {exc or type(exc).__name__}')

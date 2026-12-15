@@ -7,6 +7,10 @@
   # copies being downloaded and built.
   # ---------------------------------------------------------------------------
   inputs = {
+    tuf-control = {
+      url = "github:yeetologist/tuf-control";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
     home-manager = {
