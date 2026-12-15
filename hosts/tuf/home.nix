@@ -127,45 +127,45 @@ in
     Install.WantedBy = [ "default.target" ];
   };
 
-  systemd.user.services.low-battery-alert = {
-    Unit.Description = "Send critical notification on low battery";
-    Service = {
-      Type = "oneshot";
-      ExecStart = "${pkgs.writeShellApplication {
-        name = "low-battery-alert";
-        runtimeInputs = with pkgs; [ libnotify coreutils ];
-        text = ''
-          state="/tmp/low-battery-notified"
-          for bat in /sys/class/power_supply/BAT*; do
-            [[ -r "$bat/capacity" && -r "$bat/status" ]] || continue
-            cap=$(cat "$bat/capacity")
-            status=$(cat "$bat/status")
-            if [[ "$status" != "Discharging" ]]; then
-              rm -f "$state"
-              exit 0
-            fi
-            prev=$(cat "$state" 2>/dev/null || echo 100)
-            if (( cap <= 7 && prev > 7 )); then
-              notify-send -u critical "Battery critical ($cap%)" "Plug in charger now."
-              echo 7 > "$state"
-            elif (( cap <= 15 && prev > 15 )); then
-              notify-send -u critical "Battery low ($cap%)" "Plug in charger soon."
-              echo 15 > "$state"
-            fi
-          done
-        '';
-      }}/bin/low-battery-alert";
-    };
-  };
-
-  systemd.user.timers.low-battery-alert = {
-    Unit.Description = "Check laptop battery level every 2 minutes";
-    Timer = {
-      OnBootSec = "1m";
-      OnUnitActiveSec = "2m";
-    };
-    Install.WantedBy = [ "timers.target" ];
-  };
+  # systemd.user.services.low-battery-alert = {
+  #   Unit.Description = "Send critical notification on low battery";
+  #   Service = {
+  #     Type = "oneshot";
+  #     ExecStart = "${pkgs.writeShellApplication {
+  #       name = "low-battery-alert";
+  #       runtimeInputs = with pkgs; [ libnotify coreutils ];
+  #       text = ''
+  #         state="/tmp/low-battery-notified"
+  #         for bat in /sys/class/power_supply/BAT*; do
+  #           [[ -r "$bat/capacity" && -r "$bat/status" ]] || continue
+  #           cap=$(cat "$bat/capacity")
+  #           status=$(cat "$bat/status")
+  #           if [[ "$status" != "Discharging" ]]; then
+  #             rm -f "$state"
+  #             exit 0
+  #           fi
+  #           prev=$(cat "$state" 2>/dev/null || echo 100)
+  #           if (( cap <= 7 && prev > 7 )); then
+  #             notify-send -u critical "Battery critical ($cap%)" "Plug in charger now."
+  #             echo 7 > "$state"
+  #           elif (( cap <= 15 && prev > 15 )); then
+  #             notify-send -u critical "Battery low ($cap%)" "Plug in charger soon."
+  #             echo 15 > "$state"
+  #           fi
+  #         done
+  #       '';
+  #     }}/bin/low-battery-alert";
+  #   };
+  # };
+  #
+  # systemd.user.timers.low-battery-alert = {
+  #   Unit.Description = "Check laptop battery level every 2 minutes";
+  #   Timer = {
+  #     OnBootSec = "1m";
+  #     OnUnitActiveSec = "2m";
+  #   };
+  #   Install.WantedBy = [ "timers.target" ];
+  # };
 
   programs.zed-editor.package = pkgs.zed-editor; # settings come from modules/home/zed.nix
 
@@ -190,16 +190,16 @@ in
   };
 
   # Game save backups (daily), ported from Windows; Steam roots moved to Linux paths.
-  services.ludusavi = {
-    enable = true;
-    settings = {
-      manifest.url = "https://raw.githubusercontent.com/mtkennerly/ludusavi-manifest/master/data/manifest.yaml";
-      roots = [
-        { store = "steam"; path = "~/.local/share/Steam"; }
-        { store = "steam"; path = "/data/SteamLibrary"; }
-      ];
-      backup.path = "/data/ludusavi-backup";
-      restore.path = "/data/ludusavi-backup";
-    };
-  };
+  # services.ludusavi = {
+  #   enable = true;
+  #   settings = {
+  #     manifest.url = "https://raw.githubusercontent.com/mtkennerly/ludusavi-manifest/master/data/manifest.yaml";
+  #     roots = [
+  #       { store = "steam"; path = "~/.local/share/Steam"; }
+  #       { store = "steam"; path = "/data/SteamLibrary"; }
+  #     ];
+  #     backup.path = "/data/ludusavi-backup";
+  #     restore.path = "/data/ludusavi-backup";
+  #   };
+  # };
 }
