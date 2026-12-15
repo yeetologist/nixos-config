@@ -17,7 +17,7 @@
       theme = {
         mode = "dark";
         source = "builtin";
-        builtin = "Gruvbox";
+        builtin = "Ayu";
       };
 
       wallpaper = {
