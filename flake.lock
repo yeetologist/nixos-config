@@ -337,11 +337,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797349145,
-        "narHash": "sha256-wAkBJYg/+GCbPCN/tOUrt2VXYE3AnXygaFrlQhpgdkg=",
+        "lastModified": 1797352843,
+        "narHash": "sha256-W669fp7kgcVUSziHsWrgFDaQUkxoE8B0QonrqYz2ivc=",
         "owner": "yeetologist",
         "repo": "tuf-control",
-        "rev": "73558a91a305a99b9ddb9891cb80306ba6a00925",
+        "rev": "bcb89170f9f32206ab4871a91313afca62467986",
         "type": "github"
       },
       "original": {

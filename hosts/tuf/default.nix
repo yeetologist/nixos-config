@@ -22,7 +22,6 @@ in
     takeOwnership = true;
     users = [ user ];
   };
-  services.power-profiles-daemon.enable = false;
   services.upower.enable = true;
   environment.systemPackages = [
     (let
