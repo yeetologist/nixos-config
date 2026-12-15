@@ -9,12 +9,21 @@ BIN_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
 . "$BIN_DIR/lib/common.sh"
 need yt-dlp
 
+usage() {
+    cat <<'EOF'
+Interactive yt-dlp downloader with quality selection, playlist subfolders, and completion prompt.
+Usage: save-yt-video [url] [-q|--quality PRESET] [-t|--timeout-seconds N] [-- extra yt-dlp args]
+  PRESET: 1/best, 2/1440, 3/1080, 4/720, 5/480, 6/audio, 7/list, or a format ID like 308+251
+  Unknown options are forwarded to yt-dlp as well.
+EOF
+}
+
 url='' quality='' timeout=10 extra=()
 while (( $# )); do
     case $1 in
         -q|--quality) quality=$2; shift ;;
         -t|--timeout-seconds) timeout=$2; shift ;;
-        -h|--help) sed -n '2,6p' "$0"; exit 0 ;;
+        -h|--help) usage; exit 0 ;;
         --) shift; extra+=("$@"); break ;;
         -*) extra+=("$1") ;;
         *) if [[ -z $url ]]; then url=$1; else extra+=("$1"); fi ;;

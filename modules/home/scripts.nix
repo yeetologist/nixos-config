@@ -14,10 +14,10 @@ let
         (builtins.readFile ../../scripts/${name}.sh);
     };
 
-  syncNextdns = mkScript "sync-nextdns" (with pkgs; [ coreutils curl gnused jq ]);
+  syncNextdns = mkScript "sync-nextdns" (with pkgs; [ coreutils curl jq ]);
   syncAlldebrid = mkScript "sync-alldebrid" (with pkgs; [ coreutils curl jq ]);
   uploadMagnet = mkScript "upload-magnet" (with pkgs; [ coreutils curl gnused jq ]);
-  syncAccount = mkScript "sync-account" [ syncNextdns syncAlldebrid uploadMagnet ];
+  syncAccount = mkScript "sync-account" [ pkgs.coreutils syncNextdns syncAlldebrid uploadMagnet ];
 in
 {
   home.packages = [
@@ -33,10 +33,10 @@ in
     ]))
 
     # Personal utilities (secrets & mutable state stay in /data/dl/Programs/bin, never in this repo).
-    (mkScript "find-srt" (with pkgs; [ ripgrep ]))
+    (mkScript "find-srt" (with pkgs; [ coreutils ripgrep ]))
     (mkScript "test-dns" (with pkgs; [ coreutils dnsutils gawk gnugrep ]))
     (mkScript "sort-screenshots" (with pkgs; [ coreutils ]))
-    (mkScript "save-yt-video" (with pkgs; [ coreutils findutils gnused util-linux wl-clipboard xdg-utils yt-dlp ]))
+    (mkScript "save-yt-video" (with pkgs; [ coreutils findutils util-linux wl-clipboard xdg-utils yt-dlp ]))
     (mkScript "copy-rclone-yazi" (with pkgs; [ coreutils rclone ]))
     (mkScript "clean-alldebrid" (with pkgs; [ coreutils curl gawk jq ]))
     syncAlldebrid
@@ -48,6 +48,6 @@ in
     ]))
     syncNextdns
     syncAccount
-    (mkScript "set-wifi-dns" (with pkgs; [ gawk gnused networkmanager ]))
+    (mkScript "set-wifi-dns" (with pkgs; [ coreutils gawk networkmanager ]))
   ];
 }

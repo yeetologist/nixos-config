@@ -7,7 +7,14 @@ BIN_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
 . "$BIN_DIR/lib/common.sh"
 need curl jq
 
-[[ ${1:-} == -h || ${1:-} == --help ]] && { sed -n '2,3p' "$0"; exit 0; }
+usage() {
+    cat <<'EOF'
+Syncs NextDNS profile settings and rewrites from a master profile to all other profiles.
+Usage: sync-nextdns [master]   (profile ID or Name from nextdns_keys.json; default: day-of-month rotation)
+EOF
+}
+
+[[ ${1:-} == -h || ${1:-} == --help ]] && { usage; exit 0; }
 master=${1:-}
 key_path=$BIN_DATA_DIR/nextdns_keys.json
 [[ -f $key_path ]] || die "NextDNS keys file not found: $key_path"

@@ -10,6 +10,16 @@ BIN_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
 . "$BIN_DIR/lib/common.sh"
 need curl jq
 
+usage() {
+    cat <<'EOF'
+AllDebrid magnet cleaner.
+Brings AllDebrid magnets down under the 1000-magnet limit (dead/failed first, then smallest size)
+or removes magnets under --max-size. Supports --what-if to preview deletions.
+Usage: clean-alldebrid [-a A|B|All] [-m SIZE] [-t COUNT] [--skip-duplicates]
+                       [--throttle-limit N] [--key-file-path PATH] [-w|--what-if]
+EOF
+}
+
 account=A max_size='' target=950 skip_dup=false throttle=4 key_file='' what_if=0
 while (( $# )); do
     case $1 in
@@ -20,7 +30,7 @@ while (( $# )); do
         --throttle-limit) throttle=$2; shift ;;
         --key-file-path) key_file=$2; shift ;;
         -w|--what-if) what_if=1 ;;
-        -h|--help) sed -n '2,6p' "$0"; exit 0 ;;
+        -h|--help) usage; exit 0 ;;
         *) die "Unknown argument: $1" ;;
     esac
     shift

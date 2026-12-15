@@ -9,6 +9,15 @@ BIN_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
 . "$BIN_DIR/lib/common.sh"
 need curl jq
 
+usage() {
+    cat <<'EOF'
+AllDebrid magnet exporter and uploader.
+Incrementally exports magnets to alldebrid_magnets.txt and/or uploads magnets directly or from file.
+Usage: upload-magnet [magnet...] [-u|--upload] [--upload-new-only] [--upload-only]
+                     [-d|--delay-seconds N] [-a|--account A|B|1|2] [--api-key KEY] [--key-file-path PATH]
+EOF
+}
+
 upload=0 new_only=0 upload_only=0 delay=3 account=A api_key='' key_file=''
 magnets=()
 while (( $# )); do
@@ -20,7 +29,7 @@ while (( $# )); do
         -a|--account) account=$2; shift ;;
         --api-key) api_key=$2; shift ;;
         --key-file-path) key_file=$2; shift ;;
-        -h|--help) sed -n '2,5p' "$0"; exit 0 ;;
+        -h|--help) usage; exit 0 ;;
         -*) die "Unknown option: $1" ;;
         *) magnets+=("$1") ;;
     esac

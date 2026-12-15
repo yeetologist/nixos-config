@@ -7,13 +7,20 @@ BIN_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
 . "$BIN_DIR/lib/common.sh"
 need curl jq
 
+usage() {
+    cat <<'EOF'
+AllDebrid 2-way magnet synchronization between Account A and Account B.
+Usage: sync-alldebrid [--api-key-a KEY] [--api-key-b KEY] [--key-file-path PATH]
+EOF
+}
+
 key_a='' key_b='' key_file=''
 while (( $# )); do
     case $1 in
         --api-key-a) key_a=$2; shift ;;
         --api-key-b) key_b=$2; shift ;;
         --key-file-path) key_file=$2; shift ;;
-        -h|--help) sed -n '2,3p' "$0"; exit 0 ;;
+        -h|--help) usage; exit 0 ;;
         *) die "Unknown argument: $1" ;;
     esac
     shift

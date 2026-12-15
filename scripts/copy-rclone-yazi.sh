@@ -13,7 +13,16 @@ dest_root=/data/dl/rclone_dl
 # Mount dirs are named after the remote (see hosts/tuf/home.nix in nixos-config).
 declare -A remote_map=([alldebrid_1]=alldebrid_1: [realdebrid]=realdebrid: [gcrypt]=gcrypt:)
 
-(( $# )) || die "Usage: copy-rclone-yazi.sh <path>..."
+usage() {
+    cat <<'EOF'
+Copies files or folders from mounted rclone drives (~/mnt/<remote>) or local paths
+to /data/dl/rclone_dl via rclone.
+Usage: copy-rclone-yazi <path>...
+EOF
+}
+
+[[ ${1:-} == -h || ${1:-} == --help ]] && { usage; exit 0; }
+(( $# )) || { usage >&2; exit 1; }
 for file in "$@"; do
     abs=$(realpath -m -- "$file")
     key='' sub=${abs##*/}

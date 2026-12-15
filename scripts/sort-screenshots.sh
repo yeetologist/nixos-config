@@ -6,9 +6,16 @@ BIN_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
 # shellcheck source=lib/common.sh
 . "$BIN_DIR/lib/common.sh"
 
+usage() {
+    cat <<'EOF'
+Moves loose screenshots into <root>/yyyy/yyyy-MM by mtime. Re-run anytime; never overwrites.
+Usage: sort-screenshots [-w|--what-if] [root]   (default root: ~/Pictures/Screenshots)
+EOF
+}
+
 what_if=0; root=''
 for a in "$@"; do
-    case $a in -w|--what-if) what_if=1 ;; -h|--help) sed -n '2,3p' "$0"; exit 0 ;; *) root=$a ;; esac
+    case $a in -w|--what-if) what_if=1 ;; -h|--help) usage; exit 0 ;; *) root=$a ;; esac
 done
 root=${root:-$HOME/Pictures/Screenshots}
 [[ -d $root ]] || die "Not a directory: $root"

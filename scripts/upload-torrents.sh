@@ -7,13 +7,20 @@ BIN_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
 . "$BIN_DIR/lib/common.sh"
 need curl
 
+usage() {
+    cat <<'EOF'
+Uploads .torrent files from a directory to AllDebrid.
+Usage: upload-torrents [directory=.] [pattern='*.torrent'] [-a|--account A|B|1|2] [--api-key KEY] [--key-file-path PATH]
+EOF
+}
+
 account=A api_key='' key_file='' pos=()
 while (( $# )); do
     case $1 in
         -a|--account) account=$2; shift ;;
         --api-key) api_key=$2; shift ;;
         --key-file-path) key_file=$2; shift ;;
-        -h|--help) sed -n '2,3p' "$0"; exit 0 ;;
+        -h|--help) usage; exit 0 ;;
         -*) die "Unknown option: $1" ;;
         *) pos+=("$1") ;;
     esac

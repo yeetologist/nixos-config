@@ -6,12 +6,19 @@ BIN_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
 # shellcheck source=lib/common.sh
 . "$BIN_DIR/lib/common.sh"
 
+usage() {
+    cat <<'EOF'
+Benchmarks DNS resolution latency across configured upstream DNS servers.
+Usage: test-dns [-d|--domain DOMAIN] [-n|--count N]
+EOF
+}
+
 domain=kalbar.antaranews.com count=10
 while (( $# )); do
     case $1 in
         -d|--domain) domain=$2; shift ;;
         -n|--count) count=$2; shift ;;
-        -h|--help) sed -n '2,3p' "$0"; exit 0 ;;
+        -h|--help) usage; exit 0 ;;
         *) die "Unknown argument: $1" ;;
     esac
     shift

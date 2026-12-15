@@ -15,6 +15,20 @@ BIN_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
 . "$BIN_DIR/lib/common.sh"
 need curl jq
 
+usage() {
+    cat <<'EOF'
+Universally updates AllDebrid API keys across local and remote configs:
+  0. alldebrid_key.txt (single source of truth)
+  1. rclone.conf ([alldebrid_1])
+  2. Remote router (ssh alias "router"): /root/scripts/update_apikey.sh
+  3. ScriptCat userscript master file + clipboard
+Usage: update-alldebrid-apikey [KEY_A] [KEY_B] [--check] [--skip-validation] [--skip-remote]
+       [--skip-local] [--force] [--no-backup] [-w|--what-if] [--remote-host H]
+       [--scriptcat-account A|B] [--skip-scriptcat] [--open-scriptcat]
+       [--skip-stream-drive] [--skip-update-account]
+EOF
+}
+
 check=0 skip_val=0 skip_remote=0 skip_local=0 force=0 no_backup=0 what_if=0
 remote_host=router sc_account='' skip_sc=0 open_sc=0 skip_sd=0 skip_ua=0
 pos=()
@@ -35,7 +49,7 @@ while (( $# )); do
         --skip-update-account) skip_ua=1 ;;
         --jdownloader-account|--skip-jdownloader|--restart-jdownloader)
             warn "Ignoring $1: JDownloader is Windows-only."; [[ $1 == --jdownloader-account ]] && shift ;;
-        -h|--help) sed -n '2,12p' "$0"; exit 0 ;;
+        -h|--help) usage; exit 0 ;;
         -*) die "Unknown option: $1" ;;
         *) pos+=("$1") ;;
     esac

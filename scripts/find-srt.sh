@@ -6,11 +6,18 @@ BIN_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
 # shellcheck source=lib/common.sh
 . "$BIN_DIR/lib/common.sh"
 
+usage() {
+    cat <<'EOF'
+Ripgrep search inside .srt subtitle files.
+Usage: find-srt [-a|--all] <query> [path]   (args may be given in either order)
+EOF
+}
+
 all=0; pos=()
 for a in "$@"; do
-    case $a in -a|--all) all=1 ;; -h|--help) sed -n '2,3p' "$0"; exit 0 ;; *) pos+=("$a") ;; esac
+    case $a in -a|--all) all=1 ;; -h|--help) usage; exit 0 ;; *) pos+=("$a") ;; esac
 done
-(( ${#pos[@]} >= 1 )) || die "Usage: find-srt.sh [-a] <query> [path]"
+(( ${#pos[@]} >= 1 )) || die "Usage: find-srt [-a] <query> [path]"
 first=${pos[0]} second=${pos[1]:-}
 
 if [[ -z $second ]]; then query=$first target=.

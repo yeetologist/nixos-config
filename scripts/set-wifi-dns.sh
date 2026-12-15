@@ -8,9 +8,17 @@ BIN_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
 . "$BIN_DIR/lib/common.sh"
 need nmcli
 
+usage() {
+    cat <<'EOF'
+Points the active NetworkManager WiFi connection at the local NextDNS DoH proxy
+(services.nextdns on 127.0.0.1), or resets it to DHCP. NetworkManager remembers it per network.
+Usage: set-wifi-dns [-d|--dhcp]
+EOF
+}
+
 dhcp=0
 for a in "$@"; do
-    case $a in -d|--dhcp) dhcp=1 ;; -h|--help) sed -n '2,4p' "$0"; exit 0 ;; *) die "Unknown argument: $a" ;; esac
+    case $a in -d|--dhcp) dhcp=1 ;; -h|--help) usage; exit 0 ;; *) die "Unknown argument: $a" ;; esac
 done
 
 uuid=$(nmcli -t -f UUID,TYPE connection show --active | awk -F: '$2 == "802-11-wireless" { print $1; exit }')
