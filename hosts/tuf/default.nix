@@ -20,12 +20,15 @@ in
 
   # Disable CPU turbo boost by default (lower temps/fan noise); re-enable on demand with:
   # `echo 1 | sudo tee /sys/devices/system/cpu/cpufreq/boost`
-  # Also ensure the uinput group keeps rw ACL on /dev/uinput (60-steam-input.rules's uaccess
-  # ACL otherwise leaves group::---, blocking kanata-mouse.service).
   systemd.tmpfiles.rules = [
     "w /sys/devices/system/cpu/cpufreq/boost - - - - 0"
-    "a+ /dev/uinput - - - - g:uinput:rw"
   ];
+
+  # Ensure the uinput group always has rw ACL on /dev/uinput (60-steam-input.rules's uaccess
+  # ACL otherwise leaves group::---, blocking kanata-mouse.service).
+  services.udev.extraRules = ''
+    SUBSYSTEM=="misc", KERNEL=="uinput", RUN+="${pkgs.acl}/bin/setfacl -m g:uinput:rw /dev/uinput"
+  '';
 
   # 1-hand mouse window navigation via thumb-button tap-hold (grabs only the mouse):
   # - Tap Back / Forward -> normal Browser Back / Forward
