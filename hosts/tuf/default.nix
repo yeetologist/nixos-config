@@ -36,14 +36,9 @@ in
 
   # Prevent supergfxd and nvidia-powerd from racing with udev probing the RTX 4070 (0000:01:00.0),
   # which can trigger an NVRM rmapiLockIsOwner deadlock and hang greetd/noctalia-greeter.
-  systemd.services.supergfxd = {
-    after = [ "systemd-udev-settle.service" ];
-    wants = [ "systemd-udev-settle.service" ];
-  };
-  systemd.services.nvidia-powerd = {
-    after = [ "systemd-udev-settle.service" "supergfxd.service" ];
-    wants = [ "systemd-udev-settle.service" ];
-  };
+  # (systemd 262 removed systemd-udev-settle.service, so wait via udevadm settle directly.)
+  systemd.services.supergfxd.serviceConfig.ExecStartPre = "${pkgs.systemd}/bin/udevadm settle";
+  systemd.services.nvidia-powerd.after = [ "supergfxd.service" ];
 
   # --- Second NVMe (ADATA, Windows E:) stays NTFS, mounted at /data ------------------
   # Needs the volume label "data" (install-day checklist). nofail: boot doesn't wait if it's missing.
