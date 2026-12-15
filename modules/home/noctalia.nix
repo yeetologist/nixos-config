@@ -37,6 +37,13 @@
         temperature_night = 4000;
       };
 
+      # Auto-hide top bar until the cursor touches the top edge (don't reserve the 34px strip).
+      bar.default = {
+        auto_hide = true;
+        auto_hide_delay_ms = 200;
+        reserve_space = false;
+      };
+
       # 10 min idle: lock and power off monitors. Laptop suspend is added in hosts/tuf/home.nix.
       idle.behavior = {
         lock = { enabled = true; timeout = 600; action = "lock"; };
