@@ -74,8 +74,16 @@ in
     dnsutils                                                  # dig, for test-dns
 
     # Global dev tools (nodejs is already shared in root home.nix)
-    python3 uv ruff rustup bun firebase-tools supabase-cli
+    python3 uv ruff bun firebase-tools supabase-cli
+
+    # Rust dev starter pack (replaces rustup so `up` gives a ready toolchain with zero manual setup;
+    # per-project targets like wasm32 or nightly belong in a flake devShell + direnv)
+    rustc cargo rustfmt clippy rust-analyzer
+    gcc pkg-config                                            # C linker + native crate discovery
+    cargo-nextest cargo-watch cargo-edit                      # fast test runner, watch mode, `cargo upgrade`
   ]);
+
+  home.sessionVariables.RUST_SRC_PATH = "${pkgs.rustPlatform.rustLibSrc}";
 
   # Inline module: low-battery-alert below also sets systemd.user.services.
   imports = [{ systemd.user.services = lib.mapAttrs' (name: m: lib.nameValuePair "rclone-${name}" {
