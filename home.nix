@@ -13,6 +13,7 @@
     ./modules/home/noctalia.nix
     ./modules/home/nvim.nix
     ./modules/home/record-menu.nix
+    ./modules/home/scripts.nix
     ./modules/home/mpv.nix
     ./modules/home/yazi.nix
     ./modules/home/zathura.nix
