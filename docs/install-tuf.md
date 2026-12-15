@@ -71,6 +71,7 @@ Then push the regenerated drivers (step 7 of [adding-a-device.md](adding-a-devic
 
 ## If something's wrong
 
+- **Boot hangs before greeter (NVIDIA `rmapiLockIsOwner` deadlock):** if an NVIDIA driver update locks up during boot (`NVRM: Assertion failed: !rmapiLockIsOwner()` / `rm_power_source_change_event`), press `e` on the NixOS entry in the boot menu and append `module_blacklist=nvidia,nvidia_drm,nvidia_modeset` to boot straight into Niri on the Radeon 780M iGPU. From there, pin `hardware.nvidia.package` to a working branch (e.g. `nvidiaPackages.latest` / `production`) and run `sudo nixos-rebuild boot --flake ~/nixos-config#tuf && sudo reboot` (use `boot`, not `switch`, if the current kernel's `nvidia` module is stuck in `D` state; `sync && sudo reboot -f` if shutdown hangs).
 - **Black or flickering screen:** set `hardware.nvidia.open = false;` in `hosts/tuf/default.nix`.
 - **NVIDIA driver fails to build on the latest kernel:** add `boot.kernelPackages = pkgs.linuxPackages;` there.
-- **`/data` missing:** check `lsblk -f` shows the label `data`. If it was left "dirty" (Windows not shut down cleanly), run `nix-shell -p ntfs3g --run 'sudo ntfsfix -d /dev/<partition>'`.
+- **`/data` missing:** check `lsblk -f` shows the label `data`. If it was left "dirty" (e.g. after a forced power-off), clear the dirty flag and remount: `nix shell nixpkgs#ntfs3g -c sudo ntfsfix -d /dev/<partition> && sudo mount /data`.

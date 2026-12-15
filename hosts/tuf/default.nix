@@ -53,6 +53,7 @@ in
   # --- Hybrid graphics: Radeon 780M runs the desktop, RTX 4070 on demand (`nvidia-offload <app>`) ---
   services.xserver.videoDrivers = [ "nvidia" ]; # also selects the driver on Wayland
   hardware.nvidia = {
+    package = config.boot.kernelPackages.nvidiaPackages.latest; # 615.x avoids 595.112.07 rmapiLockIsOwner boot deadlock
     open = true;                                # open kernel module (RTX 20xx+); set false if the screen misbehaves
     modesetting.enable = true;
     powerManagement.enable = true;              # keep VRAM across suspend
@@ -69,7 +70,7 @@ in
   # Prevent supergfxd and nvidia-powerd from racing with udev probing the RTX 4070 (0000:01:00.0),
   # which can trigger an NVRM rmapiLockIsOwner deadlock and hang greetd/noctalia-greeter.
   # (systemd 262 removed systemd-udev-settle.service, so wait via udevadm settle directly.)
-  systemd.services.supergfxd.serviceConfig.ExecStartPre = "${pkgs.systemd}/bin/udevadm settle";
+  systemd.services.supergfxd.serviceConfig.ExecStartPre = "-${pkgs.systemd}/bin/udevadm settle --timeout=10";
   systemd.services.nvidia-powerd.after = [ "supergfxd.service" ];
 
   # --- Second NVMe (ADATA, Windows E:) stays NTFS, mounted at /data ------------------
