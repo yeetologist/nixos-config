@@ -5,17 +5,6 @@
 let
   llmAgents = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
 
-  # Nushell scripts shared with Windows (private repo yeetologist/bin-scripts on the E:/data drive).
-  # Secrets (alldebrid_key.txt, nextdns_keys.json) sit next to them, gitignored, never in this repo.
-  binScripts = "/data/dl/Programs/bin";
-  binScriptNames = [
-    "find-srt" "test-dns" "sort-screenshots" "save-yt-video" "copy-rclone-yazi"
-    "clean-alldebrid" "sync-alldebrid" "upload-magnet" "upload-torrents" "update-alldebrid-apikey"
-    "sync-nextdns" "sync-account" "set-wifi-dns"
-  ];
-  # Wrapper, not a symlink: the scripts find lib/ and their key files next to their own path.
-  binScript = name: pkgs.writeShellScriptBin name ''exec ${pkgs.nushell}/bin/nu ${binScripts}/${name}.nu "$@"'';
-
   # rclone mounts, replacing stream-drive.nu / ssh-mount.nu. Needs ~/.config/rclone/rclone.conf and
   # ~/.ssh/config (router, myvps) copied from Windows by hand. Control: systemctl --user start|stop rclone-<name>.
   # The --rc ports match Windows so cache-streamdrive can drive these mounts once it's ported.
@@ -46,7 +35,7 @@ let
   };
 in
 {
-  home.packages = map binScript binScriptNames ++ (with pkgs; [
+  home.packages = with pkgs; [
     # Browsers (brave-origin is in the shared home.nix)
     firefox google-chrome
 
@@ -81,7 +70,7 @@ in
     rustc cargo rustfmt clippy rust-analyzer
     gcc pkg-config                                            # C linker + native crate discovery
     cargo-nextest cargo-watch cargo-edit                      # fast test runner, watch mode, `cargo upgrade`
-  ]);
+  ];
 
   home.sessionVariables.RUST_SRC_PATH = "${pkgs.rustPlatform.rustLibSrc}";
 
