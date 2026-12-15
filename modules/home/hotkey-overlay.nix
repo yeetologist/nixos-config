@@ -1,13 +1,15 @@
 # modules/home/hotkey-overlay.nix
 # Shortcut palette on Mod+Shift+/: every niri bind with a hotkey-overlay.title, searchable in noctalia dmenu; Enter runs it.
-{ config, lib, pkgs, ... }:
+{ config, lib, pkgs, host, ... }:
 let
   pretty = lib.replaceStrings
     [ "Slash" "Period" "Comma" "BracketLeft" "BracketRight" "Minus" "Equal" "Page_Up" "Page_Down" "Escape"
+      "MouseMiddle" "WheelScrollUp" "WheelScrollDown" "WheelScrollLeft" "WheelScrollRight"
       "XF86AudioRaiseVolume" "XF86AudioLowerVolume" "XF86AudioMicMute" "XF86AudioMute"
       "XF86AudioPlay" "XF86AudioPause" "XF86AudioStop" "XF86AudioPrev" "XF86AudioNext"
       "XF86MonBrightnessUp" "XF86MonBrightnessDown" ]
     [ "/" "." "," "[" "]" "-" "=" "PgUp" "PgDn" "Esc"
+      "MidClick" "Wheel↑" "Wheel↓" "Wheel←" "Wheel→"
       "Vol+" "Vol-" "MicMute" "Mute"
       "Play" "Pause" "Stop" "Prev" "Next"
       "Bright+" "Bright-" ];
@@ -18,6 +20,7 @@ let
     { name = "Windows & Columns"; glyph = "󰖯"; }
     { name = "Sizing & Layout"; glyph = "󰩨"; }
     { name = "Workspaces & Monitors"; glyph = "󰍹"; }
+    { name = "Mouse"; glyph = "󰍽"; }
     { name = "Screenshots"; glyph = "󰄀"; }
     { name = "Media"; glyph = "󰝚"; }
     { name = "System"; glyph = "󰒓"; }
@@ -25,6 +28,7 @@ let
   ];
   # First matching rule wins (lower-cased title). Unmatched binds land in "Other".
   rules = [
+    { cat = "Mouse";                 re = "^mouse:"; }
     { cat = "Screenshots";           re = "screenshot|record"; }
     { cat = "Media";                 re = "volume|mute|media|brightness|audio mixer"; }
     { cat = "System";                re = "power|lock|quit|inhibit|hotkey|niri|toggle bar"; }
@@ -55,7 +59,15 @@ let
     hidden = b.hotkey-overlay.hidden or false;
   }) config.programs.niri.settings.binds);
 
-  rows = map (b: b // { cat = categorize b.title; }) titled;
+  # Non-Niri gestures (kanata thumb tap-hold on tuf): reference-only rows (cmd = null).
+  extraRows = lib.optionals (host == "tuf") [
+    { cmd = null; key = "Hold Back+Wheel↑/↓";    title = "Mouse: focus column left / right (Mod+H/L)"; }
+    { cmd = null; key = "Hold Forward+Wheel↑/↓"; title = "Mouse: focus workspace up / down"; }
+    { cmd = null; key = "Hold Forward+Drag L/R"; title = "Mouse: move / resize window"; }
+    { cmd = null; key = "Tap Back / Forward";    title = "Mouse: browser Back / Forward"; }
+  ];
+
+  rows = map (b: b // { cat = categorize b.title; }) (titled ++ extraRows);
   sorted = lib.sort (a: b: let ia = catIndex a.cat; ib = catIndex b.cat; in
     if ia != ib then ia < ib else a.title < b.title) rows;
 
