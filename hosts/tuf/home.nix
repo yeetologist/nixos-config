@@ -17,9 +17,6 @@ let
   # alldebridFlags = [
   #   "--dir-cache-time 30s" "--attr-timeout 30s" "--vfs-read-chunk-streams 1" "--multi-thread-streams 0" "--read-only"
   # ];
-  sftpFlags = host: [
-    "--sftp-ssh 'ssh ${host}'" "--sftp-shell-type unix" "--sftp-disable-hashcheck" "--vfs-cache-mode writes"
-  ];
   rcloneMounts = {
     # alldebrid_1 = { remote = "alldebrid_1:"; flags = vfsFlags ++ alldebridFlags ++ [ "--rc --rc-addr 127.0.0.1:5572 --rc-no-auth" ]; };
     # alldebrid_2 = { remote = "alldebrid_2:"; flags = vfsFlags ++ alldebridFlags ++ [ "--rc --rc-addr 127.0.0.1:5573 --rc-no-auth" ]; };
@@ -30,8 +27,6 @@ let
         "--vfs-read-chunk-streams 4" "--rc --rc-addr 127.0.0.1:5574 --rc-no-auth"
       ];
     };
-    router = { remote = ":sftp:"; flags = sftpFlags "router"; };
-    myvps  = { remote = ":sftp:"; flags = sftpFlags "myvps"; };
   };
 in
 {
@@ -55,7 +50,7 @@ in
     vesktop ayugram-desktop calibre suwayomi-server   # zotero: nixpkgs builds it on EOL Firefox ESR 140 (insecure)
 
     # Downloads, gaming, system UI
-    qbittorrent lsfg-vk-ui opensnitch-ui
+    qbittorrent lsfg-vk-ui
 
     # CLI tools (ripgrep, file, yt-dlp, fastfetch are already shared)
     eza bat fd jq yq-go sd dust ncdu procs hyperfine tokei difftastic duckdb xh
