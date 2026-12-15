@@ -24,6 +24,26 @@ in
     "w /sys/devices/system/cpu/cpufreq/boost - - - - 0"
   ];
 
+  # 1-hand mouse window navigation via thumb-button tap-hold (grabs only the mouse):
+  # - Tap Back / Forward -> normal Browser Back / Forward
+  # - Hold Back          -> Mod+Shift (Wheel: focus column left/right, Middle: close window)
+  # - Hold Forward       -> Mod (Wheel: workspace up/down, Middle: overview, Left/Right-drag: move/resize)
+  services.kanata = {
+    enable = true;
+    keyboards.mouse = {
+      devices = [ "/dev/input/by-id/usb-Compx_2.4G_Dual_Mode_Mouse-event-mouse" ];
+      extraDefCfg = "process-unmapped-keys yes";
+      config = ''
+        (defsrc
+          mbck mfwd)
+
+        (deflayermap (base)
+          mbck (tap-hold-press 150 200 mbck (multi lmet lsft))
+          mfwd (tap-hold-press 150 200 mfwd lmet))
+      '';
+    };
+  };
+
   # --- Hybrid graphics: Radeon 780M runs the desktop, RTX 4070 on demand (`nvidia-offload <app>`) ---
   services.xserver.videoDrivers = [ "nvidia" ]; # also selects the driver on Wayland
   hardware.nvidia = {

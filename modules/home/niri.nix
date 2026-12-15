@@ -304,6 +304,17 @@
       "Mod+Ctrl+Shift+WheelScrollDown".action.move-column-right = [ ];
       "Mod+Ctrl+Shift+WheelScrollUp".action.move-column-left = [ ];
 
+      # 1-hand mouse clicks (paired with kanata thumb-button tap-hold on tuf:
+      # Hold Forward = Mod, Hold Back = Mod+Shift; quick tap stays Browser Forward/Back)
+      "Mod+MouseMiddle" = {
+        hotkey-overlay.title = "Mouse: toggle overview (Hold Forward + Middle)";
+        action.toggle-overview = [ ];
+      };
+      "Mod+Shift+MouseMiddle" = {
+        hotkey-overlay.title = "Mouse: close window (Hold Back + Middle)";
+        action.close-window = [ ];
+      };
+
       # Explicit Workspace Indices (1 to 9 navigation)
       "Mod+1" = { hotkey-overlay.title = "Focus workspace 1–9"; action.focus-workspace = 1; };
       "Mod+2".action.focus-workspace = 2;
