@@ -6,7 +6,14 @@ let
 in
 
 {
-  imports = [ ../disk.nix ./hardware-configuration.nix ];
+  imports = [ ../disk.nix ./hardware-configuration.nix ./tuf-control/nix/module.nix ];
+  users.users.${user}.extraGroups = [ "tuf-control" ];
+
+  # KDE Qt Quick cannot load the global adwaita-dark widget style.
+  systemd.user.services.niri-flake-polkit.environment = {
+    QT_STYLE_OVERRIDE = "Fusion";
+    QT_QUICK_CONTROLS_STYLE = "Fusion";
+  };
 
   home-manager.users.${user}.imports = [ ./home.nix ];
 
@@ -15,7 +22,24 @@ in
   services.supergfxd.enable = true;             # GPU mode switching (`supergfxctl` + rog-control-center GPU tab)
   services.power-profiles-daemon.enable = true; # asusd drives the platform profile through it
   services.upower.enable = true;                # battery status
+  services.lact.enable = true;                 # GPU monitoring and tuning
+  environment.systemPackages = [
+    pkgs.ryzenadj
+    (let
+      bench = pkgs.runCommand "tuf-bench-source" {} ''
+        mkdir -p $out
+        cp ${./benchlog.py} $out/benchlog.py
+        cp ${./tuf-bench.py} $out/tuf-bench.py
+      '';
+    in pkgs.writeShellScriptBin "tuf-bench" ''
+      exec ${pkgs.python3}/bin/python3 -E -s -B -u ${bench}/tuf-bench.py ${pkgs.ryzenadj}/bin/ryzenadj "$@"
+    '')
+  ];
   hardware.bluetooth.enable = true;             # Realtek Bluetooth (wifi: rtw89, in the kernel)
+
+  # Provide RyzenAdj with the AMD SMU interface for monitoring.
+  boot.extraModulePackages = [ config.boot.kernelPackages.ryzen-smu ];
+  boot.kernelModules = [ "ryzen_smu" ];
 
   # Disable CPU turbo boost by default (lower temps/fan noise); re-enable on demand with:
   # `echo 1 | sudo tee /sys/devices/system/cpu/cpufreq/boost`
