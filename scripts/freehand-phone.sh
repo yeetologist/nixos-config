@@ -31,11 +31,28 @@ sys.argv=['freehand','web','--json','--port',port]
 sys.exit(cli.main())
 PY
 fi
-case ${1:-} in up|down|status) action=$1;; *) die "Usage: $0 up|down|status";; esac
+usage() {
+  printf '%s\n' 'Usage: freehand-phone {up|down} [--tailscale]' \
+    '       freehand-phone status' \
+    '  up   --tailscale  Connect Tailscale first if stopped.' \
+    '  down --tailscale  Disconnect this computer from Tailscale after cleanup.' \
+    'Without the flag, the Tailscale connection is left unchanged.'
+}
+action=${1:-}
+manage_ts=no
+case $action in
+  up|down)
+    if [[ $# == 2 && $2 == --tailscale ]]; then manage_ts=yes
+    elif (( $# != 1 )); then usage >&2; exit 2; fi;;
+  status) if (( $# != 1 )); then usage >&2; exit 2; fi;;
+  -h|--help) usage; exit 0;;
+  *) usage >&2; exit 2;;
+esac
 exec 9>"$state/lock"
 flock -n 9 || die 'Another operation is running.'
 backend() { tailscale status --json | jq -er .BackendState; }
 if [[ $action == up && $(backend) == Stopped ]]; then
+  [[ $manage_ts == yes ]] || die 'Tailscale is stopped. Run freehand-phone up --tailscale to reconnect.'
   echo 'Reconnecting Tailscale with your saved settings (including any exit node).'
   tailscale up --timeout=30s
 fi
@@ -58,7 +75,12 @@ case $action in
   down)
     if [[ $rule == ours ]]; then tailscale serve --https=443 --set-path=/ off
     elif [[ $rule != none ]]; then echo 'Different or public configuration; leaving Serve unchanged.' >&2; fi
-    echo 'Phone service stopped. Tailscale itself was left alone.'; exit;;
+    echo 'Phone service stopped.'
+    if [[ $manage_ts == yes && $(backend) != Stopped ]]; then
+      tailscale down
+      echo 'Tailscale disconnected on this computer.'
+    fi
+    exit 0;;
 esac
 [[ $(backend) == Running ]] || die 'Run tailscale up and finish signing in first.'
 [[ $rule == none || $rule == ours ]] || die 'Port 443 has another service or Funnel enabled. Not changing it.'
