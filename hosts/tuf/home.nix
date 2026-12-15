@@ -14,15 +14,15 @@ let
     "--vfs-cache-max-size 500G" "--vfs-cache-max-age 99999h" "--vfs-fast-fingerprint"
     "--timeout 30s" "--contimeout 15s" "--low-level-retries 10" "--retries 5" "--no-modtime" "--no-checksum"
   ];
-  alldebridFlags = [
-    "--dir-cache-time 30s" "--attr-timeout 30s" "--vfs-read-chunk-streams 1" "--multi-thread-streams 0" "--read-only"
-  ];
+  # alldebridFlags = [
+  #   "--dir-cache-time 30s" "--attr-timeout 30s" "--vfs-read-chunk-streams 1" "--multi-thread-streams 0" "--read-only"
+  # ];
   sftpFlags = host: [
     "--sftp-ssh 'ssh ${host}'" "--sftp-shell-type unix" "--sftp-disable-hashcheck" "--vfs-cache-mode writes"
   ];
   rcloneMounts = {
-    alldebrid_1 = { remote = "alldebrid_1:"; flags = vfsFlags ++ alldebridFlags ++ [ "--rc --rc-addr 127.0.0.1:5572 --rc-no-auth" ]; };
-    alldebrid_2 = { remote = "alldebrid_2:"; flags = vfsFlags ++ alldebridFlags ++ [ "--rc --rc-addr 127.0.0.1:5573 --rc-no-auth" ]; };
+    # alldebrid_1 = { remote = "alldebrid_1:"; flags = vfsFlags ++ alldebridFlags ++ [ "--rc --rc-addr 127.0.0.1:5572 --rc-no-auth" ]; };
+    # alldebrid_2 = { remote = "alldebrid_2:"; flags = vfsFlags ++ alldebridFlags ++ [ "--rc --rc-addr 127.0.0.1:5573 --rc-no-auth" ]; };
     gcrypt = {
       remote = "gcrypt:";
       flags = vfsFlags ++ [
