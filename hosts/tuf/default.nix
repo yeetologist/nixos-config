@@ -18,6 +18,12 @@ in
   hardware.bluetooth.enable = true;             # Realtek Bluetooth (wifi: rtw89, in the kernel)
   services.blueman.enable = true;               # Bluetooth tray applet & manager GUI
 
+  # Disable CPU turbo boost by default (lower temps/fan noise); re-enable on demand with:
+  # `echo 1 | sudo tee /sys/devices/system/cpu/cpufreq/boost`
+  systemd.tmpfiles.rules = [
+    "w /sys/devices/system/cpu/cpufreq/boost - - - - 0"
+  ];
+
   # --- Hybrid graphics: Radeon 780M runs the desktop, RTX 4070 on demand (`nvidia-offload <app>`) ---
   services.xserver.videoDrivers = [ "nvidia" ]; # also selects the driver on Wayland
   hardware.nvidia = {
