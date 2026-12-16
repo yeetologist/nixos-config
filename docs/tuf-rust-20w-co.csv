@@ -1,0 +1,4 @@
+run,boost,cap_W,co,seconds,package_J,mean_W,start_C,peak_C,median_all_cpu_GHz,sha256_match
+1,1,20,0,96.824,1907.18,19.7,48.25,71.0,2.746,True
+2,1,20,-15,82.776,1496.12,18.07,51.0,81.5,2.058,True
+3,1,20,-30,94.08,1855.47,19.72,50.75,69.625,2.845,True
