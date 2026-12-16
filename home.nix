@@ -68,6 +68,7 @@
 
     # Media
     yt-dlp
+    mpv-handler
 
     # Text processing
     ripgrep file

@@ -130,6 +130,11 @@
     # Profiles (mpv.conf [section] blocks)
     # -------------------------------------------------------------------------
     profiles = {
+      # Only play the first result when ScriptCat sends a YouTube search.
+      "scriptcat-search" = {
+        ytdl-raw-options = "playlist-end=1,ignore-config=";
+      };
+
       # Audio-only formats — disable video/GPU renderer and screensaver suppression
       "audio-only" = {
         stop-screensaver = "no";

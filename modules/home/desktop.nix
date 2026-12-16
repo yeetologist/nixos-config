@@ -75,6 +75,7 @@ in
       "image/avif"             = "org.gnome.Loupe.desktop";
       "image/svg+xml"          = "org.gnome.Loupe.desktop";
       "application/pdf"        = "org.pwmt.zathura.desktop";
+      "x-scheme-handler/mpv-handler" = "mpv-handler.desktop";
       "video/mp4"              = "mpv.desktop";
       "video/x-matroska"       = "mpv.desktop";
       "video/webm"             = "mpv.desktop";
