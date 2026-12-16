@@ -42,6 +42,12 @@
     # Daily-updated AI coding agents & tools (codex, claude-code, agy, opencode2, rtk, herdr, t3code-desktop).
     # No nixpkgs follows = prebuilt from cache.numtide.com.
     llm-agents.url = "github:numtide/llm-agents.nix";
+
+    # Check a Rust port against the program it replaces.
+    rust-anything = {
+      url = "github:erkamyaman/rust-anything";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   # ---------------------------------------------------------------------------

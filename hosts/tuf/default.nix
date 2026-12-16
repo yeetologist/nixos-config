@@ -93,16 +93,29 @@ in
     options = owner ++ [ "umask=022" "nofail" "x-systemd.device-timeout=5s" ];
   };
 
+  # Pre-create user-owned rclone mountpoints under /mnt (see rcloneMounts in hosts/tuf/home.nix)
+  # so the systemd.user rclone services can mount outside ~ without root.
+  systemd.tmpfiles.rules = [
+    "d /mnt/gcrypt 0755 ${user} users -"
+  ];
+
   # --- Gaming -----------------------------------------------------------------------
   programs.steam.enable = true;                 # Proton for Windows games
   programs.gamemode.enable = true;              # `gamemoderun %command%` in Steam launch options
-  hardware.graphics.extraPackages = [ pkgs.lsfg-vk ]; # Lossless Scaling frame gen; needs your Steam copy of Lossless Scaling
 
   # --- System services ----------------------------------------------------------------
   services.tailscale.enable = true;             # `sudo tailscale up` once to log in
   # NextDNS DoH proxy on 127.0.0.1:53, used only after `set-wifi-dns` (away from home; at home the
   # router's stubby handles DNS). DoH on 443, like Windows: DoT's port 853 is often blocked (the home router does).
-  services.nextdns = { enable = true; arguments = [ "-profile" "a3fc53" "-report-client-info" "-listen" "127.0.0.1:53" ]; };
+  services.nextdns = { enable = true; arguments = [ "-profile" "\${NEXTDNS_PROFILE}" "-report-client-info" "-listen" "127.0.0.1:53" ]; };
+  # set-wifi-dns can override the shared proxy profile without rebuilding NixOS.
+  systemd.services.nextdns = {
+    environment.NEXTDNS_PROFILE = "a3fc53";
+    serviceConfig = {
+      StateDirectory = "nextdns";
+      EnvironmentFile = "-/var/lib/nextdns/profile.env";
+    };
+  };
   programs.localsend.enable = true;             # also opens its firewall port
   programs.nix-ld.enable = true;                # run prebuilt binaries from curl|bash installers (e.g. Warp agent CLI)
   programs.obs-studio.enable = true;

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Copies files or folders from mounted rclone drives (~/mnt/<remote>) or local paths
+# Copies files or folders from mounted rclone drives (/mnt/<remote>) or local paths
 # to /data/dl/rclone_dl via rclone.
 # Usage: copy-rclone-yazi.sh <path>...
 set -euo pipefail
@@ -8,14 +8,14 @@ BIN_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
 . "$BIN_DIR/lib/common.sh"
 need rclone
 
-mnt=$HOME/mnt
+mnt=/mnt
 dest_root=/data/dl/rclone_dl
 # Mount dirs are named after the remote (see hosts/tuf/home.nix in nixos-config).
 declare -A remote_map=([alldebrid_1]=alldebrid_1: [realdebrid]=realdebrid: [gcrypt]=gcrypt:)
 
 usage() {
     cat <<'EOF'
-Copies files or folders from mounted rclone drives (~/mnt/<remote>) or local paths
+Copies files or folders from mounted rclone drives (/mnt/<remote>) or local paths
 to /data/dl/rclone_dl via rclone.
 Usage: copy-rclone-yazi <path>...
 EOF

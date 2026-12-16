@@ -1,5 +1,5 @@
 # Host tuf: user apps and tools (Home Manager). Shared config: ../../home.nix.
-# Toolchains per project (Go, Deno, Python versions, JDK, Dart, .NET, Playwright): a dev shell + direnv.
+# Toolchains per project (Go, Deno, Python versions, JDK, Dart, .NET): a dev shell + direnv.
 { pkgs, lib, inputs, ... }:
 
 let
@@ -50,34 +50,46 @@ in
     vesktop ayugram-desktop calibre suwayomi-server   # zotero: nixpkgs builds it on EOL Firefox ESR 140 (insecure)
 
     # Downloads, gaming, system UI
-    qbittorrent lsfg-vk-ui
+    qbittorrent
 
     # CLI tools (ripgrep, file, yt-dlp, fastfetch are already shared)
-    eza bat fd jq yq-go sd dust ncdu procs hyperfine tokei difftastic duckdb xh
+    eza bat fd jq yq-go sd dust dua procs hyperfine tokei difftastic duckdb xh
     fzf ffmpeg imagemagick poppler-utils rclone _7zz rsync   # gh, zsh: shared modules
     dnsutils                                                  # dig, for test-dns
 
     # Global dev tools (nodejs is already shared in root home.nix)
     python3 uv ruff bun firebase-tools supabase-cli
+    playwright-test playwright-driver.browsers                # Playwright CLI + NixOS-patched browsers
 
     # Rust dev starter pack (replaces rustup so `up` gives a ready toolchain with zero manual setup;
     # per-project targets like wasm32 or nightly belong in a flake devShell + direnv)
     rustc cargo rustfmt clippy rust-analyzer
     gcc pkg-config                                            # C linker + native crate discovery
-    cargo-nextest cargo-watch cargo-edit                      # fast test runner, watch mode, `cargo upgrade`
+    cargo-nextest cargo-watch cargo-edit cargo-binstall       # fast test runner, watch mode, `cargo upgrade`, prebuilt binaries
+    # Upstream flake filters src to {src,skills,Cargo.*}, omitting docs/ & CONTRIBUTING.md used by include_str! in src/explain.rs.
+    (inputs.rust-anything.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs {
+      src = inputs.rust-anything;
+    })
   ];
 
-  home.sessionVariables.RUST_SRC_PATH = "${pkgs.rustPlatform.rustLibSrc}";
+  home.sessionPath = [ "$HOME/.local/share/cargo/bin" ];
+
+  home.sessionVariables = {
+    RUST_SRC_PATH = "${pkgs.rustPlatform.rustLibSrc}";
+    PLAYWRIGHT_BROWSERS_PATH = "${pkgs.playwright-driver.browsers}";
+    PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS = "true";
+    MPV_BROWSER_PATH = "${pkgs.google-chrome}/bin/google-chrome-stable";
+  };
 
   # Inline module: low-battery-alert below also sets systemd.user.services.
   imports = [{ systemd.user.services = lib.mapAttrs' (name: m: lib.nameValuePair "rclone-${name}" {
-    Unit.Description = "rclone mount ${m.remote} at ~/mnt/${name}";
+    Unit.Description = "rclone mount ${m.remote} at /mnt/${name}";
     Service = {
       Type = "notify";
       Environment = "PATH=/run/wrappers/bin:${lib.makeBinPath [ pkgs.openssh pkgs.coreutils ]}"; # fusermount3, ssh
-      ExecStartPre = "${pkgs.coreutils}/bin/mkdir -p %h/mnt/${name}";
-      ExecStart = "${pkgs.rclone}/bin/rclone mount ${m.remote} %h/mnt/${name} ${lib.concatStringsSep " " m.flags}";
-      ExecStop = "/run/wrappers/bin/fusermount3 -u %h/mnt/${name}";
+      # Mountpoint /mnt/${name} is pre-created as user-owned via systemd.tmpfiles.rules in hosts/tuf/default.nix.
+      ExecStart = "${pkgs.rclone}/bin/rclone mount ${m.remote} /mnt/${name} ${lib.concatStringsSep " " m.flags}";
+      ExecStop = "/run/wrappers/bin/fusermount3 -u /mnt/${name}";
       Restart = "on-failure";
       RestartSec = 10;
     };
