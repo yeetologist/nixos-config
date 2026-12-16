@@ -34,6 +34,7 @@ fi
 usage() {
   printf '%s\n' 'Usage: freehand-phone {up|down} [--tailscale]' \
     '       freehand-phone status' \
+    '  up                Print the private link and send freehand.txt to a56 via Taildrop.' \
     '  up   --tailscale  Connect Tailscale first if stopped.' \
     '  down --tailscale  Disconnect this computer from Tailscale after cleanup.' \
     'Without the flag, the Tailscale connection is left unchanged.'
@@ -54,7 +55,7 @@ backend() { tailscale status --json | jq -er .BackendState; }
 if [[ $action == up && $(backend) == Stopped ]]; then
   [[ $manage_ts == yes ]] || die 'Tailscale is stopped. Run freehand-phone up --tailscale to reconnect.'
   echo 'Reconnecting Tailscale with your saved settings (including any exit node).'
-  tailscale up --timeout=30s
+  timeout 30s tailscale up
 fi
 if [[ $action == down ]]; then
   if active; then systemctl --user stop "$unit"; fi
@@ -114,3 +115,10 @@ url=$(jq -er --arg base "$target" --arg site "https://$host" '.url | select(star
 if [[ $rule == none ]]; then tailscale serve --bg --https=443 "$target"; fi
 started=no
 printf 'Open on your phone with Tailscale connected. Keep this link private:\n%s\n' "$url"
+
+# Keep the private link out of process arguments and local temporary files.
+if printf '%s\n' "$url" | timeout -k 2s 15s tailscale file cp --name freehand.txt - a56:; then
+  echo 'Sent freehand.txt to a56 via Taildrop.'
+else
+  echo 'Taildrop delivery unconfirmed. Freehand is running; use the link above.' >&2
+fi
