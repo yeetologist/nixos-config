@@ -1,4 +1,16 @@
-{ ... }:
+{ pkgs, ... }:
+let
+  # The panel connector changes with GPU mode. Do not depend on monitor focus.
+  panelBrightness = pkgs.writeShellScript "panel-brightness" ''
+    set -eu
+    panel=$(niri msg -j outputs | ${pkgs.jq}/bin/jq -r '
+      first(.[] | select(.logical != null and (.name | startswith("eDP-"))) | .name) // empty')
+    if [ -n "$panel" ]; then
+      exec noctalia msg "brightness-$1" "$panel" 5
+    fi
+    exec noctalia msg "brightness-$1" 5
+  '';
+in
 {
   programs.niri.settings = {
     prefer-no-csd = true; # use server-side decorations instead of drawing their own title bars
@@ -6,11 +18,17 @@
     hotkey-overlay.hide-not-bound = true;
 
     outputs = {
-      "eDP-2" = {
+      # The same panel switches between eDP-2 (hybrid) and eDP-1 (dGPU).
+      "Sharp Corporation LQ156T1JW05 Unknown" = {
+        mode = {
+          width = 2560;
+          height = 1440;
+          refresh = 165.003;
+        };
         scale = 1.25;
         position = { x = 0; y = 0; };
       };
-      "DP-1" = {
+      "SKYDATA S.P.A. H27G30Q 0x01010101" = {
         mode = {
           width = 2560;
           height = 1440;
@@ -194,15 +212,17 @@
         allow-when-locked = true;
       };
 
-      # Monitor brightness controls (Noctalia, shows the OSD)
+      # Ignore closely spaced duplicate brightness events while retaining hold-to-repeat.
       "XF86MonBrightnessUp" = {
         hotkey-overlay.title = "Brightness +5%";
-        action.spawn = [ "noctalia" "msg" "brightness-up" "5" ];
+        action.spawn = [ "${panelBrightness}" "up" ];
+        cooldown-ms = 90;
         allow-when-locked = true;
       };
       "XF86MonBrightnessDown" = {
         hotkey-overlay.title = "Brightness -5%";
-        action.spawn = [ "noctalia" "msg" "brightness-down" "5" ];
+        action.spawn = [ "${panelBrightness}" "down" ];
+        cooldown-ms = 90;
         allow-when-locked = true;
       };
 

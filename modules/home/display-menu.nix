@@ -14,7 +14,7 @@ let
     ];
     text = ''
       # Pressing Mod+P while the menu is already open closes it.
-      if pgrep -f 'noctalia dmenu' >/dev/null; then
+      if [[ "''${1:-}" != --restore ]] && pgrep -f 'noctalia dmenu' >/dev/null; then
         noctalia msg panel-close >/dev/null
         exit 0
       fi
@@ -183,10 +183,20 @@ let
         niri msg output "$ref" on
         niri msg output "$target" on
 
+        place "$ref" "$target" "$choice"
+        # Only persist the laptop + one monitor layout, not multi-monitor edits.
+        if [[ -n "$layout_file" ]]; then
+          mkdir -p "$(dirname "$layout_file")"
+          printf '%s\n' "''${choice%% *}" > "$layout_file"
+        fi
+      }
+
+      place() {
+        local ref=$1 target=$2 choice=$3
         if [[ "$choice" == "auto" ]]; then
           niri msg output "$ref" position auto
           niri msg output "$target" position auto
-          exit 0
+          return 0
         fi
 
         # Re-read logical geometry after ensuring both displays are on.
@@ -195,12 +205,13 @@ let
         read -r rw rh < <(printf '%s' "$outputs_json" | jq -r --arg o "$ref" '.[$o].logical | "\(.width) \(.height)"')
         read -r tw th < <(printf '%s' "$outputs_json" | jq -r --arg o "$target" '.[$o].logical | "\(.width) \(.height)"')
 
+        [[ "$rw" != null && "$tw" != null ]] || return 1
         case "$choice" in
           Right*) nx=$rw;      ny=0 ;;
           Left*)  nx=$((-tw)); ny=0 ;;
           Above*) nx=0;        ny=$((-th)) ;;
           Below*) nx=0;        ny=$rh ;;
-          *)      exit 0 ;;
+          *)      return 0 ;;
         esac
 
         # Pin both outputs explicitly — otherwise Niri auto-places an
@@ -208,6 +219,30 @@ let
         niri msg output "$ref" position set -- 0 0
         niri msg output "$target" position set -- "$nx" "$ny"
       }
+
+      # Key by physical displays, not connector names or current resolution.
+      layout_file=""
+      if (( ''${#externals[@]} == 1 )); then
+        pair=$(jq -c --arg p "$primary" --arg e "''${externals[0]}" '
+          [.[$p], .[$e]] | map([.make, .model, .serial])
+        ' <<< "$outputs_json" | sha256sum)
+        layout_file="''${XDG_STATE_HOME:-$HOME/.local/state}/display-menu/''${pair%% *}"
+      fi
+
+      restore_position() {
+        local direction=Right
+        if [[ -f "$layout_file" ]]; then
+          direction=$(<"$layout_file")
+        fi
+        place "$primary" "''${externals[0]}" "$direction"
+      }
+
+      if [[ "''${1:-}" == --restore ]]; then
+        if [[ -f "$layout_file" ]]; then
+          restore_position
+        fi
+        exit 0
+      fi
 
       # Build main menu
       items=""
@@ -258,8 +293,13 @@ let
           niri msg output "$primary" on
           for ext in "''${externals[@]}"; do
             niri msg output "$ext" on
-            niri msg output "$ext" position auto
+            if (( ''${#externals[@]} > 1 )); then
+              niri msg output "$ext" position auto
+            fi
           done
+          if [[ -n "$layout_file" ]]; then
+            restore_position
+          fi
           ;;
         *"Second screen only"*)
           stop_mirror
@@ -287,6 +327,10 @@ let
 in
 {
   home.packages = [ displayMenu ];
+
+  programs.niri.settings.spawn-at-startup = [
+    { command = [ "${displayMenu}/bin/display-menu" "--restore" ]; }
+  ];
 
   programs.niri.settings.binds."Mod+P" = {
     hotkey-overlay.title = "Display menu (Win+P)";
