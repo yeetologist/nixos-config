@@ -119,21 +119,4 @@ in
   programs.localsend.enable = true;             # also opens its firewall port
   programs.nix-ld.enable = true;                # run prebuilt binaries from curl|bash installers (e.g. Warp agent CLI)
   programs.obs-studio.enable = true;
-
-  # Cloudflare Tunnel for Herdr web terminal (ttyd on 127.0.0.1:7681).
-  # Create /etc/cloudflared/token (chmod 600, root:root) containing: TUNNEL_TOKEN=<token>
-  systemd.services.cloudflared-herdr = {
-    description = "Cloudflare Tunnel for Herdr web terminal";
-    after = [ "network-online.target" ];
-    wants = [ "network-online.target" ];
-    wantedBy = [ "multi-user.target" ];
-    unitConfig.ConditionPathExists = "/etc/cloudflared/token";
-    serviceConfig = {
-      EnvironmentFile = "/etc/cloudflared/token";
-      ExecStart = "${pkgs.cloudflared}/bin/cloudflared tunnel --no-autoupdate run";
-      Restart = "on-failure";
-      RestartSec = "5s";
-      DynamicUser = true;
-    };
-  };
 }

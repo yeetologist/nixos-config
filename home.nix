@@ -61,7 +61,8 @@
 
     # Development
     nodejs
-    inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.herdr
+    inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.herdr-app
+    inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.herdr-core
 
     # Shell utilities
     tldr

@@ -9,8 +9,8 @@ let
       dir="$(dirname "$target")"
     fi
 
-    if ! herdr workspace create --cwd "$dir" --focus >/dev/null 2>&1; then
-      exec ghostty --working-directory="$dir" -e herdr
+    if ! herdr-app do space.new --name "$(basename "$dir")" --folder "$dir" >/dev/null 2>&1; then
+      exec herdr-app
     fi
   '';
 in
