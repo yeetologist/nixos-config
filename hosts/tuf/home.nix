@@ -76,6 +76,7 @@ in
 
   home.sessionVariables = {
     RUST_SRC_PATH = "${pkgs.rustPlatform.rustLibSrc}";
+    CARGO_TARGET_DIR = "$HOME/.cache/cargo-target";
     PLAYWRIGHT_BROWSERS_PATH = "${pkgs.playwright-driver.browsers}";
     PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS = "true";
     MPV_BROWSER_PATH = "${pkgs.google-chrome}/bin/google-chrome-stable";
