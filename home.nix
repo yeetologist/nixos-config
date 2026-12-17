@@ -7,6 +7,7 @@
     ./modules/home/bash.nix
     ./modules/home/desktop.nix
     ./modules/home/display-menu.nix
+    ./modules/home/freehand.nix
     ./modules/home/git.nix
     ./modules/home/hotkey-overlay.nix
     ./modules/home/niri.nix
