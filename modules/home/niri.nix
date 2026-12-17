@@ -43,7 +43,6 @@ in
       keyboard = {
         xkb = {
           layout = "us";
-          options = "caps:escape";
         };
         repeat-delay = 350;
         repeat-rate = 60;

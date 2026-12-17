@@ -47,7 +47,7 @@
       keep-open          = "yes";          # pause on the last frame
       keepaspect         = "yes";          # maintain aspect ratio on window resize
       keepaspect-window  = "yes";          # maintain aspect ratio when windowed
-      geometry           = "99%x99%+0-0";  # 99% of display, anchored bottom-left
+      # geometry           = "99%x99%+0-0";  # 99% of display, anchored bottom-left
 
       # TERMINAL
       cursor-autohide         = 200;    # hide cursor after 200 ms
