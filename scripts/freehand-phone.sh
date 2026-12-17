@@ -33,19 +33,23 @@ PY
 fi
 usage() {
   printf '%s\n' 'Usage: freehand-phone {up|down} [--tailscale]' \
-    '       freehand-phone status' \
+    '       freehand-phone status [--send]' \
     '  up                Print the private link and send freehand.txt to a56 via Taildrop.' \
     '  up   --tailscale  Connect Tailscale first if stopped.' \
     '  down --tailscale  Disconnect this computer from Tailscale after cleanup.' \
+    '  status --send     Also resend freehand.txt to a56 via Taildrop.' \
     'Without the flag, the Tailscale connection is left unchanged.'
 }
 action=${1:-}
 manage_ts=no
+send_link=no
 case $action in
   up|down)
     if [[ $# == 2 && $2 == --tailscale ]]; then manage_ts=yes
     elif (( $# != 1 )); then usage >&2; exit 2; fi;;
-  status) if (( $# != 1 )); then usage >&2; exit 2; fi;;
+  status)
+    if [[ $# == 2 && $2 == --send ]]; then send_link=yes
+    elif (( $# != 1 )); then usage >&2; exit 2; fi;;
   -h|--help) usage; exit 0;;
   *) usage >&2; exit 2;;
 esac
@@ -68,11 +72,34 @@ rule=$(jq -r --arg key "$key" --arg url "$target" '
   if .AllowFunnel[$key] then "public"
   elif .Web[$key].Handlers["/"] == {Proxy:$url} and .TCP["443"].HTTPS then "ours"
   elif .TCP["443"] or .Web[$key] then "other" else "none" end' <<<"$config")
+read_url() {
+  [[ -s $state/launch.json ]] || return 1
+  jq -er --arg base "$target" --arg site "https://$host" \
+    '.url | select(startswith($base+"/?token=")) | $site + ltrimstr($base)' "$state/launch.json"
+}
+send_phone() {
+  # Keep the private link out of process arguments and local temporary files.
+  if printf '%s\n' "$1" | timeout -k 2s 15s tailscale file cp --name freehand.txt - a56:; then
+    echo 'Sent freehand.txt to a56 via Taildrop.'
+  else
+    echo 'Taildrop delivery unconfirmed. Freehand is running; use the link above.' >&2
+  fi
+}
 case $action in
   status)
     echo "Tailscale: $(backend); HTTPS rule: $rule"
     if active; then echo 'Freehand phone service: running'; else echo 'Freehand phone service: stopped'; fi
-    if [[ $(backend) == Running ]]; then tailscale serve status; fi; exit;;
+    if [[ $(backend) == Running ]]; then tailscale serve status; fi
+    if active && url=$(read_url 2>/dev/null); then
+      printf 'Private link: %s\n' "$url"
+      if [[ $send_link == yes ]]; then
+        if [[ $(backend) == Running ]]; then send_phone "$url"
+        else die 'Tailscale is not running; cannot send via Taildrop.'; fi
+      fi
+    elif [[ $send_link == yes ]]; then
+      die 'Freehand phone service is not running (no token to send).'
+    fi
+    exit 0;;
   down)
     if [[ $rule == ours ]]; then tailscale serve --https=443 --set-path=/ off
     elif [[ $rule != none ]]; then echo 'Different or public configuration; leaving Serve unchanged.' >&2; fi
@@ -111,14 +138,8 @@ for _ in {1..100}; do
   sleep .1
 done
 active && [[ -s $state/launch.json ]] || die "Startup failed. Check journalctl --user -u $unit"
-url=$(jq -er --arg base "$target" --arg site "https://$host" '.url | select(startswith($base+"/?token=")) | $site + ltrimstr($base)' "$state/launch.json")
+url=$(read_url)
 if [[ $rule == none ]]; then tailscale serve --bg --https=443 "$target"; fi
 started=no
 printf 'Open on your phone with Tailscale connected. Keep this link private:\n%s\n' "$url"
-
-# Keep the private link out of process arguments and local temporary files.
-if printf '%s\n' "$url" | timeout -k 2s 15s tailscale file cp --name freehand.txt - a56:; then
-  echo 'Sent freehand.txt to a56 via Taildrop.'
-else
-  echo 'Taildrop delivery unconfirmed. Freehand is running; use the link above.' >&2
-fi
+send_phone "$url"
