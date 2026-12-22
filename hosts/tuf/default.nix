@@ -20,6 +20,20 @@ in
   services.asusd.enable = true;                 # rog-control-center GUI + asusctl fan curves/profiles
   services.upower.enable = true;
   services.lact.enable = true;
+  environment.systemPackages = [ pkgs.ryzenadj ];
+  boot.extraModulePackages = [ config.boot.kernelPackages.ryzen-smu ];
+  boot.kernelModules = [ "ryzen_smu" ];
+
+  # Apply -30 all-core Curve Optimizer (0x100000 - 30 = 0xFFFE2) on boot and resume.
+  systemd.services.ryzenadj-undervolt = {
+    description = "Apply RyzenAdj -30 all-core Curve Optimizer undervolt";
+    after = [ "systemd-modules-load.service" "suspend.target" "hibernate.target" "hybrid-sleep.target" ];
+    wantedBy = [ "multi-user.target" "suspend.target" "hibernate.target" "hybrid-sleep.target" ];
+    serviceConfig = {
+      Type = "oneshot";
+      ExecStart = "${pkgs.ryzenadj}/bin/ryzenadj --set-coall=0xFFFE2";
+    };
+  };
   hardware.bluetooth.enable = true;             # Realtek Bluetooth (wifi: rtw89, in the kernel)
 
   # Ensure the uinput group always has rw ACL on /dev/uinput (60-steam-input.rules's uaccess
