@@ -21,7 +21,7 @@
       telemetry = { diagnostics = false; metrics = false; anthropic_retention = false; };
       terminal = {
         font_family = "JetBrainsMono Nerd Font";
-        shell.program = "nu";
+        shell.program = "zsh";
       };
       languages.Python = {
         language_servers = [ "ty" "!basedpyright" "..." ];
