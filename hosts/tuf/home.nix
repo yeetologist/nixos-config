@@ -118,14 +118,8 @@ in
   };
 
   programs.niri.settings.binds."XF86Launch3" = {
-    hotkey-overlay.title = "TUF Control";
-    action.spawn = [ (pkgs.writeShellScript "focus-tuf-control" ''
-      id=$(niri msg -j windows | ${lib.getExe pkgs.jq} -r 'first(.[] | select(.app_id == "tuf-control") | .id) // empty')
-      if [ -n "$id" ] && niri msg action focus-window --id "$id"; then
-        exit 0
-      fi
-      exec /run/current-system/sw/bin/tuf-control
-    '').outPath ];
+    hotkey-overlay.title = "LACT";
+    action.spawn = [ "lact" "gui" ];
     repeat = false;
   };
 

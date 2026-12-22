@@ -1,12 +1,12 @@
 # Host tuf: ASUS TUF Gaming A15 FA507UI (Ryzen 9 8945H + Radeon 780M, RTX 4070 Laptop, 32 GB).
 # Install: docs/install-tuf.md.
-{ config, pkgs, user, inputs, ... }:
+{ config, pkgs, user, ... }:
 let
   owner = [ "uid=${toString config.users.users.${user}.uid}" "gid=${toString config.users.groups.users.gid}" ];
 in
 
 {
-  imports = [ ../disk.nix ./hardware-configuration.nix inputs.tuf-control.nixosModules.default ./tuf-managed.nix ];
+  imports = [ ../disk.nix ./hardware-configuration.nix ];
 
   # KDE Qt Quick cannot load the global adwaita-dark widget style.
   systemd.user.services.niri-flake-polkit.environment = {
@@ -18,6 +18,7 @@ in
 
   # --- ASUS laptop ----------------------------------------------------------------
   services.upower.enable = true;
+  services.lact.enable = true;
   hardware.bluetooth.enable = true;             # Realtek Bluetooth (wifi: rtw89, in the kernel)
 
   # Ensure the uinput group always has rw ACL on /dev/uinput (60-steam-input.rules's uaccess
@@ -82,7 +83,6 @@ in
 
   # --- Gaming -----------------------------------------------------------------------
   programs.steam.enable = true;                 # Proton for Windows games
-
 
   # --- System services ----------------------------------------------------------------
   services.tailscale.enable = true;             # `sudo tailscale up` once to log in

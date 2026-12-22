@@ -331,8 +331,7 @@
         "niri": "niri",
         "nix-index-database": "nix-index-database",
         "nixpkgs": "nixpkgs_3",
-        "rust-anything": "rust-anything",
-        "tuf-control": "tuf-control"
+        "rust-anything": "rust-anything"
       }
     },
     "rust-anything": {
@@ -382,27 +381,6 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default",
-        "type": "github"
-      }
-    },
-    "tuf-control": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1797954923,
-        "narHash": "sha256-YYZ7ss4getjs3aIvY83KUCB8SMHWzfwUKPzt5Abb2Yw=",
-        "owner": "yeetologist",
-        "repo": "tuf-control",
-        "rev": "cf6b9223c4215d7808e593d7c1645be967187267",
-        "type": "github"
-      },
-      "original": {
-        "owner": "yeetologist",
-        "ref": "central-control",
-        "repo": "tuf-control",
         "type": "github"
       }
     },
