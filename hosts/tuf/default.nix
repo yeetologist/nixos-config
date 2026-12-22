@@ -17,6 +17,7 @@ in
   home-manager.users.${user}.imports = [ ./home.nix ];
 
   # --- ASUS laptop ----------------------------------------------------------------
+  services.asusd.enable = true;                 # rog-control-center GUI + asusctl fan curves/profiles
   services.upower.enable = true;
   services.lact.enable = true;
   hardware.bluetooth.enable = true;             # Realtek Bluetooth (wifi: rtw89, in the kernel)
