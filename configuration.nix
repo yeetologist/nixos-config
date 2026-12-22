@@ -99,9 +99,9 @@
     CARGO_HOME                  = "$HOME/.local/share/cargo";
     GOPATH                      = "$HOME/.local/share/go";
     NODE_REPL_HISTORY           = "$HOME/.local/share/node_repl_history";
-    CLAUDE_CONFIG_DIR           = "$HOME/.config/claude";
     CODEX_HOME                  = "$HOME/.config/codex";
     FREEHAND_HOME               = "$HOME/.config/freehand";
+    PI_CODING_AGENT_DIR         = "$HOME/.config/pi";
     _JAVA_AWT_WM_NONREPARENTING = "1";
   };
 

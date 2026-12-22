@@ -37,8 +37,7 @@ in
     # AI agents & companion tools (centralized on numtide/llm-agents.nix)
     llmAgents.antigravity-cli
     llmAgents.codex
-    llmAgents.claude-code
-    llmAgents.opencode2
+    llmAgents.pi
     llmAgents.rtk
     llmAgents.t3code-desktop
 

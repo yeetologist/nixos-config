@@ -246,7 +246,6 @@
     grf   = "git reflog";
     grh   = "git reset --hard HEAD~";
 
-    c         = "claude";
     la        = "ls -la";
     agy-proxy = ''GOOGLE_GEMINI_BASE_URL="$CLIPROXY_BASE_URL" GEMINI_API_KEY="$CLIPROXY_API_KEY" agy --settings "$HOME/cliproxy-agy.json" --model "CLIProxy: Gemini 4 Neon (Medium)"'';
   };
