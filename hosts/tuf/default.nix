@@ -49,7 +49,10 @@ in
   services.kanata = {
     enable = true;
     keyboards.mouse = {
-      devices = [ "/dev/input/by-id/usb-Compx_2.4G_Dual_Mode_Mouse-event-mouse" ];
+      devices = [
+        "/dev/input/by-id/usb-Compx_2.4G_Dual_Mode_Mouse-event-mouse"
+        "/dev/input/by-id/usb-Compx_2.4G_Wireless_Receiver-event-mouse"
+      ];
       extraDefCfg = "process-unmapped-keys yes";
       config = ''
         (defsrc
