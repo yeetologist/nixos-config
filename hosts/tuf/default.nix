@@ -59,6 +59,7 @@ in
     modesetting.enable = true;
     powerManagement.enable = true;              # keep VRAM across suspend
     powerManagement.finegrained = true;         # power the dGPU off when idle
+    dynamicBoost.enable = true;                 # run nvidia-powerd so the dGPU can unlock full TGP (up to 140W)
     prime = {
       offload.enable = true;
       offload.enableOffloadCmd = true;
