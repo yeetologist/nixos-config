@@ -6,7 +6,7 @@ let
 in
 
 {
-  imports = [ ../disk.nix ./hardware-configuration.nix inputs.tuf-control.nixosModules.default ];
+  imports = [ ../disk.nix ./hardware-configuration.nix inputs.tuf-control.nixosModules.default ./tuf-managed.nix ];
 
   # KDE Qt Quick cannot load the global adwaita-dark widget style.
   systemd.user.services.niri-flake-polkit.environment = {
@@ -17,23 +17,7 @@ in
   home-manager.users.${user}.imports = [ ./home.nix ];
 
   # --- ASUS laptop ----------------------------------------------------------------
-  services.tuf-control = {
-    enable = true;
-    takeOwnership = true;
-    users = [ user ];
-  };
   services.upower.enable = true;
-  environment.systemPackages = [
-    (let
-      bench = pkgs.runCommand "tuf-bench-source" {} ''
-        mkdir -p $out
-        cp ${./benchlog.py} $out/benchlog.py
-        cp ${./tuf-bench.py} $out/tuf-bench.py
-      '';
-    in pkgs.writeShellScriptBin "tuf-bench" ''
-      exec ${pkgs.python3}/bin/python3 -E -s -B -u ${bench}/tuf-bench.py ${pkgs.ryzenadj}/bin/ryzenadj "$@"
-    '')
-  ];
   hardware.bluetooth.enable = true;             # Realtek Bluetooth (wifi: rtw89, in the kernel)
 
   # Ensure the uinput group always has rw ACL on /dev/uinput (60-steam-input.rules's uaccess
@@ -70,10 +54,10 @@ in
   hardware.nvidia = {
     package = config.boot.kernelPackages.nvidiaPackages.latest; # 615.x avoids 595.112.07 rmapiLockIsOwner boot deadlock
     open = true;                                # open kernel module (RTX 20xx+); set false if the screen misbehaves
+    nvidiaSettings = false;
     modesetting.enable = true;
     powerManagement.enable = true;              # keep VRAM across suspend
     powerManagement.finegrained = true;         # power the dGPU off when idle
-    dynamicBoost.enable = true;                 # CPU<->GPU power shifting (Windows: nvpcf)
     prime = {
       offload.enable = true;
       offload.enableOffloadCmd = true;
@@ -81,12 +65,6 @@ in
       nvidiaBusId = "PCI:1:0:0";                # RTX 4070
     };
   };
-
-  # Prevent supergfxd and nvidia-powerd from racing with udev probing the RTX 4070 (0000:01:00.0),
-  # which can trigger an NVRM rmapiLockIsOwner deadlock and hang greetd/noctalia-greeter.
-  # (systemd 262 removed systemd-udev-settle.service, so wait via udevadm settle directly.)
-  systemd.services.supergfxd.serviceConfig.ExecStartPre = "-${pkgs.systemd}/bin/udevadm settle --timeout=10";
-  systemd.services.nvidia-powerd.after = [ "supergfxd.service" ];
 
   # --- Second NVMe (ADATA, Windows E:) stays NTFS, mounted at /data ------------------
   # Needs the volume label "data" (install-day checklist). nofail: boot doesn't wait if it's missing.
@@ -104,7 +82,7 @@ in
 
   # --- Gaming -----------------------------------------------------------------------
   programs.steam.enable = true;                 # Proton for Windows games
-  programs.gamemode.enable = true;              # `gamemoderun %command%` in Steam launch options
+
 
   # --- System services ----------------------------------------------------------------
   services.tailscale.enable = true;             # `sudo tailscale up` once to log in

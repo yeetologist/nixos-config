@@ -117,10 +117,15 @@ in
     action = "lock_and_suspend";
   };
 
-  # 4th dedicated top key (Armoury Crate / ROG key, XF86Launch3) -> toggle ROG Control Center.
   programs.niri.settings.binds."XF86Launch3" = {
-    hotkey-overlay.title = "ROG Control Center";
-    action.spawn-sh = "pkill -f '(^|/)rog-control-center($| )' || rog-control-center";
+    hotkey-overlay.title = "TUF Control";
+    action.spawn = [ (pkgs.writeShellScript "focus-tuf-control" ''
+      id=$(niri msg -j windows | ${lib.getExe pkgs.jq} -r 'first(.[] | select(.app_id == "tuf-control") | .id) // empty')
+      if [ -n "$id" ] && niri msg action focus-window --id "$id"; then
+        exit 0
+      fi
+      exec /run/current-system/sw/bin/tuf-control
+    '').outPath ];
     repeat = false;
   };
 

@@ -8,7 +8,7 @@
   # ---------------------------------------------------------------------------
   inputs = {
     tuf-control = {
-      url = "github:yeetologist/tuf-control";
+      url = "github:yeetologist/tuf-control/central-control";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
