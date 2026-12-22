@@ -229,6 +229,10 @@
   programs = {
     zsh.enable = true;
     ssh.enableAskPassword = false; # don't pop up a GUI password dialog for SSH
+    java = {
+      enable  = true;
+      package = pkgs.jdk21;
+    };
 
     # nix-locate: search which package provides a given file path.
     # comma (,): run any nixpkgs binary ad-hoc, e.g.  , cowsay hello
