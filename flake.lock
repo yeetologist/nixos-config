@@ -50,6 +50,22 @@
         "type": "github"
       }
     },
+    "dannymac180-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797622775,
+        "narHash": "sha256-QnjhXaagwgxPL3DrxR8SObnTmeukoyWFUyNhLSF9keA=",
+        "owner": "DannyMac180",
+        "repo": "skills",
+        "rev": "a2d3ed4bec23a5ca2fb32507a192416cb799d20d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "DannyMac180",
+        "repo": "skills",
+        "type": "github"
+      }
+    },
     "flake-parts": {
       "inputs": {
         "nixpkgs-lib": [
@@ -146,6 +162,22 @@
         "owner": "noctalia-dev",
         "ref": "cachix",
         "repo": "luciole",
+        "type": "github"
+      }
+    },
+    "mattpocock-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797670499,
+        "narHash": "sha256-4hKYMz0//J5qbnQK8kNRJ5Vf/4oVByDMbnRZwazRuGM=",
+        "owner": "mattpocock",
+        "repo": "skills",
+        "rev": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mattpocock",
+        "repo": "skills",
         "type": "github"
       }
     },
@@ -291,9 +323,11 @@
     "root": {
       "inputs": {
         "antigravity-nix": "antigravity-nix",
+        "dannymac180-skills": "dannymac180-skills",
         "home-manager": "home-manager",
         "llm-agents": "llm-agents",
         "luciole": "luciole",
+        "mattpocock-skills": "mattpocock-skills",
         "niri": "niri",
         "nix-index-database": "nix-index-database",
         "nixpkgs": "nixpkgs_3",

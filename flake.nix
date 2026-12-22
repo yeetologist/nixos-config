@@ -48,6 +48,18 @@
       url = "github:erkamyaman/rust-anything";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Matt Pocock's agent skills (engineering + productivity buckets).
+    mattpocock-skills = {
+      url = "github:mattpocock/skills";
+      flake = false;
+    };
+
+    # DannyMac180's agent skills (be-delusional).
+    dannymac180-skills = {
+      url = "github:DannyMac180/skills";
+      flake = false;
+    };
   };
 
   # ---------------------------------------------------------------------------
