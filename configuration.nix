@@ -72,7 +72,7 @@
     ];
   };
 
-  # Root login is disabled; VM-only passwordless emergency shell lives in hosts/nixos-btw/default.nix.
+  # Root login is disabled; VM-only passwordless emergency shell lives in hosts/vmware-vm/default.nix.
   users.users.root.hashedPassword = "!";
 
 

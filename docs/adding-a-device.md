@@ -5,7 +5,7 @@ install and rebuild with (`hosts/tuf/` → `#tuf`). Everything outside `hosts/` 
 
 ```
 hosts/disk.nix      disk layout for every host (what install.sh creates)
-hosts/nixos-btw/    VMware VM
+hosts/vmware-vm/    VMware VM
 hosts/tuf/          ASUS TUF A15 laptop (full example of a real laptop host)
 ```
 
@@ -91,4 +91,4 @@ Until it's pushed, rebuild with `sudo nixos-rebuild switch --flake ~/nixos-confi
 **Gotchas:**
 - **Untracked files are invisible to flakes.** Run `git add -A` after creating files.
 - **Windows checkouts use CRLF line endings.** Commits are fine. If you copy a working tree to Linux to build it, first run `find . -type f -exec sed -i 's/\r$//' {} +`.
-- **Don't copy `hosts/nixos-btw/` into a real machine.** VMware guest tools only work inside VMware.
+- **Don't copy `hosts/vmware-vm/` into a real machine.** VMware guest tools only work inside VMware.

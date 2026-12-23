@@ -1,4 +1,4 @@
-# Host nixos-btw (VMware VM): everything that only makes sense inside the VM.
+# Host vmware-vm (VMware VM): everything that only makes sense inside the VM.
 # New machines: see docs/adding-a-device.md.
 { config, lib, pkgs, user, ... }:
 let

@@ -7,7 +7,7 @@
 # Layout must match hosts/disk.nix: labels BOOT/swap/nixos, subvolumes @ @home @nix.
 set -euo pipefail
 
-flake=${FLAKE:-github:yeetologist/nixos-config#nixos-btw}
+flake=${FLAKE:-github:yeetologist/nixos-config#vmware-vm}
 die() { echo "error: $*" >&2; exit 1; }
 [ "$(id -u)" = 0 ] || die "run as root"
 src=${flake%%#*}
