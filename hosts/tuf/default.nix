@@ -40,6 +40,8 @@ in
   # ACL otherwise leaves group::---, blocking kanata-mouse.service).
   services.udev.extraRules = ''
     SUBSYSTEM=="misc", KERNEL=="uinput", RUN+="${pkgs.acl}/bin/setfacl -m g:uinput:rw /dev/uinput"
+    # Prevent 2.4G wireless dongles (Compx mouse/receiver) from waking the laptop in a backpack
+    ACTION=="add|change", SUBSYSTEM=="usb", ATTR{idVendor}=="25a7", TEST=="power/wakeup", ATTR{power/wakeup}="disabled"
   '';
 
   # 1-hand mouse window navigation via thumb-button tap-hold (grabs only the mouse):
@@ -82,6 +84,7 @@ in
       nvidiaBusId = "PCI:1:0:0";                # RTX 4070
     };
   };
+  boot.kernelParams = [ "nvidia.NVreg_EnableS0ixPowerManagement=1" ]; # allow RTX 4070 to enter S0ix low-power state during s2idle
 
   # --- Second NVMe (ADATA, Windows E:) stays NTFS, mounted at /data ------------------
   # Needs the volume label "data" (install-day checklist). nofail: boot doesn't wait if it's missing.
@@ -95,6 +98,7 @@ in
   # so the systemd.user rclone services can mount outside ~ without root.
   systemd.tmpfiles.rules = [
     "d /mnt/gcrypt 0755 ${user} users -"
+    "w /sys/devices/system/cpu/cpufreq/boost - - - - 0"
   ];
 
   # --- Gaming -----------------------------------------------------------------------
