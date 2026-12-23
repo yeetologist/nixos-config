@@ -36,7 +36,7 @@ let
     { cat = "Workspaces & Monitors"; re = "workspace|monitor"; }
     { cat = "Sizing & Layout";       re = "width|height|maximize|fullscreen|expand|^center|preset|floating|tabbed"; }
     { cat = "Windows & Columns";     re = "column"; }
-    { cat = "Apps & Menus";          re = "launcher|terminal|file manager|menu|clipboard|emoji|notification|switcher|task manager"; }
+    { cat = "Apps & Menus";          re = "launcher|terminal|browser|herdr|file manager|menu|clipboard|emoji|notification|switcher|task manager"; }
   ];
   categorize = title: let
     t = lib.toLower title;

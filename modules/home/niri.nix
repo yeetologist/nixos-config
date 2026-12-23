@@ -10,6 +10,27 @@ let
     fi
     exec noctalia msg "brightness-$1" 5
   '';
+
+  # Focus an existing window matching app_id (cycling if multiple), or spawn the command.
+  focusOrSpawn = pkgs.writeShellScript "niri-focus-or-spawn" ''
+    set -eu
+    app_id="$1"
+    shift
+    id=$(niri msg -j windows | ${pkgs.jq}/bin/jq -r --arg app "$app_id" '
+      [ .[] | select(.app_id == $app) ] | sort_by(.id)
+      | if length == 0 then empty
+        else
+          (map(.is_focused) | index(true)) as $i
+          | if $i == null then .[0].id
+            else .[($i + 1) % length].id
+            end
+        end
+    ' || true)
+    if [ -n "$id" ]; then
+      exec niri msg action focus-window --id "$id"
+    fi
+    exec "$@"
+  '';
 in
 {
   programs.niri.settings = {
@@ -105,6 +126,16 @@ in
         hotkey-overlay.title = "Open terminal (Ghostty)";
         action.spawn = "ghostty";
       };
+      "Mod+B" = {
+        hotkey-overlay.title = "Browser (Brave)";
+        action.spawn = [ "${focusOrSpawn}" "brave-origin" "brave-origin" ];
+        repeat = false;
+      };
+      "Mod+A" = {
+        hotkey-overlay.title = "AI workspace (Herdr)";
+        action.spawn = [ "${focusOrSpawn}" "herdr-app" "herdr-app" ];
+        repeat = false;
+      };
       "Mod+D" = {
         hotkey-overlay.title = "App launcher";
         action.spawn = [ "noctalia" "msg" "panel-toggle" "launcher" ];
@@ -147,7 +178,7 @@ in
         action.spawn = [ "noctalia" "msg" "panel-toggle" "session" ];
         repeat = false;
       };
-      "Mod+B" = {
+      "Mod+Shift+B" = {
         hotkey-overlay.title = "Toggle bar show / hide";
         action.spawn = [ "noctalia" "msg" "bar-toggle" ];
         repeat = false;
