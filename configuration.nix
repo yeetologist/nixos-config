@@ -146,6 +146,20 @@
     enable       = true;
     alsa.enable  = true;
     pulse.enable = true;
+    wireplumber.extraConfig = {
+      "10-bluez" = {
+        "monitor.bluez.properties" = {
+          "bluez5.enable-sbc-xq" = true;
+          "bluez5.enable-msbc"   = true;
+          "bluez5.enable-hw-volume" = true;
+        };
+      };
+      "11-bluetooth-policy" = {
+        "wireplumber.settings" = {
+          "bluetooth.autoswitch-to-headset-profile" = false; # keep A2DP stereo when apps open mic
+        };
+      };
+    };
   };
 
   # ---------------------------------------------------------------------------
