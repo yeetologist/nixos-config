@@ -106,6 +106,39 @@ in
     };
   };
   programs.localsend.enable = true;             # also opens its firewall port
-  programs.nix-ld.enable = true;                # run prebuilt binaries from curl|bash installers (e.g. Warp agent CLI)
+  programs.nix-ld = {
+    enable = true;                              # run prebuilt binaries (Warp agent CLI, Discord Phoenix)
+    libraries = with pkgs; [
+      alsa-lib
+      at-spi2-atk
+      at-spi2-core
+      cairo
+      cups
+      dbus
+      expat
+      glib
+      gtk3
+      libdrm
+      libgbm
+      libglvnd
+      libpulseaudio
+      libsecret
+      libx11
+      libxcb
+      libxcomposite
+      libxdamage
+      libxext
+      libxfixes
+      libxkbcommon
+      libxrandr
+      mesa
+      nspr
+      nss
+      pango
+      pipewire
+      vulkan-loader
+      wayland
+    ];
+  };
   programs.obs-studio.enable = true;
 }
