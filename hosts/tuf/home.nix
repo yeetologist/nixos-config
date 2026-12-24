@@ -125,6 +125,18 @@ in
     repeat = false;
   };
 
+  programs.niri.settings.window-rules = [
+    {
+      matches = [ { app-id = "^ghelper$"; } ];
+      open-floating = true;
+      default-floating-position = {
+        x = 12;
+        y = 12;
+        relative-to = "bottom-right";
+      };
+    }
+  ];
+
   # systemd.user.services.low-battery-alert = {
   #   Unit.Description = "Send critical notification on low battery";
   #   Service = {
