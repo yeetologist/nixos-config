@@ -130,6 +130,8 @@ in
       matches = [ { app-id = "^ghelper$"; } ];
       open-fullscreen = false;
       open-floating = true;
+      default-column-width = { fixed = 480; };
+      default-window-height = { fixed = 800; };
       default-floating-position = {
         x = 12;
         y = 12;
