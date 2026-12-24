@@ -46,7 +46,7 @@ in
     jetbrains-toolbox android-studio android-tools github-desktop
 
     # Chat, media, reading
-    vesktop ayugram-desktop calibre suwayomi-server   # zotero: nixpkgs builds it on EOL Firefox ESR 140 (insecure)
+    ayugram-desktop calibre suwayomi-server   # zotero: nixpkgs builds it on EOL Firefox ESR 140 (insecure)
 
     # Downloads, gaming, system UI
     qbittorrent

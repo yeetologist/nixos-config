@@ -92,9 +92,6 @@ in
     "w /sys/devices/system/cpu/cpufreq/boost - - - - 0"
   ];
 
-  # --- Gaming -----------------------------------------------------------------------
-  programs.steam.enable = true;                 # Proton for Windows games
-
   # --- System services ----------------------------------------------------------------
   services.tailscale.enable = true;             # `sudo tailscale up` once to log in
   # NextDNS DoH proxy on 127.0.0.1:53, used only after `set-wifi-dns` (away from home; at home the
