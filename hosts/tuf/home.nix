@@ -128,6 +128,7 @@ in
   programs.niri.settings.window-rules = [
     {
       matches = [ { app-id = "^ghelper$"; } ];
+      open-fullscreen = false;
       open-floating = true;
       default-floating-position = {
         x = 12;

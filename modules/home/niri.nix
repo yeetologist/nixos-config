@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 let
   # The panel connector changes with GPU mode. Do not depend on monitor focus.
   panelBrightness = pkgs.writeShellScript "panel-brightness" ''
@@ -99,19 +99,26 @@ in
       };
     };
 
-    window-rules = [
-      {
-        matches = [ { app-id = "^org\\.pulseaudio\\.pavucontrol$"; } ];
-        open-floating = true;
-        default-column-width = { fixed = 760; };
-        default-window-height = { fixed = 540; };
-      }
-      {
-        matches = [ { app-id = "^com\\.bam\\.floating$"; } ];
-        open-floating = true;
-        default-column-width = { fixed = 1000; };
-        default-window-height = { fixed = 700; };
-      }
+    window-rules = lib.mkMerge [
+      (lib.mkBefore [
+        { open-fullscreen = true; }
+      ])
+      [
+        {
+          matches = [ { app-id = "^org\\.pulseaudio\\.pavucontrol$"; } ];
+          open-fullscreen = false;
+          open-floating = true;
+          default-column-width = { fixed = 760; };
+          default-window-height = { fixed = 540; };
+        }
+        {
+          matches = [ { app-id = "^com\\.bam\\.floating$"; } ];
+          open-fullscreen = false;
+          open-floating = true;
+          default-column-width = { fixed = 1000; };
+          default-window-height = { fixed = 700; };
+        }
+      ]
     ];
 
     binds = {
