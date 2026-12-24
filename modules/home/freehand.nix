@@ -21,6 +21,11 @@ let
       fi
     done
 
+    graphifyHome="$TMPDIR/graphify-home"
+    mkdir -p "$graphifyHome"
+    (cd "$graphifyHome" && HOME="$graphifyHome" "${pkgs.graphify}/bin/graphify" antigravity install >/dev/null)
+    cp -r "$graphifyHome/.gemini/config/skills/graphify" "$out/graphify"
+
     for dir in "${./freehand-skills}"/*; do
       if [ -d "$dir" ]; then
         name="$(basename "$dir")"
@@ -52,4 +57,5 @@ in
   '';
   xdg.configFile."pi/skills".source = sharedSkills;
   home.file.".gemini/antigravity-cli/skills".source = sharedSkills;
+  home.file.".gemini/config/skills".source = sharedSkills;
 }

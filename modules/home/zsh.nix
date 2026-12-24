@@ -247,7 +247,7 @@
     grh   = "git reset --hard HEAD~";
 
     la        = "ls -la";
-    agy-proxy = ''GOOGLE_GEMINI_BASE_URL="$CLIPROXY_BASE_URL" GEMINI_API_KEY="$CLIPROXY_API_KEY" agy --settings "$HOME/cliproxy-agy.json" --model "CLIProxy: Gemini 4 Neon (Medium)"'';
+    agy-proxy = ''GOOGLE_GEMINI_BASE_URL="$CLIPROXY_BASE_URL" GEMINI_BASE_URL="$CLIPROXY_BASE_URL/v1" GRAPHIFY_GEMINI_MODEL="gemini-3-flash" GEMINI_API_KEY="$CLIPROXY_API_KEY" agy --settings "$HOME/cliproxy-agy.json" --model "CLIProxy: Gemini 4 Neon (Medium)"'';
   };
 
   programs.fzf = {
