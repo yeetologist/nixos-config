@@ -101,19 +101,19 @@ in
 
     window-rules = lib.mkMerge [
       (lib.mkBefore [
-        { open-fullscreen = true; }
+        { open-maximized = true; }
       ])
       [
         {
           matches = [ { app-id = "^org\\.pulseaudio\\.pavucontrol$"; } ];
-          open-fullscreen = false;
+          open-maximized = false;
           open-floating = true;
           default-column-width = { fixed = 760; };
           default-window-height = { fixed = 540; };
         }
         {
           matches = [ { app-id = "^com\\.bam\\.floating$"; } ];
-          open-fullscreen = false;
+          open-maximized = false;
           open-floating = true;
           default-column-width = { fixed = 1000; };
           default-window-height = { fixed = 700; };

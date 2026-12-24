@@ -128,7 +128,7 @@ in
   programs.niri.settings.window-rules = [
     {
       matches = [ { app-id = "^ghelper$"; } ];
-      open-fullscreen = false;
+      open-maximized = false;
       open-floating = true;
       default-column-width = { fixed = 480; };
       default-window-height = { fixed = 800; };
