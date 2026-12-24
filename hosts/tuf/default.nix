@@ -1,12 +1,12 @@
 # Host tuf: ASUS TUF Gaming A15 FA507UI (Ryzen 9 8945H + Radeon 780M, RTX 4070 Laptop, 32 GB).
 # Install: docs/install-tuf.md.
-{ config, pkgs, user, ... }:
+{ config, pkgs, inputs, user, ... }:
 let
   owner = [ "uid=${toString config.users.users.${user}.uid}" "gid=${toString config.users.groups.users.gid}" ];
 in
 
 {
-  imports = [ ../disk.nix ./hardware-configuration.nix ];
+  imports = [ ../disk.nix ./hardware-configuration.nix inputs.ghelper.nixosModules.default ];
 
   # KDE Qt Quick cannot load the global adwaita-dark widget style.
   systemd.user.services.niri-flake-polkit.environment = {
@@ -17,23 +17,14 @@ in
   home-manager.users.${user}.imports = [ ./home.nix ];
 
   # --- ASUS laptop ----------------------------------------------------------------
-  services.asusd.enable = true;                 # rog-control-center GUI + asusctl fan curves/profiles
+  services.ghelper = {
+    enable = true;                              # ASUS laptop control (replaces asusd + rog-control-center)
+    user = user;                                # input group access for keyboard remapper
+  };
   services.upower.enable = true;
   services.lact.enable = true;
-  environment.systemPackages = [ pkgs.ryzenadj ];
-  boot.extraModulePackages = [ config.boot.kernelPackages.ryzen-smu ];
+  boot.extraModulePackages = [ config.boot.kernelPackages.ryzen-smu ]; # G-Helper Curve Optimizer undervolting
   boot.kernelModules = [ "ryzen_smu" ];
-
-  # Apply -30 all-core Curve Optimizer (0x100000 - 30 = 0xFFFE2) on boot and resume.
-  systemd.services.ryzenadj-undervolt = {
-    description = "Apply RyzenAdj -30 all-core Curve Optimizer undervolt";
-    after = [ "systemd-modules-load.service" "suspend.target" "hibernate.target" "hybrid-sleep.target" ];
-    wantedBy = [ "multi-user.target" "suspend.target" "hibernate.target" "hybrid-sleep.target" ];
-    serviceConfig = {
-      Type = "oneshot";
-      ExecStart = "${pkgs.ryzenadj}/bin/ryzenadj --set-coall=0xFFFE2";
-    };
-  };
   hardware.bluetooth.enable = true;             # Realtek Bluetooth (wifi: rtw89, in the kernel)
 
   # Ensure the uinput group always has rw ACL on /dev/uinput (60-steam-input.rules's uaccess

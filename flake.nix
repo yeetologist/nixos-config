@@ -39,6 +39,12 @@
     # No nixpkgs follows = prebuilt from cache.numtide.com.
     llm-agents.url = "github:numtide/llm-agents.nix";
 
+    # G-Helper Linux (ASUS laptop control — replaces asusd / rog-control-center).
+    ghelper = {
+      url = "github:utajum/g-helper-linux?dir=nixos";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Check a Rust port against the program it replaces.
     rust-anything = {
       url = "github:erkamyaman/rust-anything";

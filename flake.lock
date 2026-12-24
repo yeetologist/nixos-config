@@ -105,6 +105,28 @@
         "type": "github"
       }
     },
+    "ghelper": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "dir": "nixos",
+        "lastModified": 1798050194,
+        "narHash": "sha256-vJWy83H/OOlNNVmL33r3mXFLrveCHe06BJTFrW+MSNY=",
+        "owner": "utajum",
+        "repo": "g-helper-linux",
+        "rev": "86bc64e057a45a9768a0c6c7da87613aeabf87a4",
+        "type": "github"
+      },
+      "original": {
+        "dir": "nixos",
+        "owner": "utajum",
+        "repo": "g-helper-linux",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -324,6 +346,7 @@
       "inputs": {
         "antigravity-nix": "antigravity-nix",
         "dannymac180-skills": "dannymac180-skills",
+        "ghelper": "ghelper",
         "home-manager": "home-manager",
         "llm-agents": "llm-agents",
         "luciole": "luciole",
