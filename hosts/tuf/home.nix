@@ -120,8 +120,8 @@ in
   };
 
   programs.niri.settings.binds."XF86Launch3" = {
-    hotkey-overlay.title = "LACT";
-    action.spawn = [ "lact" "gui" ];
+    hotkey-overlay.title = "G-Helper";
+    action.spawn = "ghelper";
     repeat = false;
   };
 
