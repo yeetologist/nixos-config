@@ -153,12 +153,29 @@ printf '%s\n' "$host" > /mnt/etc/hostname
 # --- Install ------------------------------------------------------------------------
 nixos-install --flake "$flake" --no-root-passwd --option experimental-features 'nix-command flakes'
 
+ug=$(awk -F: -v u="$user" '$1 == u { print $3 ":" $4 }' /mnt/etc/passwd)
+
+# Keep ~/.cache as a nested btrfs subvolume so Snapper skips it (non-recursive snapshots).
+cache=/mnt/home/$user/.cache
+if [ ! -e "$cache" ]; then
+  install -d -o "${ug%:*}" -g "${ug#*:}" "/mnt/home/$user"
+  btrfs subvolume create "$cache" >/dev/null
+  chown "$ug" "$cache"
+elif [ -d "$cache" ] && [ ! -L "$cache" ] && [ "$(stat -c %i "$cache")" != "256" ]; then
+  btrfs subvolume create "$cache.subvol-new" >/dev/null
+  cp -a --reflink=auto "$cache/." "$cache.subvol-new/"
+  mv "$cache" "$cache.subvol-old"
+  mv "$cache.subvol-new" "$cache"
+  chown "$ug" "$cache"
+  rm -rf "$cache.subvol-old"
+fi
+
 # Local flake: keep the clone (it lives in the ISO's RAM otherwise). Never overwrite an existing one.
 if [ -d "$src" ]; then
   dest=/mnt/home/$user/nixos-config
   [ -e "$dest" ] && dest=$dest.install-$(date +%Y%m%d%H%M%S)
   cp -a "$src" "$dest"
-  chown -R "$(awk -F: -v u="$user" '$1 == u { print $3 ":" $4 }' /mnt/etc/passwd)" "$dest"
+  chown -R "$ug" "$dest"
   echo "Config copied to ${dest#/mnt}"
 fi
 echo "Done. Reboot when ready."

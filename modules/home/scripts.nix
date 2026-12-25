@@ -49,5 +49,6 @@ in
     syncNextdns
     syncAccount
     (mkScript "set-wifi-dns" (with pkgs; [ coreutils gawk networkmanager ]))
+    (mkScript "cache-to-subvolume" (with pkgs; [ btrfs-progs coreutils util-linux ]))
   ];
 }
