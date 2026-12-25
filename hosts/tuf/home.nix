@@ -59,7 +59,7 @@ in
     dnsutils                                                  # dig, for test-dns
 
     # Global dev tools (nodejs is already shared in root home.nix)
-    python3 uv ruff bun firebase-tools supabase-cli
+    python3 uv ruff ty bun biome typescript firebase-tools supabase-cli
     playwright-test playwright-driver.browsers                # Playwright CLI + NixOS-patched browsers
 
     # Rust dev starter pack (replaces rustup so `up` gives a ready toolchain with zero manual setup;
