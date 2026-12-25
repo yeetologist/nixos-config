@@ -37,6 +37,10 @@
         temperature_night = 4000;
       };
 
+      # Disable weather and hide its Control Center tab.
+      weather.enabled = false;
+      control_center.hidden_tabs = [ "weather" ];
+
       # Auto-hide top bar until the cursor touches the top edge (don't reserve the 34px strip).
       bar.default = {
         auto_hide = true;
