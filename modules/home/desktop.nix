@@ -86,7 +86,7 @@ in
       "audio/ogg"              = "mpv.desktop";
       "audio/wav"              = "mpv.desktop";
       "audio/mp4"              = "mpv.desktop";
-      "inode/directory"        = "dev.noctalia.luciole.desktop";
+      "inode/directory"        = "io.github.koimsurai.Arke.desktop";
       "x-scheme-handler/http"  = "brave-origin.desktop";
       "x-scheme-handler/https" = "brave-origin.desktop";
     };

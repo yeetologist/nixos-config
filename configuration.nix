@@ -166,7 +166,7 @@
   # Wayland / XDG portals
   # niri-flake enables xdg.portal, adds xdg-desktop-portal-gnome (screencast),
   # and ships niri-portals.conf via configPackages; add the GTK portal here
-  # and route FileChooser to Luciole (gnome delegates it to Nautilus).
+  # and route FileChooser to GTK (gnome delegates it to Nautilus; Arke has no FileChooser portal).
   # ---------------------------------------------------------------------------
   xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
   xdg.portal.config.niri = {
@@ -174,7 +174,7 @@
     "org.freedesktop.impl.portal.Access" = [ "gtk" ];
     "org.freedesktop.impl.portal.Notification" = [ "gtk" ];
     "org.freedesktop.impl.portal.Secret" = [ "gnome-keyring" ];
-    "org.freedesktop.impl.portal.FileChooser" = [ "luciole" "gtk" ];
+    "org.freedesktop.impl.portal.FileChooser" = [ "gtk" ];
   };
 
   # ---------------------------------------------------------------------------
@@ -193,8 +193,11 @@
     passwordlessSyncUsers = [ user ]; # shell's "Sync greeter" applies wallpaper/palette without a prompt
   };
 
-  # GUI file manager (Mod+Shift+E): Luciole (flake input); trash + network folders via gvfs below
-  programs.luciole.enable = true;
+  # GUI file manager (Mod+Shift+E): Arke (Linux preview) + fanotify background search index service
+  programs.arke = {
+    enable = true;
+    searchService.enable = true;
+  };
 
   # ---------------------------------------------------------------------------
   # Security
@@ -219,7 +222,7 @@
 
     gnome.gnome-keyring.enable = true; # secret storage for GUI apps
     udisks2.enable             = true; # removable drive / USB auto-mounting (udiskie)
-    gvfs.enable                = true; # trash, MTP, network shares in Luciole
+    gvfs.enable                = true; # trash, MTP, network shares in Arke
 
     # btrfs health checks — scrubs read every block and verifies checksums.
     btrfs.autoScrub = {

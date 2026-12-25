@@ -21,6 +21,26 @@
         "type": "github"
       }
     },
+    "arke-packages": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798022955,
+        "narHash": "sha256-x2L1r7VUc4BtPQL9kbCbuePr6D+OXrPSdzrqDjNZ1WE=",
+        "owner": "Koimsurai",
+        "repo": "arke-packages",
+        "rev": "13e84220309f67593898f07e3fcfa5bcbd7e38e8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Koimsurai",
+        "repo": "arke-packages",
+        "type": "github"
+      }
+    },
     "bun2nix": {
       "inputs": {
         "flake-parts": [
@@ -168,25 +188,6 @@
         "type": "github"
       }
     },
-    "luciole": {
-      "inputs": {
-        "nixpkgs": "nixpkgs_2"
-      },
-      "locked": {
-        "lastModified": 1798067195,
-        "narHash": "sha256-2xlWwzNGMJlpNbSJlh1EVNi1hCF+Ppd+mLS6Ih8otF0=",
-        "owner": "noctalia-dev",
-        "repo": "luciole",
-        "rev": "4166078ef2d2053b29b4994a2b3a6aaf72327cff",
-        "type": "github"
-      },
-      "original": {
-        "owner": "noctalia-dev",
-        "ref": "cachix",
-        "repo": "luciole",
-        "type": "github"
-      }
-    },
     "mattpocock-skills": {
       "flake": false,
       "locked": {
@@ -316,19 +317,6 @@
     "nixpkgs_2": {
       "locked": {
         "lastModified": 1797460341,
-        "narHash": "sha256-vaHcLEvJYSWZxA8JACbMyoInlrige/XJbC8mJBsitds=",
-        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
-        "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1143916.23bf3288d87f/nixexprs.tar.zst"
-      },
-      "original": {
-        "type": "tarball",
-        "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
-      }
-    },
-    "nixpkgs_3": {
-      "locked": {
-        "lastModified": 1797460341,
         "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
         "owner": "nixos",
         "repo": "nixpkgs",
@@ -345,15 +333,15 @@
     "root": {
       "inputs": {
         "antigravity-nix": "antigravity-nix",
+        "arke-packages": "arke-packages",
         "dannymac180-skills": "dannymac180-skills",
         "ghelper": "ghelper",
         "home-manager": "home-manager",
         "llm-agents": "llm-agents",
-        "luciole": "luciole",
         "mattpocock-skills": "mattpocock-skills",
         "niri": "niri",
         "nix-index-database": "nix-index-database",
-        "nixpkgs": "nixpkgs_3",
+        "nixpkgs": "nixpkgs_2",
         "rust-anything": "rust-anything"
       }
     },

@@ -26,8 +26,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Luciole file manager (Noctalia). cachix branch + no nixpkgs follows = prebuilt from noctalia.cachix.org.
-    luciole.url = "github:noctalia-dev/luciole/cachix";
+    # Arke file manager (Rust + GPUI, prebuilt Linux preview).
+    arke-packages = {
+      url = "github:Koimsurai/arke-packages";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     # Google Antigravity 2.0 Base App (CLI moved to llm-agents).
     antigravity-nix = {
@@ -90,7 +93,7 @@
         # Niri compositor system integration.
         inputs.niri.nixosModules.niri
 
-        inputs.luciole.nixosModules.default
+        inputs.arke-packages.nixosModules.default
 
         # nix-index DB (enables `nix-locate` and command-not-found hook).
         nix-index-database.nixosModules.nix-index
