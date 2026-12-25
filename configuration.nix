@@ -82,6 +82,7 @@
   environment.variables = {
     EDITOR               = "nvim";
     VISUAL               = "nvim";
+    TERMINAL             = "ghostty";
     NIXPKGS_ALLOW_UNFREE = "1";
   };
 
@@ -308,16 +309,20 @@
       max-jobs              = "auto"; # parallel builds = number of CPUs
       cores                 = 0;      # each job uses all available cores
 
+      trusted-users = [ "root" "bam" ];
+
       # Binary caches — pre-built closures for community packages.
       substituters = [
         "https://nix-community.cachix.org"
         "https://noctalia.cachix.org"
         "https://cache.numtide.com"
+        "https://misterdm-nix.cachix.org"
       ];
       trusted-public-keys = [
         "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
         "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
         "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
+        "misterdm-nix.cachix.org-1:Zo3/6B+Q7El7I98iLMFC0g9iuEranzR9OznuH/9RwB4="
       ];
     };
   };
