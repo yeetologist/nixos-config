@@ -62,6 +62,7 @@
 
     # Development
     nodejs
+    (pkgs.callPackage ./pkgs/gitcomet.nix { }) # prebuilt v0.4.0 (nixpkgs is still on 0.2.3)
     inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.herdr-app
     inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.herdr-core
 
