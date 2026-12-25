@@ -47,8 +47,8 @@ in
     inputs.antigravity-nix.packages.${pkgs.stdenv.hostPlatform.system}.default
     jetbrains-toolbox android-studio android-tools github-desktop
 
-    # Chat, media, reading
-    ayugram-desktop calibre suwayomi-server   # zotero: nixpkgs builds it on EOL Firefox ESR 140 (insecure)
+    # Chat, office, media, reading
+    ayugram-desktop onlyoffice-desktopeditors calibre suwayomi-server   # zotero: nixpkgs builds it on EOL Firefox ESR 140 (insecure)
 
     # Downloads, gaming, system UI
     qbittorrent

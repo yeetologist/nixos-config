@@ -131,6 +131,8 @@
       noto-fonts
       noto-fonts-color-emoji
       noto-fonts-cjk-sans
+      corefonts
+      vista-fonts
     ];
     fontconfig.defaultFonts = {
       serif     = [ "Noto Serif" "Noto Color Emoji" ];
