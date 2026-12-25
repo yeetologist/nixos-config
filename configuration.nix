@@ -65,7 +65,7 @@
       "networkmanager" # nmcli without sudo
       "audio"          # direct audio device access
       "video"          # camera, GPU, backlight
-    ];    
+    ];
     shell              = pkgs.zsh; # modules/home/zsh.nix (also listed in environment.shells below)
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGlSLNdvjdJ8JR54lwCXeEkBnfdEXh+wuzZV45dQLlLP"
@@ -230,10 +230,15 @@
 
     # Automatic btrfs snapshots of /home with timeline-based cleanup.
     snapper.configs.home = {
-      SUBVOLUME       = "/home";
-      ALLOW_USERS     = [ user ];
-      TIMELINE_CREATE = true;
-      TIMELINE_CLEANUP = true;
+      SUBVOLUME              = "/home";
+      ALLOW_USERS            = [ user ];
+      TIMELINE_CREATE        = true;
+      TIMELINE_CLEANUP       = true;
+      TIMELINE_LIMIT_HOURLY  = "6";
+      TIMELINE_LIMIT_DAILY   = "7";
+      TIMELINE_LIMIT_WEEKLY  = "2";
+      TIMELINE_LIMIT_MONTHLY = "0";
+      TIMELINE_LIMIT_YEARLY  = "0";
     };
   };
 
