@@ -77,9 +77,11 @@ in
   };
   boot.kernelParams = [ "nvidia.NVreg_EnableS0ixPowerManagement=1" ]; # allow RTX 4070 to enter S0ix low-power state during s2idle
 
-  # --- Second NVMe (ADATA, Windows E:) stays NTFS, mounted at /data ------------------
+  # --- Second NVMe (ADATA, Windows E:) stays NTFS, mounted at /mnt/data --------------
+  # Mounted under /mnt so file managers (Arke, GVfs) list it as a drive with capacity;
+  # /data -> /mnt/data symlink below keeps all existing /data/... paths working.
   # Needs the volume label "data" (install-day checklist). nofail: boot doesn't wait if it's missing.
-  fileSystems."/data" = {
+  fileSystems."/mnt/data" = {
     device = "/dev/disk/by-label/data";
     fsType = "ntfs3";
     options = owner ++ [ "umask=022" "nofail" "x-systemd.device-timeout=5s" ];
@@ -88,6 +90,7 @@ in
   # Pre-create user-owned rclone mountpoints under /mnt (see rcloneMounts in hosts/tuf/home.nix)
   # so the systemd.user rclone services can mount outside ~ without root.
   systemd.tmpfiles.rules = [
+    "L /data - - - - /mnt/data"
     "d /mnt/gcrypt 0755 ${user} users -"
     "w /sys/devices/system/cpu/cpufreq/boost - - - - 0"
   ];
