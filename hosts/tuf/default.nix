@@ -143,5 +143,4 @@ in
       wayland
     ];
   };
-  programs.obs-studio.enable = true;
 }

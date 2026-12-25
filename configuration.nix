@@ -118,8 +118,11 @@
     # Network
     wget
 
-    # System inspection
-    btop lm_sensors usbutils pciutils fastfetch
+    # Wayland compositor plumbing (spawned by niri)
+    xwayland-satellite
+
+    # Hardware inspection
+    lm_sensors usbutils pciutils
   ];
 
   # ---------------------------------------------------------------------------

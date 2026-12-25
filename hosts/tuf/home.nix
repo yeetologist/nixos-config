@@ -53,9 +53,9 @@ in
     # Downloads, gaming, system UI
     qbittorrent
 
-    # CLI tools (ripgrep, file, yt-dlp, fastfetch are already shared)
+    # CLI tools (ripgrep, file, btop, fastfetch are already shared)
     eza bat fd jq yq-go sd dust dua procs hyperfine tokei difftastic duckdb xh
-    fzf ffmpeg imagemagick poppler-utils rclone _7zz rsync   # gh, zsh: shared modules
+    ffmpeg imagemagick poppler-utils rclone _7zz rsync       # fzf, gh, zsh: shared modules
     dnsutils                                                  # dig, for test-dns
 
     # Global dev tools (nodejs is already shared in root home.nix)
@@ -109,6 +109,7 @@ in
     # };
   }; }];
 
+  programs.obs-studio.enable = true;
   programs.zoxide.enable = true;                         # `z <dir>`, hooks into zsh
   programs.direnv = { enable = true; nix-direnv.enable = true; }; # per-project dev shells on `cd`
 

@@ -51,9 +51,8 @@
   # System-level tools live in configuration.nix; user-facing apps go here.
   # ---------------------------------------------------------------------------
   home.packages = with pkgs; [
-    # Browser & desktop
+    # Browser
     brave-origin
-    xwayland-satellite # XWayland for apps that don't support Wayland yet
 
     # Clipboard & desktop controls
     wl-clipboard       # wl-copy / wl-paste for Wayland
@@ -66,11 +65,10 @@
     inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.herdr-app
     inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.herdr-core
 
-    # Shell utilities
-    tldr
+    # Shell & system utilities
+    tldr btop fastfetch
 
     # Media
-    yt-dlp
     mpv-handler
 
     # Text processing
