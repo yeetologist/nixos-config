@@ -1,6 +1,6 @@
 # Host tuf: user apps and tools (Home Manager). Shared config: ../../home.nix.
 # Toolchains per project (Go, Deno, Python versions, JDK, Dart, .NET): a dev shell + direnv.
-{ pkgs, lib, inputs, ... }:
+{ pkgs, lib, inputs, osConfig, ... }:
 
 let
   llmAgents = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
@@ -48,7 +48,9 @@ in
     jetbrains-toolbox android-studio android-tools github-desktop
 
     # Chat, office, media, reading
-    ayugram-desktop onlyoffice-desktopeditors calibre suwayomi-server   # zotero: nixpkgs builds it on EOL Firefox ESR 140 (insecure)
+    ayugram-desktop calibre suwayomi-server   # zotero: nixpkgs builds it on EOL Firefox ESR 140 (insecure)
+    # OnlyOffice runs in an FHS sandbox and ignores NixOS fontconfig; pass system fonts into its /usr/share/fonts.
+    (onlyoffice-desktopeditors.override { extraFontPackages = osConfig.fonts.packages; })
 
     # Downloads, gaming, system UI
     qbittorrent
