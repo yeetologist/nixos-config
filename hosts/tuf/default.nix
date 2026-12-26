@@ -1,9 +1,6 @@
 # Host tuf: ASUS TUF Gaming A15 FA507UI (Ryzen 9 8945H + Radeon 780M, RTX 4070 Laptop, 32 GB).
 # Install: docs/install-tuf.md.
 { config, pkgs, inputs, user, ... }:
-let
-  owner = [ "uid=${toString config.users.users.${user}.uid}" "gid=${toString config.users.groups.users.gid}" ];
-in
 
 {
   imports = [ ../disk.nix ./hardware-configuration.nix ./gpu-mode inputs.ghelper.nixosModules.default ];
@@ -77,14 +74,14 @@ in
   };
   boot.kernelParams = [ "nvidia.NVreg_EnableS0ixPowerManagement=1" ]; # allow RTX 4070 to enter S0ix low-power state during s2idle
 
-  # --- Second NVMe (ADATA, Windows E:) stays NTFS, mounted at /mnt/data --------------
+  # --- Second NVMe (ADATA) formatted ext4, mounted at /mnt/data ----------------------
   # Mounted under /mnt so file managers (Arke, GVfs) list it as a drive with capacity;
   # /data -> /mnt/data symlink below keeps all existing /data/... paths working.
-  # Needs the volume label "data" (install-day checklist). nofail: boot doesn't wait if it's missing.
+  # Needs the volume label "data". nofail: boot doesn't wait if it's missing.
   fileSystems."/mnt/data" = {
     device = "/dev/disk/by-label/data";
-    fsType = "ntfs3";
-    options = owner ++ [ "umask=022" "nofail" "x-systemd.device-timeout=5s" ];
+    fsType = "ext4";
+    options = [ "noatime" "nofail" "x-systemd.device-timeout=5s" ];
   };
 
   # Pre-create user-owned rclone mountpoints under /mnt (see rcloneMounts in hosts/tuf/home.nix)
