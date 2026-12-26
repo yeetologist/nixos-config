@@ -6,7 +6,7 @@ let
 in
 
 {
-  imports = [ ../disk.nix ./hardware-configuration.nix inputs.ghelper.nixosModules.default ];
+  imports = [ ../disk.nix ./hardware-configuration.nix ./gpu-mode inputs.ghelper.nixosModules.default ];
 
   # KDE Qt Quick cannot load the global adwaita-dark widget style.
   systemd.user.services.niri-flake-polkit.environment = {
