@@ -38,7 +38,6 @@ in
     llmAgents.antigravity-cli
     llmAgents.codex
     llmAgents.pi
-    llmAgents.rtk
     (llmAgents.t3code.override { providerPackages = [ ]; }).desktop # omit bundled claude-code/etc.; use home.packages providers
     cloudflared # T3 Code relay client (T3 Connect)
     graphify
