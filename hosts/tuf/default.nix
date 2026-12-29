@@ -28,6 +28,10 @@
   boot.extraModulePackages = [ config.boot.kernelPackages.ryzen-smu ]; # G-Helper Curve Optimizer undervolting
   boot.kernelModules = [ "ryzen_smu" ];
   hardware.bluetooth.enable = true;             # Realtek Bluetooth (wifi: rtw89, in the kernel)
+  # RTL8852BE stalls ("timed out to flush queues" / beacon loss) when waking from PCIe ASPM L1/L1ss on AMD.
+  boot.extraModprobeConfig = ''
+    options rtw89_pci disable_aspm_l1=y disable_aspm_l1ss=y
+  '';
 
   # Ensure the uinput group always has rw ACL on /dev/uinput (60-steam-input.rules's uaccess
   # ACL otherwise leaves group::---, blocking kanata-mouse.service).
