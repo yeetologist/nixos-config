@@ -148,6 +148,7 @@
   # ---------------------------------------------------------------------------
   # Audio — Pipewire (PulseAudio + ALSA + JACK compatibility)
   # ---------------------------------------------------------------------------
+  security.rtkit.enable = true;
   services.pipewire = {
     enable       = true;
     alsa.enable  = true;
