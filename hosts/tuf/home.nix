@@ -4,6 +4,11 @@
 
 let
   llmAgents = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
+  # Upstream Rust toolchain (PGO + BOLT + jemalloc + built-in rust-lld; benchmarked 1.6x–3.1x faster than nixpkgs rustc).
+  rustToolchain = pkgs.rust-bin.stable.latest.default.override {
+    extensions = [ "rust-src" "rust-analyzer" "clippy" "rustfmt" ];
+    targets = [ "wasm32-wasip2" ];
+  };
 
   # rclone mounts, replacing stream-drive.nu / ssh-mount.nu. Needs ~/.config/rclone/rclone.conf and
   # ~/.ssh/config (router, myvps) copied from Windows by hand. Control: systemctl --user start|stop rclone-<name>.
@@ -66,7 +71,7 @@ in
 
     # Rust dev starter pack (replaces rustup so `up` gives a ready toolchain with zero manual setup;
     # per-project targets like wasm32 or nightly belong in a flake devShell + direnv)
-    rustc cargo rustfmt clippy rust-analyzer
+    rustToolchain
     gcc pkg-config                                            # C linker + native crate discovery
     cargo-nextest cargo-watch cargo-edit cargo-binstall       # fast test runner, watch mode, `cargo upgrade`, prebuilt binaries
     # Upstream flake filters src to {src,skills,Cargo.*}, omitting docs/ & CONTRIBUTING.md used by include_str! in src/explain.rs.
@@ -78,7 +83,7 @@ in
   home.sessionPath = [ "$HOME/.local/share/cargo/bin" ];
 
   home.sessionVariables = {
-    RUST_SRC_PATH = "${pkgs.rustPlatform.rustLibSrc}";
+    RUST_SRC_PATH = "${rustToolchain}/lib/rustlib/src/rust/library";
     CARGO_TARGET_DIR = "$HOME/.cache/cargo-target";
     PLAYWRIGHT_BROWSERS_PATH = "${pkgs.playwright-driver.browsers}";
     PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS = "true";

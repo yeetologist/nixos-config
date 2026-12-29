@@ -428,7 +428,8 @@
         "nix-index-database": "nix-index-database",
         "nixpkgs": "nixpkgs_2",
         "quadra": "quadra",
-        "rust-anything": "rust-anything"
+        "rust-anything": "rust-anything",
+        "rust-overlay": "rust-overlay"
       }
     },
     "rust-anything": {
@@ -448,6 +449,26 @@
       "original": {
         "owner": "erkamyaman",
         "repo": "rust-anything",
+        "type": "github"
+      }
+    },
+    "rust-overlay": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798360360,
+        "narHash": "sha256-o/hgIfdzx63lANwiyxBLifR23vVS6jK6mreNfvka6Fo=",
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "rev": "571aca634c15edf0765a67167a4aa999f04324fe",
+        "type": "github"
+      },
+      "original": {
+        "owner": "oxalica",
+        "repo": "rust-overlay",
         "type": "github"
       }
     },

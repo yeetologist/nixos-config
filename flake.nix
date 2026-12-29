@@ -59,6 +59,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Official upstream Rust toolchains (PGO + BOLT + jemalloc + built-in rust-lld).
+    rust-overlay = {
+      url = "github:oxalica/rust-overlay";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Matt Pocock's agent skills (engineering + productivity buckets).
     mattpocock-skills = {
       url = "github:mattpocock/skills";
@@ -92,6 +98,7 @@
       specialArgs = { inherit inputs user timezone system host; };
 
       modules = [
+        { nixpkgs.overlays = [ inputs.rust-overlay.overlays.default ]; }
         ./configuration.nix
         ./hosts/${host} # this machine's hardware, disk layout and host-only settings
 
