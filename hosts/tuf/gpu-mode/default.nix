@@ -37,8 +37,9 @@ let
 in
 {
   # Keep acpi_backlight=native on the single shared cmdline so amdgpu_bl* registers
-  # for Eco mode; Standard/Ultimate boots force nvidia_wmi_ec_backlight via /run/modprobe.d
-  # and reconcile Noctalia's backlight_device before login.
+  # for Eco mode and nvidia_0 registers cleanly for Ultimate mode (MUX=0); Standard
+  # (Hybrid, MUX=1) boots force nvidia_wmi_ec_backlight via /run/modprobe.d, and
+  # asus-dgpu-mode reconciles Noctalia's backlight_device before login.
   boot.kernelParams = [ "acpi_backlight=native" ];
 
   environment.systemPackages = [ gpuMode ];
@@ -48,8 +49,9 @@ in
   ];
 
   # Early stage-2 hook: runs before systemd-udevd and systemd-modules-load so that
-  # Eco blocks NVIDIA modules via /run/modprobe.d, while Standard/Ultimate enables
-  # nvidia_wmi_ec_backlight force=1 before udev probes WMI devices.
+  # Eco blocks NVIDIA modules via /run/modprobe.d, Standard (MUX=1) enables
+  # nvidia_wmi_ec_backlight force=1 before udev probes WMI devices, and Ultimate
+  # (MUX=0) leaves native nvidia_0 without forcing WMI EC backlight.
   systemd.services.asus-gpu-mode-prepare = {
     description = "Prepare ASUS GPU mode before udev/module loading";
     wantedBy = [ "sysinit.target" ];

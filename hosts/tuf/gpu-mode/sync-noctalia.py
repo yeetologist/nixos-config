@@ -1,7 +1,7 @@
 """Reconcile Noctalia's per-panel backlight_device override in settings.toml.
 
 Usage:
-  gpu-mode-sync-noctalia <auto | nvidia_wmi_ec_backlight> [settings_path]
+  gpu-mode-sync-noctalia <auto | nvidia_wmi_ec_backlight | nvidia_0> [settings_path]
 
 Runs as the target desktop user (via sudo/runuser wrapper or directly),
 preserves all other TOML settings and formatting, skips no-op writes, and
@@ -21,9 +21,13 @@ KEY_RE = re.compile(r"^\s*backlight_device\s*=")
 
 def parse_target_connector(header_body: str) -> str | None:
     parts = [p.strip().strip('"').strip("'") for p in header_body.split(".")]
-    if len(parts) == 3 and parts[0] == "brightness" and parts[1] == "monitor":
-        if parts[2] in CONNECTORS:
-            return parts[2]
+    if (
+        len(parts) == 3
+        and parts[0] == "brightness"
+        and parts[1] == "monitor"
+        and parts[2] in CONNECTORS
+    ):
+        return parts[2]
     return None
 
 
@@ -95,7 +99,7 @@ def rewrite_toml(old_text: str, want: str | None) -> str:
 def main() -> int:
     if len(sys.argv) not in (2, 3):
         print(
-            "usage: gpu-mode-sync-noctalia <auto|nvidia_wmi_ec_backlight> [path]",
+            "usage: gpu-mode-sync-noctalia <auto|nvidia_wmi_ec_backlight|nvidia_0> [path]",
             file=sys.stderr,
         )
         return 2
@@ -103,7 +107,7 @@ def main() -> int:
     mode = sys.argv[1]
     if mode == "auto":
         want = None
-    elif mode == "nvidia_wmi_ec_backlight":
+    elif mode in ("nvidia_wmi_ec_backlight", "nvidia_0"):
         want = mode
     else:
         print(f"gpu-mode-sync-noctalia: invalid mode '{mode}'", file=sys.stderr)
@@ -128,7 +132,7 @@ def main() -> int:
 
     try:
         parsed = tomllib.loads(old_text)
-    except Exception as exc:
+    except tomllib.TOMLDecodeError as exc:
         print(
             f"gpu-mode-sync-noctalia: warning: {cfg} is not valid TOML ({exc}); skipping",
             file=sys.stderr,
@@ -141,7 +145,7 @@ def main() -> int:
     new_text = rewrite_toml(old_text, want)
     try:
         new_parsed = tomllib.loads(new_text)
-    except Exception as exc:
+    except tomllib.TOMLDecodeError as exc:
         print(
             f"gpu-mode-sync-noctalia: refusing to write invalid TOML ({exc})",
             file=sys.stderr,

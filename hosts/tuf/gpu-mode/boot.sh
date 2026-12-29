@@ -174,29 +174,54 @@ if [ "$dgpu_val" = "1" ]; then
   echo "asus-dgpu-mode: dGPU re-enabled and nvidia module loaded"
 fi
 
-# Ensure NVIDIA WMI EC backlight is active (controls panel PWM when dgpu_disable=0).
-if [ ! -d /sys/class/backlight/nvidia_wmi_ec_backlight ]; then
-  modprobe -r nvidia_wmi_ec_backlight 2>/dev/null || true
-  modprobe nvidia_wmi_ec_backlight force=1 2>/dev/null || true
-  udevadm settle --timeout=5 || true
-fi
-
-if [ -d /sys/class/backlight/nvidia_wmi_ec_backlight ]; then
-  gpu-mode-sync-noctalia nvidia_wmi_ec_backlight
-else
-  echo "asus-dgpu-mode: warning: nvidia_wmi_ec_backlight unavailable; leaving Noctalia backlight auto" >&2
-  gpu-mode-sync-noctalia auto
-fi
-
-# Reconcile persistent mode file and G-Helper config to actual booted hardware MUX
+# Read actual booted hardware MUX before selecting backlight and reconciling state.
+mux_val=""
 if mux_path="$(wait_attr \
   /sys/class/firmware-attributes/asus-armoury/attributes/gpu_mux_mode/current_value \
   /sys/devices/platform/asus-nb-wmi/gpu_mux_mode)"; then
   mux_val="$(cat "$mux_path" 2>/dev/null || true)"
-  if [ "$mux_val" = "0" ]; then
-    write_mode_file ultimate
-    gpu-mode-sync-config ultimate --clear-stale-latch
-  elif [ "$mux_val" = "1" ]; then
+fi
+
+if [ "$mux_val" = "0" ]; then
+  # Ultimate (dGPU-only MUX): panel PWM is controlled by NVIDIA's native nvidia_0 backlight.
+  # Drop nvidia_wmi_ec_backlight if loaded so firmware priority does not shadow nvidia_0.
+  if [ -d /sys/class/backlight/nvidia_wmi_ec_backlight ]; then
+    modprobe -r nvidia_wmi_ec_backlight 2>/dev/null || true
+  fi
+
+  deadline=$((SECONDS + 5))
+  while [ ! -d /sys/class/backlight/nvidia_0 ]; do
+    if [ "$SECONDS" -ge "$deadline" ]; then
+      break
+    fi
+    sleep 0.2
+  done
+
+  if [ -d /sys/class/backlight/nvidia_0 ]; then
+    gpu-mode-sync-noctalia nvidia_0
+  else
+    echo "asus-dgpu-mode: warning: nvidia_0 backlight unavailable; leaving Noctalia backlight auto" >&2
+    gpu-mode-sync-noctalia auto
+  fi
+
+  write_mode_file ultimate
+  gpu-mode-sync-config ultimate --clear-stale-latch
+else
+  # Standard (Hybrid, MUX=1): ensure NVIDIA WMI EC backlight is active.
+  if [ ! -d /sys/class/backlight/nvidia_wmi_ec_backlight ]; then
+    modprobe -r nvidia_wmi_ec_backlight 2>/dev/null || true
+    modprobe nvidia_wmi_ec_backlight force=1 2>/dev/null || true
+    udevadm settle --timeout=5 || true
+  fi
+
+  if [ -d /sys/class/backlight/nvidia_wmi_ec_backlight ]; then
+    gpu-mode-sync-noctalia nvidia_wmi_ec_backlight
+  else
+    echo "asus-dgpu-mode: warning: nvidia_wmi_ec_backlight unavailable; leaving Noctalia backlight auto" >&2
+    gpu-mode-sync-noctalia auto
+  fi
+
+  if [ "$mux_val" = "1" ]; then
     write_mode_file standard
     gpu-mode-sync-config standard --clear-stale-latch
   fi
