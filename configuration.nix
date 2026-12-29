@@ -23,7 +23,7 @@
       };
       efi.canTouchEfiVariables = true;
     };
-    tmp.useTmpfs           = true; # /tmp lives in RAM — cleared on every boot
+    tmp.useTmpfs = lib.mkDefault true;
     kernelPackages = pkgs.linuxPackages_latest;
   };
 

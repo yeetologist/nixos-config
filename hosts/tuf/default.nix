@@ -13,6 +13,11 @@
 
   home-manager.users.${user}.imports = [ ./home.nix ];
 
+  boot.tmp = {
+    useTmpfs = false;
+    cleanOnBoot = true;
+  };
+
   # --- ASUS laptop ----------------------------------------------------------------
   services.ghelper = {
     enable = true;                              # ASUS laptop control (replaces asusd + rog-control-center)
