@@ -53,6 +53,7 @@ in
 
     # Downloads, gaming, system UI
     qbittorrent
+    inputs.quadra.packages.${pkgs.stdenv.hostPlatform.system}.default
 
     # CLI tools (ripgrep, file, btop, fastfetch are already shared)
     eza bat fd jq yq-go sd dust dua procs hyperfine tokei difftastic duckdb xh
