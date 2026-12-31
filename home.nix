@@ -34,7 +34,7 @@
   # ---------------------------------------------------------------------------
   home.username = user;
   home.homeDirectory = "/home/${user}";
-  home.stateVersion = "26.05"; # do NOT change after first activation
+  home.stateVersion = "26.11"; # do NOT change after first activation
 
   programs.home-manager.enable = true; # let HM manage itself
 

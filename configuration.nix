@@ -347,5 +347,5 @@
   # State version
   # Set once at install time. Do NOT change — see `man configuration.nix`.
   # ---------------------------------------------------------------------------
-  system.stateVersion = "26.05";
+  system.stateVersion = "26.11";
 }
