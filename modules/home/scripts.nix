@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, lib, host, ... }:
 
 let
   commonSh = builtins.readFile ../../scripts/lib/common.sh;
@@ -50,5 +50,9 @@ in
     syncAccount
     (mkScript "set-wifi-dns" (with pkgs; [ coreutils gawk networkmanager ]))
     (mkScript "cache-to-subvolume" (with pkgs; [ btrfs-progs coreutils util-linux ]))
+  ] ++ lib.optionals (host == "tuf") [
+    (mkScript "roblox-init" (with pkgs; [
+      coreutils curl git iproute2 jq rojo stylua systemd util-linux
+    ]))
   ];
 }
