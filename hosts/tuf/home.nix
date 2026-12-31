@@ -1,8 +1,11 @@
 # Host tuf: user apps and tools (Home Manager). Shared config: ../../home.nix.
 # Toolchains per project (Go, Deno, Python versions, JDK, Dart, .NET): a dev shell + direnv.
-{ pkgs, lib, inputs, osConfig, ... }:
+{ pkgs, lib, inputs, osConfig, user, ... }:
 
 let
+  rojoPlugin = pkgs.runCommand "Rojo-${pkgs.rojo.version}.rbxm" { } ''
+    ${pkgs.rojo}/bin/rojo build ${pkgs.rojo.src}/plugin.project.json -o "$out"
+  '';
   llmAgents = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
   # Omit bundled claude-code/etc. (use home.packages providers) and enable middle-click autoscroll.
   t3codeDesktop = pkgs.symlinkJoin {
@@ -68,6 +71,7 @@ in
 
     # Downloads, gaming, system UI
     qbittorrent
+    vinegar
     inputs.quadra.packages.${pkgs.stdenv.hostPlatform.system}.default
 
     # CLI tools (ripgrep, file, btop, fastfetch are already shared)
@@ -77,6 +81,7 @@ in
 
     # Global dev tools (nodejs is already shared in root home.nix)
     python3 uv ruff ty bun biome typescript firebase-tools supabase-cli
+    rojo luau stylua selene
     playwright-test playwright-driver.browsers                # Playwright CLI + NixOS-patched browsers
 
     # Rust dev starter pack (replaces rustup so `up` gives a ready toolchain with zero manual setup;
@@ -89,6 +94,12 @@ in
       src = inputs.rust-anything;
     })
   ];
+
+  # Quadra's macOS guest needs a regular file inside the Rosemary prefix.
+  home.activation.quadraRojo = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    run ${pkgs.coreutils}/bin/install -Dm644 ${rojoPlugin} \
+      "$HOME/.local/share/quadra/prefix/root/Users/${user}/Documents/Roblox/Plugins/RojoManagedPlugin.rbxm"
+  '';
 
   home.sessionPath = [ "$HOME/.local/share/cargo/bin" ];
 

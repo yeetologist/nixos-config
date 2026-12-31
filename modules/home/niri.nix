@@ -150,6 +150,10 @@ in
           default-column-width = { fixed = 760; };
           default-window-height = { fixed = 140; };
         }
+        {
+          matches = [ { app-id = "^robloxstudiobeta\\.exe$"; } ];
+          open-floating = false;
+        }
       ]
     ];
 
