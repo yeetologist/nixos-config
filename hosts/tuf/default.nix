@@ -13,6 +13,11 @@
 
   home-manager.users.${user}.imports = [ ./home.nix ];
 
+  nix.settings = {
+    substituters = [ "https://adithyagenie.cachix.org" ];
+    trusted-public-keys = [ "adithyagenie.cachix.org-1:h6BSMboeVfxyrULWuRQqAyweo4AJRATekb88xotfQwc=" ];
+  };
+
   boot.tmp = {
     useTmpfs = false;
     cleanOnBoot = true;

@@ -3,8 +3,7 @@
 
   # ---------------------------------------------------------------------------
   # Inputs — external flakes this config depends on.
-  # All inputs that ship their own nixpkgs must follow ours to avoid duplicate
-  # copies being downloaded and built.
+  # Share nixpkgs unless a binary cache depends on the upstream pins.
   # ---------------------------------------------------------------------------
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
@@ -41,6 +40,8 @@
       url = "github:wrong-nebula/sculta";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    blender-cuda.url = "github:adithyagenie/blender-cuda-nixos";
 
     # Google Antigravity 2.0 Base App (CLI moved to llm-agents).
     antigravity-nix = {
