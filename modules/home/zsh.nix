@@ -178,7 +178,6 @@
     up        = "sudo nixos-rebuild switch --flake /home/${user}/nixos-config#${host}";
     up-agents = "nix flake update llm-agents --flake /home/${user}/nixos-config && up";
     up-all    = "nix flake update --flake /home/${user}/nixos-config && up";
-    btw       = "echo 'I use NixOS, btw'";
 
     # Editor
     vim     = "nvim";
