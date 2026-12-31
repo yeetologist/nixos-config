@@ -4,6 +4,16 @@
 
 let
   llmAgents = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
+  # Omit bundled claude-code/etc. (use home.packages providers) and enable middle-click autoscroll.
+  t3codeDesktop = pkgs.symlinkJoin {
+    name = "t3code-desktop-autoscroll";
+    paths = [ (llmAgents.t3code.override { providerPackages = [ ]; }).desktop ];
+    nativeBuildInputs = [ pkgs.makeWrapper ];
+    postBuild = ''
+      wrapProgram $out/bin/t3code-desktop \
+        --add-flags "--enable-blink-features=MiddleClickAutoscroll"
+    '';
+  };
   # Upstream Rust toolchain (PGO + BOLT + jemalloc + built-in rust-lld; benchmarked 1.6x–3.1x faster than nixpkgs rustc).
   rustToolchain = pkgs.rust-bin.stable.latest.default.override {
     extensions = [ "rust-src" "rust-analyzer" "clippy" "rustfmt" ];
@@ -43,7 +53,7 @@ in
     llmAgents.antigravity-cli
     llmAgents.codex
     llmAgents.pi
-    (llmAgents.t3code.override { providerPackages = [ ]; }).desktop # omit bundled claude-code/etc.; use home.packages providers
+    t3codeDesktop
     cloudflared # T3 Code relay client (T3 Connect)
     graphify
 
