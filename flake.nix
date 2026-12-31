@@ -43,12 +43,6 @@
 
     blender-cuda.url = "github:adithyagenie/blender-cuda-nixos";
 
-    # Google Antigravity 2.0 Base App (CLI moved to llm-agents).
-    antigravity-nix = {
-      url = "github:jacopone/antigravity-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     # Daily-updated AI coding agents & tools (codex, agy, pi, herdr, t3code-desktop).
     # No nixpkgs follows = prebuilt from cache.numtide.com.
     llm-agents.url = "github:numtide/llm-agents.nix";

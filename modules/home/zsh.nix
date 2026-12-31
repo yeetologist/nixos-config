@@ -180,8 +180,8 @@
   home.shellAliases = {
     # NixOS
     up = "sudo nixos-rebuild switch --flake /home/${user}/nixos-config#${host}";
-    up-agents = "nix flake update llm-agents --flake /home/${user}/nixos-config && up";
-    up-all = "nix flake update --flake /home/${user}/nixos-config && up";
+    up-agents = "nix flake update llm-agents --flake /home/${user}/nixos-config && /home/${user}/nixos-config/scripts/check.sh && up";
+    up-all = "nix flake update --flake /home/${user}/nixos-config && /home/${user}/nixos-config/scripts/check.sh && up";
 
     # Editor
     vim = "nvim";

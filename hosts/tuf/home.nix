@@ -99,7 +99,6 @@ in {
     graphify
 
     # Dev apps
-    inputs.antigravity-nix.packages.${pkgs.stdenv.hostPlatform.system}.default
     jetbrains-toolbox
     android-studio
     android-tools
