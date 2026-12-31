@@ -82,6 +82,7 @@ in
     # Global dev tools (nodejs is already shared in root home.nix)
     python3 uv ruff ty bun biome typescript firebase-tools supabase-cli
     rojo luau stylua selene
+    inputs.sculta.packages.${pkgs.stdenv.hostPlatform.system}.default
     playwright-test playwright-driver.browsers                # Playwright CLI + NixOS-patched browsers
 
     # Rust dev starter pack (replaces rustup so `up` gives a ready toolchain with zero manual setup;

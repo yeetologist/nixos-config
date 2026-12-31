@@ -429,7 +429,8 @@
         "nixpkgs": "nixpkgs_2",
         "quadra": "quadra",
         "rust-anything": "rust-anything",
-        "rust-overlay": "rust-overlay"
+        "rust-overlay": "rust-overlay",
+        "sculta": "sculta"
       }
     },
     "rust-anything": {
@@ -469,6 +470,26 @@
       "original": {
         "owner": "oxalica",
         "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "sculta": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798530859,
+        "narHash": "sha256-UUzJLTu5Meflf/quUtjxS5+8f826/HpA0B0gKmE9L00=",
+        "owner": "wrong-nebula",
+        "repo": "sculta",
+        "rev": "36d0cfe89252ebdfd3bd8918f3783af2e897d275",
+        "type": "github"
+      },
+      "original": {
+        "owner": "wrong-nebula",
+        "repo": "sculta",
         "type": "github"
       }
     },

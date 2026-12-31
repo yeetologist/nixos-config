@@ -37,6 +37,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    sculta = {
+      url = "github:wrong-nebula/sculta";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Google Antigravity 2.0 Base App (CLI moved to llm-agents).
     antigravity-nix = {
       url = "github:jacopone/antigravity-nix";
