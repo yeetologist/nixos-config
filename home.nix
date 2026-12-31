@@ -66,7 +66,7 @@
     inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.herdr-core
 
     # Shell & system utilities
-    tldr btop fastfetch
+    tlrc btop fastfetch
 
     # Media
     mpv-handler
