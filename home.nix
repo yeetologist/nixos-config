@@ -8,6 +8,7 @@
     ./modules/home/desktop.nix
     ./modules/home/display-menu.nix
     ./modules/home/freehand.nix
+    ./modules/home/ghostty.nix
     ./modules/home/git.nix
     ./modules/home/hotkey-overlay.nix
     ./modules/home/niri.nix
@@ -32,11 +33,6 @@
   home.stateVersion = "26.05"; # do NOT change after first activation
 
   programs.home-manager.enable = true; # let HM manage itself
-
-  programs.ghostty = {
-    enable = true;
-    settings.confirm-close-surface = false; # close immediately on Mod+Q without confirmation dialog
-  };
 
   dconf.settings."org/gnome/desktop/interface".color-scheme = "prefer-dark";
   gtk = {
