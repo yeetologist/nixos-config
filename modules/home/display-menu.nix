@@ -1,8 +1,7 @@
 # modules/home/display-menu.nix
 # Windows Win+P style display switcher + resolution/scale/rotation/position
 # picker for niri, driven by `noctalia dmenu` and `niri msg output`.
-{ pkgs, ... }:
-let
+{pkgs, ...}: let
   displayMenu = pkgs.writeShellApplication {
     name = "display-menu";
     runtimeInputs = with pkgs; [
@@ -324,17 +323,16 @@ let
       esac
     '';
   };
-in
-{
-  home.packages = [ displayMenu ];
+in {
+  home.packages = [displayMenu];
 
   programs.niri.settings.spawn-at-startup = [
-    { command = [ "${displayMenu}/bin/display-menu" "--restore" ]; }
+    {command = ["${displayMenu}/bin/display-menu" "--restore"];}
   ];
 
   programs.niri.settings.binds."Mod+P" = {
     hotkey-overlay.title = "Display menu (Win+P)";
-    action.spawn = [ "display-menu" ];
+    action.spawn = ["display-menu"];
     repeat = false;
   };
 }

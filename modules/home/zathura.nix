@@ -1,8 +1,6 @@
 # modules/home/zathura.nix
 # PDF viewer config ported from bam-dotfiles, with Tokyo Night dark palette.
-{ ... }:
-
-{
+{...}: {
   programs.zathura = {
     enable = true;
 
@@ -54,15 +52,15 @@
     mappings = {
       "[" = "navigate previous";
       "]" = "navigate next";
-      u   = "scroll half-up";
-      d   = "scroll half-down";
-      D   = "toggle_page_mode";
-      r   = "reload";
-      R   = "rotate";
-      K   = "zoom in";
-      J   = "zoom out";
-      i   = "recolor";
-      p   = "print";
+      u = "scroll half-up";
+      d = "scroll half-down";
+      D = "toggle_page_mode";
+      r = "reload";
+      R = "rotate";
+      K = "zoom in";
+      J = "zoom out";
+      i = "recolor";
+      p = "print";
     };
   };
 }

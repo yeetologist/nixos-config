@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # Unified boot service for single-generation Standard / Ultimate / Eco mode.
 # Runs after udev/modules-load and before display-manager/greetd, nvidia-powerd, lactd.
 MODE_FILE="/var/lib/gpu-mode/mode"

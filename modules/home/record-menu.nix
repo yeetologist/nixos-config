@@ -1,8 +1,7 @@
 # modules/home/record-menu.nix
 # Wayland port of dmenurecord: noctalia dmenu screen / region / audio recorder on Mod+Alt+R
 # using wf-recorder + slurp, with start / stop notifications.
-{ pkgs, ... }:
-let
+{pkgs, ...}: let
   recordMenu = pkgs.writeShellApplication {
     name = "record-menu";
     runtimeInputs = with pkgs; [
@@ -94,13 +93,12 @@ let
       notify-send "Recording started" "$(basename "$out")"
     '';
   };
-in
-{
-  home.packages = [ recordMenu ];
+in {
+  home.packages = [recordMenu];
 
   programs.niri.settings.binds."Mod+Alt+R" = {
     hotkey-overlay.title = "Record screen / region / audio";
-    action.spawn = [ "record-menu" ];
+    action.spawn = ["record-menu"];
     repeat = false;
   };
 }

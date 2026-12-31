@@ -1,8 +1,12 @@
 # Home Manager configuration for the primary user.
 # `user` is injected via extraSpecialArgs in flake.nix.
-{ pkgs, config, inputs, user, host, ... }:
-
 {
+  pkgs,
+  config,
+  inputs,
+  user,
+  ...
+}: {
   imports = [
     ./modules/home/bash.nix
     ./modules/home/desktop.nix
@@ -28,7 +32,7 @@
   # ---------------------------------------------------------------------------
   # Identity
   # ---------------------------------------------------------------------------
-  home.username    = user;
+  home.username = user;
   home.homeDirectory = "/home/${user}";
   home.stateVersion = "26.05"; # do NOT change after first activation
 
@@ -51,23 +55,26 @@
     brave-origin
 
     # Clipboard & desktop controls
-    wl-clipboard       # wl-copy / wl-paste for Wayland
-    playerctl          # MPRIS media control
-    pavucontrol        # PipeWire/PulseAudio volume mixer (per-app volume & device switching)
+    wl-clipboard # wl-copy / wl-paste for Wayland
+    playerctl # MPRIS media control
+    pavucontrol # PipeWire/PulseAudio volume mixer (per-app volume & device switching)
 
     # Development
     nodejs
-    (pkgs.callPackage ./pkgs/gitcomet.nix { }) # prebuilt v0.4.0 (nixpkgs is still on 0.2.3)
+    (pkgs.callPackage ./pkgs/gitcomet.nix {}) # prebuilt v0.4.0 (nixpkgs is still on 0.2.3)
     inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.herdr-app
     inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.herdr-core
 
     # Shell & system utilities
-    tlrc btop fastfetch
+    tlrc
+    btop
+    fastfetch
 
     # Media
     mpv-handler
 
     # Text processing
-    ripgrep file
+    ripgrep
+    file
   ];
 }

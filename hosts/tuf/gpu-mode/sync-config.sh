@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # Safely reconcile G-Helper's config.json as the owning user, preserving mode bits
 # and skipping writes when unchanged or when config.json is absent/malformed.
 if [ "$EUID" -eq 0 ]; then

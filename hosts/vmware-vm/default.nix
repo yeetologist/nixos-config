@@ -1,14 +1,17 @@
 # Host vmware-vm (VMware VM): everything that only makes sense inside the VM.
 # New machines: see docs/adding-a-device.md.
-{ config, lib, pkgs, user, ... }:
-let
-  owner = [ "uid=${toString config.users.users.${user}.uid}" "gid=${toString config.users.groups.users.gid}" ];
-in
-
 {
-  imports = [ ../disk.nix ./hardware-configuration.nix ];
+  config,
+  lib,
+  pkgs,
+  user,
+  ...
+}: let
+  owner = ["uid=${toString config.users.users.${user}.uid}" "gid=${toString config.users.groups.users.gid}"];
+in {
+  imports = [../disk.nix ./hardware-configuration.nix];
 
-  home-manager.users.${user}.imports = [ ./home.nix ];
+  home-manager.users.${user}.imports = [./home.nix];
 
   # Console-only VM: allow passwordless emergency/rescue shells with locked root.
   boot.initrd.systemd.emergencyAccess = true;
@@ -28,11 +31,11 @@ in
   # Replacement keeps GNU's store name since replaceDependencies needs equal-length paths.
   system.replaceDependencies.replacements = map (old: {
     oldDependency = old;
-    newDependency = pkgs.runCommand old.name { } ''
+    newDependency = pkgs.runCommand old.name {} ''
       mkdir -p $out/bin
       ln -s ${pkgs.uutils-coreutils-noprefix}/bin/* $out/bin/
     '';
-  }) [ pkgs.coreutils pkgs.coreutils-full ];
+  }) [pkgs.coreutils pkgs.coreutils-full];
 
   # Noctalia Greeter crashes on VMware SVGA dmabuf ("protocol error 7"): render the greeter in software.
   services.greetd.settings.default_session.command =
@@ -42,14 +45,16 @@ in
   fileSystems."/mnt/hgfs" = {
     device = ".host:/";
     fsType = "fuse.vmhgfs-fuse";
-    options = owner ++ [
-      "allow_other"
-      "auto_unmount"
-      "defaults"
-      "nofail"  # don't block boot if VMware shared folders aren't available
-      # These two lines fix the boot timing issue:
-      "x-systemd.automount"
-      "x-systemd.requires=vmtoolsd.service"
-    ];
+    options =
+      owner
+      ++ [
+        "allow_other"
+        "auto_unmount"
+        "defaults"
+        "nofail" # don't block boot if VMware shared folders aren't available
+        # These two lines fix the boot timing issue:
+        "x-systemd.automount"
+        "x-systemd.requires=vmtoolsd.service"
+      ];
   };
 }

@@ -1,11 +1,15 @@
-{ pkgs, config, lib, user, host, ... }:
-
 {
+  config,
+  lib,
+  user,
+  host,
+  ...
+}: {
   programs.zsh = {
-    enable                    = true;
-    dotDir                    = "${config.xdg.configHome}/zsh";
-    enableCompletion          = true;
-    autosuggestion.enable     = true;
+    enable = true;
+    dotDir = "${config.xdg.configHome}/zsh";
+    enableCompletion = true;
+    autosuggestion.enable = true;
     syntaxHighlighting.enable = true;
 
     # Start niri after logging in on tty1; other TTYs and SSH stay plain shells.
@@ -26,7 +30,7 @@
     setOptions = [
       "AUTO_CD"
       "INTERACTIVE_COMMENTS" # allow `# comments` in interactive / pasted commands
-      "NONOMATCH"            # pass unmatched globs/URLs through like bash
+      "NONOMATCH" # pass unmatched globs/URLs through like bash
       # History deduplication
       "EXTENDED_HISTORY"
       "HIST_EXPIRE_DUPS_FIRST"
@@ -42,11 +46,11 @@
     # History
     # -------------------------------------------------------------------------
     history = {
-      size        = 10000;
-      save        = 10000;
-      path        = "$HOME/.cache/zsh/history";
-      extended    = true;
-      ignoreDups  = true;
+      size = 10000;
+      save = 10000;
+      path = "$HOME/.cache/zsh/history";
+      extended = true;
+      ignoreDups = true;
       ignoreSpace = true;
     };
 
@@ -54,8 +58,8 @@
     # Oh-My-Zsh
     # -------------------------------------------------------------------------
     oh-my-zsh = {
-      enable  = true;
-      plugins = [ "git" "sudo" ];
+      enable = true;
+      plugins = ["git" "sudo"];
     };
 
     # Prompt: starship (modules/home/starship.nix), same as on Windows.
@@ -175,78 +179,78 @@
   # ---------------------------------------------------------------------------
   home.shellAliases = {
     # NixOS
-    up        = "sudo nixos-rebuild switch --flake /home/${user}/nixos-config#${host}";
+    up = "sudo nixos-rebuild switch --flake /home/${user}/nixos-config#${host}";
     up-agents = "nix flake update llm-agents --flake /home/${user}/nixos-config && up";
-    up-all    = "nix flake update --flake /home/${user}/nixos-config && up";
+    up-all = "nix flake update --flake /home/${user}/nixos-config && up";
 
     # Editor
-    vim     = "nvim";
+    vim = "nvim";
     vimdiff = "nvim -d";
-    magit   = "nvim -c MagitOnly";
-    e       = "nvim";
+    magit = "nvim -c MagitOnly";
+    e = "nvim";
 
     # Common abbreviations
-    se   = "sudoedit";
-    sc   = "systemctl";
-    jc   = "journalctl -r";
-    ka   = "pkill";
-    sdn  = "sudo shutdown -h now";
+    se = "sudoedit";
+    sc = "systemctl";
+    jc = "journalctl -r";
+    ka = "pkill";
+    sdn = "sudo shutdown -h now";
     bios = "systemctl reboot --firmware-setup"; # restart-into-bios on Windows
-    smi  = "sudo make install";
-    pt   = "patch --merge -i";
-    t    = "tldr";
-    wa   = "whatis";
-    lsf  = "lsblk -f";
-    dft  = "df -Th";
-    dust   = "dust -x";
+    smi = "sudo make install";
+    pt = "patch --merge -i";
+    t = "tldr";
+    wa = "whatis";
+    lsf = "lsblk -f";
+    dft = "df -Th";
+    dust = "dust -x";
     detach = "niri msg action spawn --";
 
     # yt-dlp
-    yd      = "yt-dlp";
-    yt      = "yt-dlp --add-metadata --write-sub --sub-lang en -N 3 -i";
-    yta     = "yt-dlp --add-metadata -N 3 -x -S ext -f bestaudio/best -o '~/Downloads/Music/%(title)s_%(id)s.%(ext)s'";
-    ytF     = "yt-dlp -F";
-    ytf     = "yt-dlp -f";
-    ytamp3  = "yt-dlp --extract-audio --audio-format mp3 -o '~/Downloads/Music/%(title)s_%(id)s.%(ext)s' -i";
-    yt4     = "yt-dlp --add-metadata -S ext -f 'bestvideo[height<=480]+bestaudio/best' -N 3 --write-sub --sub-lang en -i";
-    yt7     = "yt-dlp --add-metadata -S ext -f 'bestvideo[height<=720]+bestaudio/best' -N 3 --write-sub --sub-lang en -i";
+    yd = "yt-dlp";
+    yt = "yt-dlp --add-metadata --write-sub --sub-lang en -N 3 -i";
+    yta = "yt-dlp --add-metadata -N 3 -x -S ext -f bestaudio/best -o '~/Downloads/Music/%(title)s_%(id)s.%(ext)s'";
+    ytF = "yt-dlp -F";
+    ytf = "yt-dlp -f";
+    ytamp3 = "yt-dlp --extract-audio --audio-format mp3 -o '~/Downloads/Music/%(title)s_%(id)s.%(ext)s' -i";
+    yt4 = "yt-dlp --add-metadata -S ext -f 'bestvideo[height<=480]+bestaudio/best' -N 3 --write-sub --sub-lang en -i";
+    yt7 = "yt-dlp --add-metadata -S ext -f 'bestvideo[height<=720]+bestaudio/best' -N 3 --write-sub --sub-lang en -i";
     ytvbest = "yt-dlp --add-metadata -S ext -f 'bv*+ba/b' -N 3 --write-sub --sub-lang en -i";
-    ytmeta  = "yt-dlp --add-metadata --write-description --write-info-json --write-annotations --write-sub --sub-lang en --write-thumbnail --skip-download -i";
-    ytsub   = "yt-dlp --skip-download --write-auto-sub -i";
-    yten    = "yt-dlp --write-sub --sub-lang en --skip-download -i";
+    ytmeta = "yt-dlp --add-metadata --write-description --write-info-json --write-annotations --write-sub --sub-lang en --write-thumbnail --skip-download -i";
+    ytsub = "yt-dlp --skip-download --write-auto-sub -i";
+    yten = "yt-dlp --write-sub --sub-lang en --skip-download -i";
 
     # Git (old `gh = git help everyday` dropped: it shadowed the GitHub CLI)
-    gs    = "git status -sb";
-    gc    = "git commit -v";
-    gca   = "git commit -v --amend";
-    gcf   = "git config --global";
-    ga    = "git add";
-    gpl   = "git pull";
-    gpom  = "git pull origin master";
-    gpu   = "git push --set-upstream";
+    gs = "git status -sb";
+    gc = "git commit -v";
+    gca = "git commit -v --amend";
+    gcf = "git config --global";
+    ga = "git add";
+    gpl = "git pull";
+    gpom = "git pull origin master";
+    gpu = "git push --set-upstream";
     gpuom = "git push -u origin master";
-    gd    = "git diff";
-    gds   = "git diff --staged";
-    gcm   = "git checkout master";
-    gnb   = "git checkout -b";
-    grs   = "git restore --staged";
-    gr    = "git restore";
-    grss  = "git restore --source";
-    gre   = "git remote";
-    gcl   = "git clone";
-    gcle  = "git clean -fdi";
-    gt    = "git ls-tree -r master --name-only";
-    gb    = "git branch";
-    gbr   = "git branch remote";
-    gfr   = "git remote update";
-    gm    = "git merge";
-    gf    = "git fetch origin";
-    gst   = "git stash";
-    gfa   = "git fetch --all";
-    grf   = "git reflog";
-    grh   = "git reset --hard HEAD~";
+    gd = "git diff";
+    gds = "git diff --staged";
+    gcm = "git checkout master";
+    gnb = "git checkout -b";
+    grs = "git restore --staged";
+    gr = "git restore";
+    grss = "git restore --source";
+    gre = "git remote";
+    gcl = "git clone";
+    gcle = "git clean -fdi";
+    gt = "git ls-tree -r master --name-only";
+    gb = "git branch";
+    gbr = "git branch remote";
+    gfr = "git remote update";
+    gm = "git merge";
+    gf = "git fetch origin";
+    gst = "git stash";
+    gfa = "git fetch --all";
+    grf = "git reflog";
+    grh = "git reset --hard HEAD~";
 
-    la        = "ls -la";
+    la = "ls -la";
     agy-proxy = ''GOOGLE_GEMINI_BASE_URL="$CLIPROXY_BASE_URL" GEMINI_BASE_URL="$CLIPROXY_BASE_URL/v1" GRAPHIFY_GEMINI_MODEL="gemini-3-flash" GEMINI_API_KEY="$CLIPROXY_API_KEY" agy --settings "$HOME/cliproxy-agy.json" --model "CLIProxy: Gemini 4 Neon (Medium)"'';
   };
 
@@ -262,7 +266,7 @@
   };
 
   # Ensure the zsh history directory exists before HM activation writes .zshrc
-  home.activation.mkZshCacheDir = config.lib.dag.entryBefore [ "writeBoundary" ] ''
+  home.activation.mkZshCacheDir = config.lib.dag.entryBefore ["writeBoundary"] ''
     mkdir -p "$HOME/.cache/zsh"
   '';
 }

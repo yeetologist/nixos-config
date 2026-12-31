@@ -87,54 +87,64 @@
   # ---------------------------------------------------------------------------
   # Outputs
   # ---------------------------------------------------------------------------
-  outputs = { self, nixpkgs, home-manager, niri, nix-index-database, ... }@inputs:
-  let
+  outputs = {
+    self,
+    nixpkgs,
+    home-manager,
+    niri,
+    nix-index-database,
+    ...
+  } @ inputs: let
     # ── Machine-wide constants ───────────────────────────────────────────────
     # Edit only here; every module receives these via specialArgs / extraSpecialArgs
     # so nothing is hardcoded inside configuration.nix or home.nix.
-    user     = "bam";
-    system   = "x86_64-linux";
+    user = "bam";
+    system = "x86_64-linux";
     timezone = "Asia/Jakarta";
 
     # One NixOS system per host folder: shared config + hosts/<host>/. `host` = folder = flake attribute.
-    mkHost = host: nixpkgs.lib.nixosSystem {
-      inherit system;
+    mkHost = host:
+      nixpkgs.lib.nixosSystem {
+        inherit system;
 
-      # Passed as named arguments to every NixOS module function.
-      specialArgs = { inherit inputs user timezone system host; };
+        # Passed as named arguments to every NixOS module function.
+        specialArgs = {inherit inputs user timezone system host;};
 
-      modules = [
-        { nixpkgs.overlays = [ inputs.rust-overlay.overlays.default ]; }
-        ./configuration.nix
-        ./hosts/${host} # this machine's hardware, disk layout and host-only settings
+        modules = [
+          {nixpkgs.overlays = [inputs.rust-overlay.overlays.default];}
+          ./configuration.nix
+          ./hosts/${host} # this machine's hardware, disk layout and host-only settings
 
-        # Niri compositor system integration.
-        inputs.niri.nixosModules.niri
+          # Niri compositor system integration.
+          inputs.niri.nixosModules.niri
 
-        inputs.arke-packages.nixosModules.default
+          inputs.arke-packages.nixosModules.default
 
-        # nix-index DB (enables `nix-locate` and command-not-found hook).
-        nix-index-database.nixosModules.nix-index
+          # nix-index DB (enables `nix-locate` and command-not-found hook).
+          nix-index-database.nixosModules.nix-index
 
-        # Home Manager integrated into nixos-rebuild — no separate `hm switch`.
-        home-manager.nixosModules.home-manager {
-          home-manager = {
-            useGlobalPkgs      = true;   # share system nixpkgs, no extra eval
-            useUserPackages    = true;   # HM packages land in /etc/profiles
-            backupFileExtension = "backup";
-            extraSpecialArgs   = {
-              inherit inputs user host;
+          # Home Manager integrated into nixos-rebuild — no separate `hm switch`.
+          home-manager.nixosModules.home-manager
+          {
+            home-manager = {
+              useGlobalPkgs = true; # share system nixpkgs, no extra eval
+              useUserPackages = true; # HM packages land in /etc/profiles
+              backupFileExtension = "backup";
+              extraSpecialArgs = {
+                inherit inputs user host;
+              };
+              users.${user}.imports = [./home.nix];
             };
-            users.${user}.imports = [ ./home.nix ];
-          };
-        }
-      ];
-    };
+          }
+        ];
+      };
 
     # Every folder in hosts/ is a host: hosts/laptop -> nixosConfigurations.laptop (add-host.sh creates them).
-    hostNames = builtins.attrNames
+    hostNames =
+      builtins.attrNames
       (nixpkgs.lib.filterAttrs (_: type: type == "directory") (builtins.readDir ./hosts));
   in {
+    formatter.${system} = nixpkgs.legacyPackages.${system}.alejandra;
     nixosConfigurations = nixpkgs.lib.genAttrs hostNames mkHost;
   };
 }

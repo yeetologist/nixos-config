@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # Switch between Standard (Hybrid), Eco (iGPU-only), and Ultimate (dGPU-only MUX)
 # across reboots in a single NixOS generation via /var/lib/gpu-mode/mode.
 CFG="/home/@USER@/.config/ghelper/config.json"

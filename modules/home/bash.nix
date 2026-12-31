@@ -1,6 +1,4 @@
-{ config, ... }:
-
-{
+{config, ...}: {
   # Bash — fallback shell (inherits shared aliases from home.shellAliases in zsh.nix)
   programs.bash = {
     enable = true;
@@ -57,8 +55,7 @@
   };
 
   # Ensure the bash history directory exists before HM writes .bashrc
-  home.activation.mkBashCacheDir = config.lib.dag.entryBefore [ "writeBoundary" ] ''
+  home.activation.mkBashCacheDir = config.lib.dag.entryBefore ["writeBoundary"] ''
     mkdir -p "$HOME/.cache/bash"
   '';
 }
-

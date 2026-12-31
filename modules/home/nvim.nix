@@ -1,8 +1,4 @@
-
-
-{ config, pkgs, ... }:
-
-{
+{pkgs, ...}: {
   programs.neovim = {
     enable = true;
     defaultEditor = true;
@@ -12,14 +8,14 @@
     extraPackages = with pkgs; [
       nil # Nix Language Server
       gcc
-      nixfmt 
+      nixfmt
     ];
 
     plugins = with pkgs.vimPlugins; [
       nvim-lspconfig
       telescope-nvim
       nvim-treesitter.withAllGrammars
-      
+
       # Autocompletion Engine Dependencies
       nvim-cmp
       cmp-nvim-lsp

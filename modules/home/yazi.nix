@@ -1,6 +1,4 @@
-{ pkgs, ... }:
-
-let
+{pkgs, ...}: let
   openHerdr = pkgs.writeShellScriptBin "yazi-open-herdr" ''
     target="''${1:-$PWD}"
     if [ -d "$target" ]; then
@@ -13,23 +11,22 @@ let
       exec herdr-app
     fi
   '';
-in
-{
+in {
   programs.yazi = {
     enable = true;
 
     # Inject all optional runtime dependencies directly into Yazi
     extraPackages = with pkgs; [
-      _7zz-rar        # RAR archive support
-      ffmpeg          # Video thumbnails
-      jq              # JSON preview
-      poppler         # PDF preview
-      fd              # File searching
-      ripgrep         # File content searching
-      fzf             # Subtree navigation
-      zoxide          # Smart directory jumping
-      resvg           # SVG rendering
-      imagemagick     # Image manipulation and preview
+      _7zz-rar # RAR archive support
+      ffmpeg # Video thumbnails
+      jq # JSON preview
+      poppler # PDF preview
+      fd # File searching
+      ripgrep # File content searching
+      fzf # Subtree navigation
+      zoxide # Smart directory jumping
+      resvg # SVG rendering
+      imagemagick # Image manipulation and preview
       openHerdr
     ];
 
@@ -37,26 +34,67 @@ in
     settings = {
       mgr.show_hidden = true;
       opener = {
-        open = [ { run = "xdg-open %s1"; desc = "Open"; orphan = true; } ];
-        play = [ { run = "mpv %s"; desc = "Play with mpv"; orphan = true; } ];
+        open = [
+          {
+            run = "xdg-open %s1";
+            desc = "Open";
+            orphan = true;
+          }
+        ];
+        play = [
+          {
+            run = "mpv %s";
+            desc = "Play with mpv";
+            orphan = true;
+          }
+        ];
         herdr = [
-          { run = "yazi-open-herdr %s1"; desc = "Herdr"; orphan = true; }
+          {
+            run = "yazi-open-herdr %s1";
+            desc = "Herdr";
+            orphan = true;
+          }
         ];
         edit = [
-          { run = "zeditor %s"; desc = "Zed"; orphan = true; }
-          { run = "zeditor --wait %s"; desc = "Zed (block)"; block = true; }
+          {
+            run = "zeditor %s";
+            desc = "Zed";
+            orphan = true;
+          }
+          {
+            run = "zeditor --wait %s";
+            desc = "Zed (block)";
+            block = true;
+          }
         ];
       };
       open.prepend_rules = [
-        { url = "*/"; use = [ "herdr" "edit" "open" "reveal" ]; }
-        { url = "*.{mp4,mkv,avi,mov,webm,flv,wmv,mpg,mpeg,m4v,3gp,mp3,flac,wav,ogg,m4a,opus,aac,wma}"; use = "play"; }
-        { url = "*.{jpg,jpeg,png,gif,webp,bmp,tiff,ico,heic,svg}"; use = "open"; }
+        {
+          url = "*/";
+          use = ["herdr" "edit" "open" "reveal"];
+        }
+        {
+          url = "*.{mp4,mkv,avi,mov,webm,flv,wmv,mpg,mpeg,m4v,3gp,mp3,flac,wav,ogg,m4a,opus,aac,wma}";
+          use = "play";
+        }
+        {
+          url = "*.{jpg,jpeg,png,gif,webp,bmp,tiff,ico,heic,svg}";
+          use = "open";
+        }
       ];
     };
 
     keymap.mgr.prepend_keymap = [
-      { on = [ "Q" ]; run = ''shell 'ghostty --working-directory="$PWD" -e zsh' --orphan; quit''; desc = "Exit Yazi and open zsh here"; }
-      { on = [ "c" "r" ]; run = ''shell '${pkgs.nushell}/bin/nu /data/dl/Programs/bin/copy-rclone-yazi.nu %s' --block''; desc = "Rclone copy selection (bypass VFS cache)"; }
+      {
+        on = ["Q"];
+        run = ''shell 'ghostty --working-directory="$PWD" -e zsh' --orphan; quit'';
+        desc = "Exit Yazi and open zsh here";
+      }
+      {
+        on = ["c" "r"];
+        run = ''shell '${pkgs.nushell}/bin/nu /data/dl/Programs/bin/copy-rclone-yazi.nu %s' --block'';
+        desc = "Rclone copy selection (bypass VFS cache)";
+      }
     ];
   };
 }

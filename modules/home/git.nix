@@ -1,6 +1,4 @@
-{ ... }:
-
-{
+{...}: {
   programs.git = {
     enable = true;
     settings = {
@@ -12,8 +10,8 @@
         autocrlf = "input";
       };
       credential = {
-        "https://github.com".helper = [ "" "!gh-yeet auth git-credential" ];
-        "https://gist.github.com".helper = [ "" "!gh-yeet auth git-credential" ];
+        "https://github.com".helper = ["" "!gh-yeet auth git-credential"];
+        "https://gist.github.com".helper = ["" "!gh-yeet auth git-credential"];
       };
     };
 
@@ -26,8 +24,8 @@
             email = "133517350+prototemp@users.noreply.github.com";
           };
           credential = {
-            "https://github.com".helper = [ "" "!gh-proto auth git-credential" ];
-            "https://gist.github.com".helper = [ "" "!gh-proto auth git-credential" ];
+            "https://github.com".helper = ["" "!gh-proto auth git-credential"];
+            "https://gist.github.com".helper = ["" "!gh-proto auth git-credential"];
           };
         };
       }

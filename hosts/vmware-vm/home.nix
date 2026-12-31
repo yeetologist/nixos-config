@@ -1,10 +1,13 @@
 # VMware-only Home Manager bits: host <-> guest clipboard under niri.
-{ pkgs, lib, ... }:
-let
+{
+  pkgs,
+  lib,
+  ...
+}: let
   # vmusr only syncs the X clipboard and has no window, so xwayland-satellite never bridges it.
   # shortcut: text only, trailing newlines dropped; replace if images/files must cross.
   clipSync = pkgs.writeShellScript "clip-sync" ''
-    export PATH=${lib.makeBinPath [ pkgs.wl-clipboard pkgs.xclip pkgs.clipnotify pkgs.coreutils ]}:$PATH
+    export PATH=${lib.makeBinPath [pkgs.wl-clipboard pkgs.xclip pkgs.clipnotify pkgs.coreutils]}:$PATH
     # Wayland -> X (both selections, vmusr picks either when handing to the host)
     wl-paste -t text --watch sh -c 'new=$(cat); [ "$new" = "$(xclip -o -sel clipboard 2>/dev/null)" ] || { printf %s "$new" | xclip -sel primary; printf %s "$new" | xclip -sel clipboard; }' &
     # X (vmusr, host) -> Wayland
@@ -13,12 +16,11 @@ let
       [ "$new" = "$(wl-paste -n 2>/dev/null)" ] || printf %s "$new" | wl-copy
     done
   '';
-in
-{
+in {
   # niri starts xwayland-satellite itself and sets DISPLAY; vmusr syncs the clipboard through it.
   # Lists merge with any other spawn-at-startup entries.
   programs.niri.settings.spawn-at-startup = [
-    { command = [ "sh" "-c" "sleep 2 && vmtoolsd -n vmusr" ]; }
-    { command = [ "${clipSync}" ]; }
+    {command = ["sh" "-c" "sleep 2 && vmtoolsd -n vmusr"];}
+    {command = ["${clipSync}"];}
   ];
 }

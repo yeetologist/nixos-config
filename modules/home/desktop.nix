@@ -1,7 +1,10 @@
 # modules/home/desktop.nix
 # Everyday Windows-style desktop apps, file associations, tray, and dark theme.
-{ lib, pkgs, ... }:
-let
+{
+  lib,
+  pkgs,
+  ...
+}: let
   zedMimeTypes = [
     # Plain text, docs, logs, data/config
     "text/plain"
@@ -25,7 +28,7 @@ let
     "application/javascript"
     "text/x-typescript"
     "text/vnd.trolltech.linguist" # .ts (text) in shared-mime-info
-    "application/x-tiled-tsx"     # .tsx in shared-mime-info
+    "application/x-tiled-tsx" # .tsx in shared-mime-info
 
     # Systems & backend languages
     "text/x-nix"
@@ -54,10 +57,9 @@ let
     "text/x-cmake"
     "text/x-patch"
   ];
-in
-{
+in {
   home.packages = with pkgs; [
-    loupe    # Wayland image viewer (PNG/JPG/WebP/GIF/SVG/AVIF)
+    loupe # Wayland image viewer (PNG/JPG/WebP/GIF/SVG/AVIF)
   ];
 
   # ---------------------------------------------------------------------------
@@ -65,31 +67,33 @@ in
   # ---------------------------------------------------------------------------
   xdg.mimeApps = {
     enable = true;
-    defaultApplications = (lib.genAttrs zedMimeTypes (_: "dev.zed.Zed.desktop")) // {
-      "image/png"              = "org.gnome.Loupe.desktop";
-      "image/jpeg"             = "org.gnome.Loupe.desktop";
-      "image/gif"              = "org.gnome.Loupe.desktop";
-      "image/webp"             = "org.gnome.Loupe.desktop";
-      "image/bmp"              = "org.gnome.Loupe.desktop";
-      "image/tiff"             = "org.gnome.Loupe.desktop";
-      "image/avif"             = "org.gnome.Loupe.desktop";
-      "image/svg+xml"          = "org.gnome.Loupe.desktop";
-      "application/pdf"        = "org.pwmt.zathura.desktop";
-      "x-scheme-handler/mpv-handler" = "mpv-handler.desktop";
-      "video/mp4"              = "mpv.desktop";
-      "video/x-matroska"       = "mpv.desktop";
-      "video/webm"             = "mpv.desktop";
-      "video/quicktime"        = "mpv.desktop";
-      "video/x-msvideo"        = "mpv.desktop";
-      "audio/mpeg"             = "mpv.desktop";
-      "audio/flac"             = "mpv.desktop";
-      "audio/ogg"              = "mpv.desktop";
-      "audio/wav"              = "mpv.desktop";
-      "audio/mp4"              = "mpv.desktop";
-      "inode/directory"        = "io.github.koimsurai.Arke.desktop";
-      "x-scheme-handler/http"  = "brave-origin.desktop";
-      "x-scheme-handler/https" = "brave-origin.desktop";
-    };
+    defaultApplications =
+      (lib.genAttrs zedMimeTypes (_: "dev.zed.Zed.desktop"))
+      // {
+        "image/png" = "org.gnome.Loupe.desktop";
+        "image/jpeg" = "org.gnome.Loupe.desktop";
+        "image/gif" = "org.gnome.Loupe.desktop";
+        "image/webp" = "org.gnome.Loupe.desktop";
+        "image/bmp" = "org.gnome.Loupe.desktop";
+        "image/tiff" = "org.gnome.Loupe.desktop";
+        "image/avif" = "org.gnome.Loupe.desktop";
+        "image/svg+xml" = "org.gnome.Loupe.desktop";
+        "application/pdf" = "org.pwmt.zathura.desktop";
+        "x-scheme-handler/mpv-handler" = "mpv-handler.desktop";
+        "video/mp4" = "mpv.desktop";
+        "video/x-matroska" = "mpv.desktop";
+        "video/webm" = "mpv.desktop";
+        "video/quicktime" = "mpv.desktop";
+        "video/x-msvideo" = "mpv.desktop";
+        "audio/mpeg" = "mpv.desktop";
+        "audio/flac" = "mpv.desktop";
+        "audio/ogg" = "mpv.desktop";
+        "audio/wav" = "mpv.desktop";
+        "audio/mp4" = "mpv.desktop";
+        "inode/directory" = "io.github.koimsurai.Arke.desktop";
+        "x-scheme-handler/http" = "brave-origin.desktop";
+        "x-scheme-handler/https" = "brave-origin.desktop";
+      };
   };
 
   # Override Loupe's desktop entry without DBusActivatable=true so GLib
@@ -101,7 +105,7 @@ in
     icon = "org.gnome.Loupe";
     terminal = false;
     type = "Application";
-    categories = [ "GNOME" "GTK" "Graphics" "Viewer" ];
+    categories = ["GNOME" "GTK" "Graphics" "Viewer"];
     mimeType = [
       "image/png"
       "image/jpeg"

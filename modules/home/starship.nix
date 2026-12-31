@@ -1,6 +1,4 @@
-{ ... }:
-
-{
+{...}: {
   # Same prompt as on Windows (catppuccin mocha powerline), in zsh.
   programs.starship = {
     enable = true;

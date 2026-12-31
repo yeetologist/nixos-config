@@ -27,6 +27,8 @@ trap '[ -f "hosts/$name/default.nix" ] || rm -rf "hosts/$name"' EXIT # don't lea
 # Detected extras: uncommented when the hardware is present.
 on() { if eval "$1"; then echo "  $2"; else echo "  # $2"; fi; }
 has_battery='ls /sys/class/power_supply/BAT* >/dev/null 2>&1'
+# Intentional single quotes: deferred to eval in on().
+# shellcheck disable=SC2016
 has_bt='[ -d /sys/class/bluetooth ] && [ -n "$(ls -A /sys/class/bluetooth)" ]'
 has_nvidia='grep -qs 0x10de /sys/bus/pci/devices/*/vendor'
 

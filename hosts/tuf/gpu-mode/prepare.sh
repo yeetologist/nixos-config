@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # Early-boot stage-2 hook (runs BEFORE systemd-udevd and systemd-modules-load).
 # Reads persistent target mode from /var/lib/gpu-mode/mode (read-only safe) and
 # inspects hardware gpu_mux_mode before udev probes modules:

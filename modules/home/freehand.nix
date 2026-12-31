@@ -1,9 +1,12 @@
-{ config, inputs, pkgs, ... }:
-
-let
+{
+  config,
+  inputs,
+  pkgs,
+  ...
+}: let
   sharedSkills = config.lib.file.mkOutOfStoreSymlink "${config.xdg.configHome}/agents/skills";
 
-  mergedSkills = pkgs.runCommand "agents-skills" { } ''
+  mergedSkills = pkgs.runCommand "agents-skills" {} ''
     mkdir -p "$out"
 
     for bucket in engineering productivity; do
@@ -37,9 +40,8 @@ let
       fi
     done
   '';
-in
-{
-  home.packages = [ pkgs.ctx7 ];
+in {
+  home.packages = [pkgs.ctx7];
 
   # Keep the shared directory open to additional, unmanaged skills.
   xdg.configFile."agents/skills" = {
