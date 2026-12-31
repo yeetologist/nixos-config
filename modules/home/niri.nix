@@ -31,6 +31,31 @@ let
     fi
     exec "$@"
   '';
+
+  # Floating command prompt: read a shell command (with history & tab completion) and spawn it detached under niri.
+  runPrompt = pkgs.writeScript "niri-run-prompt" ''
+    #!${pkgs.zsh}/bin/zsh -f
+    emulate -L zsh
+    setopt hist_ignore_dups hist_ignore_space
+    HISTFILE="''${XDG_STATE_HOME:-$HOME/.local/state}/niri-run-history"
+    HISTSIZE=500
+    SAVEHIST=500
+    mkdir -p "''${HISTFILE:h}" "''${XDG_CACHE_HOME:-$HOME/.cache}"
+    [[ -f $HISTFILE ]] && fc -R "$HISTFILE"
+
+    autoload -Uz compinit && compinit -C -d "''${XDG_CACHE_HOME:-$HOME/.cache}/zcompdump-run"
+    compdef _normal -value-,cmd,-default-
+    bindkey -e
+
+    cmd=""
+    vared -p 'run> ' -h cmd || exit 0
+    cmd="''${cmd#"''${cmd%%[![:space:]]*}"}"
+    [[ -z $cmd ]] && exit 0
+
+    print -s -- "$cmd"
+    fc -W "$HISTFILE"
+    exec niri msg action spawn-sh -- "$cmd"
+  '';
 in
 {
   programs.niri.settings = {
@@ -118,6 +143,13 @@ in
           default-column-width = { fixed = 1000; };
           default-window-height = { fixed = 700; };
         }
+        {
+          matches = [ { app-id = "^com\\.bam\\.run$"; } ];
+          open-maximized = false;
+          open-floating = true;
+          default-column-width = { fixed = 760; };
+          default-window-height = { fixed = 140; };
+        }
       ]
     ];
 
@@ -146,6 +178,11 @@ in
       "Mod+D" = {
         hotkey-overlay.title = "App launcher";
         action.spawn = [ "noctalia" "msg" "panel-toggle" "launcher" ];
+      };
+      "Mod+Shift+D" = {
+        hotkey-overlay.title = "Run command (launcher)";
+        action.spawn = [ "ghostty" "--class=com.bam.run" "--title=Run" "--confirm-close-surface=false" "-e" "${runPrompt}" ];
+        repeat = false;
       };
       "Alt+Tab" = {
         hotkey-overlay.title = "Window switcher (Alt+Tab)";

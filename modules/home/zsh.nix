@@ -198,7 +198,8 @@
     wa   = "whatis";
     lsf  = "lsblk -f";
     dft  = "df -Th";
-    dust = "dust -x";
+    dust   = "dust -x";
+    detach = "niri msg action spawn --";
 
     # yt-dlp
     yd      = "yt-dlp";
