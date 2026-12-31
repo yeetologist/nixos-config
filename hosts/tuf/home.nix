@@ -11,6 +11,21 @@
   rojoPlugin = pkgs.runCommand "Rojo-${pkgs.rojo.version}.rbxm" {} ''
     ${pkgs.rojo}/bin/rojo build ${pkgs.rojo.src}/plugin.project.json -o "$out"
   '';
+  robloxInit = pkgs.writeShellApplication {
+    name = "roblox-init";
+    runtimeInputs = with pkgs; [
+      coreutils
+      curl
+      git
+      iproute2
+      jq
+      rojo
+      stylua
+      systemd
+      util-linux
+    ];
+    text = builtins.readFile ../../scripts/roblox-init.sh;
+  };
   llmAgents = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
   # Omit bundled claude-code/etc. (use home.packages providers) and enable middle-click autoscroll.
   t3codeDesktop = pkgs.symlinkJoin {
@@ -101,6 +116,7 @@ in {
     qbittorrent
     vinegar
     inputs.quadra.packages.${pkgs.stdenv.hostPlatform.system}.default
+    robloxInit
 
     # CLI tools (ripgrep, file, btop, fastfetch are already shared)
     eza
@@ -123,7 +139,6 @@ in {
     rclone
     _7zz
     rsync # fzf, gh, zsh: shared modules
-    dnsutils # dig, for test-dns
 
     # Global dev tools (nodejs is already shared in root home.nix)
     python3
@@ -159,6 +174,26 @@ in {
     (inputs.rust-anything.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs {
       src = inputs.rust-anything;
     })
+  ];
+
+  # Non-Niri gestures (kanata thumb tap-hold in hosts/tuf/default.nix): reference-only rows.
+  hotkeyOverlay.extraRows = [
+    {
+      key = "Hold Back+Wheel↑/↓";
+      title = "Mouse: focus column left / right (Mod+H/L)";
+    }
+    {
+      key = "Hold Forward+Wheel↑/↓";
+      title = "Mouse: focus workspace up / down";
+    }
+    {
+      key = "Hold Forward+Drag L/R";
+      title = "Mouse: move / resize window";
+    }
+    {
+      key = "Tap Back / Forward";
+      title = "Mouse: browser Back / Forward";
+    }
   ];
 
   # Quadra's macOS guest needs a regular file inside the Rosemary prefix.
@@ -246,46 +281,6 @@ in {
     }
   ];
 
-  # systemd.user.services.low-battery-alert = {
-  #   Unit.Description = "Send critical notification on low battery";
-  #   Service = {
-  #     Type = "oneshot";
-  #     ExecStart = "${pkgs.writeShellApplication {
-  #       name = "low-battery-alert";
-  #       runtimeInputs = with pkgs; [ libnotify coreutils ];
-  #       text = ''
-  #         state="/tmp/low-battery-notified"
-  #         for bat in /sys/class/power_supply/BAT*; do
-  #           [[ -r "$bat/capacity" && -r "$bat/status" ]] || continue
-  #           cap=$(cat "$bat/capacity")
-  #           status=$(cat "$bat/status")
-  #           if [[ "$status" != "Discharging" ]]; then
-  #             rm -f "$state"
-  #             exit 0
-  #           fi
-  #           prev=$(cat "$state" 2>/dev/null || echo 100)
-  #           if (( cap <= 7 && prev > 7 )); then
-  #             notify-send -u critical "Battery critical ($cap%)" "Plug in charger now."
-  #             echo 7 > "$state"
-  #           elif (( cap <= 15 && prev > 15 )); then
-  #             notify-send -u critical "Battery low ($cap%)" "Plug in charger soon."
-  #             echo 15 > "$state"
-  #           fi
-  #         done
-  #       '';
-  #     }}/bin/low-battery-alert";
-  #   };
-  # };
-  #
-  # systemd.user.timers.low-battery-alert = {
-  #   Unit.Description = "Check laptop battery level every 2 minutes";
-  #   Timer = {
-  #     OnBootSec = "1m";
-  #     OnUnitActiveSec = "2m";
-  #   };
-  #   Install.WantedBy = [ "timers.target" ];
-  # };
-
   programs.zed-editor.package = pkgs.zed-editor; # settings come from modules/home/zed.nix
 
   # Ported from Windows %APPDATA%\yt-dlp\config (E:\ -> /data/). The cookies file is a login: it
@@ -307,18 +302,4 @@ in {
       output = "/data/dl/Video/Jd/yt/%(title)s[%(id)s].%(ext)s";
     };
   };
-
-  # Game save backups (daily), ported from Windows; Steam roots moved to Linux paths.
-  # services.ludusavi = {
-  #   enable = true;
-  #   settings = {
-  #     manifest.url = "https://raw.githubusercontent.com/mtkennerly/ludusavi-manifest/master/data/manifest.yaml";
-  #     roots = [
-  #       { store = "steam"; path = "~/.local/share/Steam"; }
-  #       { store = "steam"; path = "/data/SteamLibrary"; }
-  #     ];
-  #     backup.path = "/data/ludusavi-backup";
-  #     restore.path = "/data/ludusavi-backup";
-  #   };
-  # };
 }

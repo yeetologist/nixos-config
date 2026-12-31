@@ -88,10 +88,8 @@
   # Outputs
   # ---------------------------------------------------------------------------
   outputs = {
-    self,
     nixpkgs,
     home-manager,
-    niri,
     nix-index-database,
     ...
   } @ inputs: let
@@ -103,12 +101,11 @@
     timezone = "Asia/Jakarta";
 
     # One NixOS system per host folder: shared config + hosts/<host>/. `host` = folder = flake attribute.
+    # Target platform comes from each host's hardware-configuration.nix (nixpkgs.hostPlatform).
     mkHost = host:
       nixpkgs.lib.nixosSystem {
-        inherit system;
-
         # Passed as named arguments to every NixOS module function.
-        specialArgs = {inherit inputs user timezone system host;};
+        specialArgs = {inherit inputs user timezone host;};
 
         modules = [
           {nixpkgs.overlays = [inputs.rust-overlay.overlays.default];}

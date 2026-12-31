@@ -192,10 +192,15 @@
   # ---------------------------------------------------------------------------
   # Desktop — Niri (Wayland compositor)
   # ---------------------------------------------------------------------------
-  # niri-flake's own builds need libdisplay-info_0_2, which nixpkgs-unstable removed;
-  # use nixpkgs' niri (cached on cache.nixos.org) with the niri-flake module.
+  # Use nixpkgs' niri (cached on cache.nixos.org) with the niri-flake module.
   programs.niri.enable = true;
   programs.niri.package = pkgs.niri;
+
+  # KDE Qt Quick cannot load the global adwaita-dark widget style (modules/home/desktop.nix).
+  systemd.user.services.niri-flake-polkit.environment = {
+    QT_STYLE_OVERRIDE = "Fusion";
+    QT_QUICK_CONTROLS_STYLE = "Fusion";
+  };
   programs.dconf.enable = true; # allows GTK apps to persist their settings
 
   # Login screen: Noctalia Greeter on greetd (also enables AccountsService + Polkit).
@@ -324,20 +329,16 @@
       max-jobs = "auto"; # parallel builds = number of CPUs
       cores = 0; # each job uses all available cores
 
-      trusted-users = ["root" "bam"];
+      trusted-users = ["root" user];
 
       # Binary caches — pre-built closures for community packages.
       substituters = [
         "https://nix-community.cachix.org"
-        "https://noctalia.cachix.org"
         "https://cache.numtide.com"
-        "https://misterdm-nix.cachix.org"
       ];
       trusted-public-keys = [
         "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
-        "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
         "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
-        "misterdm-nix.cachix.org-1:Zo3/6B+Q7El7I98iLMFC0g9iuEranzR9OznuH/9RwB4="
       ];
     };
   };

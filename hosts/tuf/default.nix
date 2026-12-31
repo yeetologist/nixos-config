@@ -9,12 +9,6 @@
 }: {
   imports = [../disk.nix ./hardware-configuration.nix ./gpu-mode inputs.ghelper.nixosModules.default];
 
-  # KDE Qt Quick cannot load the global adwaita-dark widget style.
-  systemd.user.services.niri-flake-polkit.environment = {
-    QT_STYLE_OVERRIDE = "Fusion";
-    QT_QUICK_CONTROLS_STYLE = "Fusion";
-  };
-
   home-manager.users.${user}.imports = [./home.nix];
 
   nix.settings = {
@@ -76,7 +70,6 @@
   # --- Hybrid graphics: Radeon 780M runs the desktop, RTX 4070 on demand (`nvidia-offload <app>`) ---
   services.xserver.videoDrivers = ["nvidia"]; # also selects the driver on Wayland
   hardware.nvidia = {
-    package = config.boot.kernelPackages.nvidiaPackages.latest; # 615.x avoids 595.112.07 rmapiLockIsOwner boot deadlock
     open = true; # open kernel module (RTX 20xx+); set false if the screen misbehaves
     nvidiaSettings = false;
     modesetting.enable = true;

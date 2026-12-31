@@ -4,7 +4,6 @@
   config,
   lib,
   pkgs,
-  host,
   ...
 }: let
   pretty =
@@ -169,31 +168,7 @@
     })
     config.programs.niri.settings.binds);
 
-  # Non-Niri gestures (kanata thumb tap-hold on tuf): reference-only rows (cmd = null).
-  extraRows = lib.optionals (host == "tuf") [
-    {
-      cmd = null;
-      key = "Hold Back+Wheel↑/↓";
-      title = "Mouse: focus column left / right (Mod+H/L)";
-    }
-    {
-      cmd = null;
-      key = "Hold Forward+Wheel↑/↓";
-      title = "Mouse: focus workspace up / down";
-    }
-    {
-      cmd = null;
-      key = "Hold Forward+Drag L/R";
-      title = "Mouse: move / resize window";
-    }
-    {
-      cmd = null;
-      key = "Tap Back / Forward";
-      title = "Mouse: browser Back / Forward";
-    }
-  ];
-
-  rows = map (b: b // {cat = categorize b.title;}) (titled ++ extraRows);
+  rows = map (b: b // {cat = categorize b.title;}) (titled ++ config.hotkeyOverlay.extraRows);
   sorted =
     lib.sort (a: b: let
       ia = catIndex a.cat;
@@ -228,11 +203,28 @@
     '';
   };
 in {
-  home.packages = [hotkeyOverlay];
+  options.hotkeyOverlay.extraRows = lib.mkOption {
+    type = lib.types.listOf (lib.types.submodule {
+      options = {
+        key = lib.mkOption {type = lib.types.str;};
+        title = lib.mkOption {type = lib.types.str;};
+        cmd = lib.mkOption {
+          type = lib.types.nullOr (lib.types.listOf lib.types.str);
+          default = null;
+        };
+      };
+    });
+    default = [];
+    description = "Extra (non-Niri) rows shown in the Mod+Shift+/ shortcut palette.";
+  };
 
-  programs.niri.settings.binds."Mod+Shift+Slash" = {
-    hotkey-overlay.title = "Shortcut palette (search & run)";
-    action.spawn = ["hotkey-overlay"];
-    repeat = false;
+  config = {
+    home.packages = [hotkeyOverlay];
+
+    programs.niri.settings.binds."Mod+Shift+Slash" = {
+      hotkey-overlay.title = "Shortcut palette (search & run)";
+      action.spawn = ["hotkey-overlay"];
+      repeat = false;
+    };
   };
 }

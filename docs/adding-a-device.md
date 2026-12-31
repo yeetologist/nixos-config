@@ -78,8 +78,8 @@ Until it's pushed, rebuild with `sudo nixos-rebuild switch --flake ~/nixos-confi
 - **Password** for that user: typed twice. Root has no password.
 - **Confirmation**: type the disk name.
 
-**Rebuild** (after the host is on GitHub): `up`, which is short for
-`sudo nixos-rebuild switch --refresh --flake github:yeetologist/nixos-config#<this host>`.
+**Rebuild**: `up`, which is short for
+`sudo nixos-rebuild switch --flake /home/<user>/nixos-config#<this host>`.
 
 **User name, timezone:** set once in `flake.nix` (`user`, `timezone`); everything else reads them from there. `install.sh` can change `user` for you when installing from a local clone.
 

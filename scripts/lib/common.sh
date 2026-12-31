@@ -25,13 +25,6 @@ die()  { err "$*"; exit 1; }
 have() { command -v "$1" >/dev/null 2>&1; }
 need() { local c; for c in "$@"; do have "$c" || die "Required command not found: $c"; done; }
 
-# Mask a secret for display: first 4 + last 4 chars.
-mask_key() {
-    local k=${1:-}
-    if [[ -z $k ]]; then printf '(none)'; elif (( ${#k} <= 8 )); then printf '****'
-    else printf '%s...%s' "${k:0:4}" "${k: -4}"; fi
-}
-
 # Load AllDebrid keys from KEY=VALUE file into AD_KEY_A / AD_KEY_B.
 # Accepts ACCOUNT_A/KEY_A and ACCOUNT_B/KEY_B. Optional arg: path.
 ad_get_keys() {
