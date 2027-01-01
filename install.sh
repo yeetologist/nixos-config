@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Install nixos-btw from the NixOS installer ISO (as root):
 #   bash <(curl -sL https://raw.githubusercontent.com/yeetologist/nixos-config/main/install.sh)
-# From a local clone (new host not pushed yet), copied to ~/nixos-config on the new system:
+# From a local clone (new host not pushed yet), copied to ~/Documents/Github/nixos-config on the new system:
 #   FLAKE=/tmp/nixos-config#laptop bash /tmp/nixos-config/install.sh   (also lets you change the user name)
 # Modes: wipe the whole disk, or reinstall keeping /home (@home and its snapshots survive).
 # Layout must match hosts/disk.nix: labels BOOT/swap/nixos, subvolumes @ @home @nix.
@@ -172,7 +172,11 @@ fi
 
 # Local flake: keep the clone (it lives in the ISO's RAM otherwise). Never overwrite an existing one.
 if [ -d "$src" ]; then
-  dest=/mnt/home/$user/nixos-config
+  # Create missing parents as the user without changing existing directory modes.
+  for dir in "/mnt/home/$user/Documents" "/mnt/home/$user/Documents/Github"; do
+    [ -d "$dir" ] || install -d -o "${ug%:*}" -g "${ug#*:}" "$dir"
+  done
+  dest=/mnt/home/$user/Documents/Github/nixos-config
   [ -e "$dest" ] && dest=$dest.install-$(date +%Y%m%d%H%M%S)
   cp -a "$src" "$dest"
   chown -R "$ug" "$dest"

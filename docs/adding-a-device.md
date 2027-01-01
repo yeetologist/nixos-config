@@ -53,19 +53,19 @@ git add -A                      # flakes only see files git tracks
 FLAKE=/tmp/nixos-config#laptop bash install.sh
 ```
 
-The script copies the clone to `~/nixos-config` on the new system, so nothing is lost at reboot.
+The script copies the clone to `~/Documents/Github/nixos-config` on the new system, so nothing is lost at reboot.
 
 **6. Reboot, log in on the console.** niri starts automatically.
 
 **7. Push the new host** (any time later):
 
 ```sh
-cd ~/nixos-config
+cd ~/Documents/Github/nixos-config
 nix-shell -p gh --run 'gh auth login'   # GitHub.com → HTTPS → browser; open the URL on your phone
 git commit -am "Add host laptop" && git push origin main
 ```
 
-Until it's pushed, rebuild with `sudo nixos-rebuild switch --flake ~/nixos-config#laptop`.
+Until it's pushed, rebuild with `sudo nixos-rebuild switch --flake ~/Documents/Github/nixos-config#laptop`.
 
 ## Reference
 
@@ -79,7 +79,7 @@ Until it's pushed, rebuild with `sudo nixos-rebuild switch --flake ~/nixos-confi
 - **Confirmation**: type the disk name.
 
 **Rebuild**: `up`, which is short for
-`sudo nixos-rebuild switch --flake /home/<user>/nixos-config#<this host>`.
+`sudo nixos-rebuild switch --flake /home/<user>/Documents/Github/nixos-config#<this host>`.
 
 **User name, timezone:** set once in `flake.nix` (`user`, `timezone`); everything else reads them from there. `install.sh` can change `user` for you when installing from a local clone.
 
