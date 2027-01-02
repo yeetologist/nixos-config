@@ -23,7 +23,7 @@
       systemd-boot = {
         enable = true;
         consoleMode = "0"; # use the firmware's native resolution
-        configurationLimit = 10;
+        configurationLimit = 5;
       };
       efi.canTouchEfiVariables = true;
     };
@@ -313,14 +313,12 @@
     registry.nixpkgs.flake = inputs.nixpkgs;
     nixPath = ["nixpkgs=${inputs.nixpkgs.outPath}"];
 
-    # Weekly garbage collection — removes store paths older than 14 days.
+    # Keep a week of rollback history when the weekly collector runs.
     gc = {
       automatic = true;
       dates = "weekly";
-      options = "--delete-older-than 14d";
+      options = "--delete-older-than 7d";
     };
-
-    optimise.automatic = true; # hard-link identical files in the store
 
     settings = {
       experimental-features = ["nix-command" "flakes"];
