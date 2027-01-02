@@ -151,6 +151,7 @@ in {
     supabase-cli
     rojo
     luau
+    lua-language-server
     stylua
     selene
     alejandra
