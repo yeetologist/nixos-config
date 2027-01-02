@@ -11,6 +11,9 @@
 
   home-manager.users.${user}.imports = [./home.nix];
 
+  # Trust the home router’s local CA for LuCI over HTTPS.
+  security.pki.certificateFiles = [./certs/router-ca.crt];
+
   nix.settings = {
     substituters = ["https://adithyagenie.cachix.org"];
     trusted-public-keys = ["adithyagenie.cachix.org-1:h6BSMboeVfxyrULWuRQqAyweo4AJRATekb88xotfQwc="];
